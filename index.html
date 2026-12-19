@@ -68,8 +68,7 @@
 
     <!-- Continuous Hand-Drawn Scroll Ink Trail (paths dynamically computed to stay clear of content) -->
     <svg class="story-ink-layer" id="storyInkLayer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <path class="story-ink-path" id="storyInkPath" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="story-ink-arrow" id="storyInkArrow" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="story-ink-path" id="storyInkPath" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       <!-- Scroll-synchronized traveling engraved fountain pen (nib pinned to origin 0,0) -->
       <g class="story-pen" id="storyPen" transform="translate(-200, -200)">
         <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-5.4" y="-110" width="93" height="115" preserveAspectRatio="xMidYMid meet"/>
@@ -183,12 +182,11 @@
         </div>
 
         <div class="about-grid">
-          <!-- Single Portrait: Pen draws the ink sketch FIRST, then real photo overlays pixel-for-pixel! -->
+          <!-- Single Sketch Portrait: Engraved pen draws the permanent ink sketch -->
           <figure class="about-portrait-col">
-            <div class="about-portrait-frame" id="aboutSketchStage" role="button" tabindex="0" title="Click portrait to replay sketch" aria-label="Portrait of Gaurav Karmilkar — click to replay sketch animation">
-              <!-- Clipped image stack (overflow: hidden) -->
+            <div class="about-portrait-frame" id="aboutSketchStage" role="button" tabindex="0" title="Click sketch to replay drawing animation" aria-label="Ink sketch portrait of Gaurav Karmilkar — click to replay drawing animation">
+              <!-- Clipped sketch frame (overflow: hidden) -->
               <div class="about-portrait-clip">
-                <!-- Layer 1: Ink Crosshatch Sketch revealed stroke-by-stroke by the pen -->
                 <svg class="sketch-reveal-svg" id="sketchRevealSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn ink sketch of Gaurav Karmilkar">
                   <defs>
                     <mask id="sketchMask" maskUnits="userSpaceOnUse">
@@ -204,12 +202,9 @@
                   </defs>
                   <image class="sketch-img" id="sketchImg" href="assets/images/gaurav-sketch.jpg" x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#sketchMask)"/>
                 </svg>
-
-                <!-- Layer 2: Real full-color photo locked to exact sketch scale & framing -->
-                <img class="about-real-photo" id="aboutRealPhoto" src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
               </div>
 
-              <!-- Layer 3: Unclipped engraved fountain pen moving right across the photo (nib at 0,0) -->
+              <!-- Unclipped engraved fountain pen moving right across the sketch (nib at 0,0) -->
               <svg class="sketch-pen-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <g class="sketch-pen" id="sketchPen" transform="translate(-140, -140)">
                   <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-6.8" y="-139" width="118" height="145" preserveAspectRatio="xMidYMid meet"/>
@@ -227,7 +222,7 @@
             </h2>
 
             <p class="about-body reveal-fade">
-              CS student at <strong>PRMIT&amp;R, Amravati</strong> — building web products with Python, Java, JavaScript, and AWS. Active <span class="ink-underline">Google Student Ambassador<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 9 C 56 3 148 4 218 8"/></svg></span> &amp; <span class="ink-underline">AWS Certified practitioner<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 8 C 68 12 152 3 218 9"/></svg></span>.
+              CS student at <strong>PRMIT&amp;R, Amravati</strong> — building web products with Python, Java, JavaScript, and AWS. Active <strong>Google Student Ambassador</strong> &amp; <strong>AWS Certified practitioner</strong>.
             </p>
 
             <!-- Quiet ruled personal index -->
@@ -764,7 +759,7 @@
             <span class="line-mask"><span class="line-inner">Let's make something</span></span>
             <span class="line-mask">
               <span class="line-inner">
-                <em class="serif-em contact-meaningful">meaningful.<svg class="contact-underline-svg" id="contactUnderline" viewBox="0 0 380 22" preserveAspectRatio="none" aria-hidden="true"><path d="M 4 15 C 94 4 246 3 376 12"/></svg></em>
+                <em class="serif-em contact-meaningful">meaningful.</em>
               </span>
             </span>
           </h2>

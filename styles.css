@@ -324,13 +324,11 @@ h1, h2, h3, h4 {
   font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  transition: border-color 0.25s var(--ease-std), color 0.25s var(--ease-std);
+  transition: color 0.25s var(--ease-std);
 }
 
 .btn-quiet:hover {
   color: var(--accent-ink);
-  border-color: var(--accent-ink);
 }
 
 .quiet-arrow {
@@ -357,9 +355,8 @@ h1, h2, h3, h4 {
   overflow: visible;
 }
 
-.story-ink-path,
-.story-ink-arrow {
-  opacity: 0.68;
+.story-ink-path {
+  opacity: 0.56;
 }
 
 .story-pen {
@@ -374,9 +371,8 @@ h1, h2, h3, h4 {
   opacity: 1;
 }
 
-[data-theme="dark"] .story-ink-path,
-[data-theme="dark"] .story-ink-arrow {
-  opacity: 0.62;
+[data-theme="dark"] .story-ink-path {
+  opacity: 0.48;
 }
 
 [data-theme="dark"] .story-pen {
@@ -455,28 +451,9 @@ h1, h2, h3, h4 {
   transition: color 0.2s var(--ease-std);
 }
 
-.nav-links a:not(.nav-cta)::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 1px;
-  background: var(--accent-ink);
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.32s var(--ease-out);
-}
-
 .nav-links a:not(.nav-cta):hover,
 .nav-links a:not(.nav-cta).active {
-  color: var(--ink);
-}
-
-.nav-links a:not(.nav-cta):hover::after,
-.nav-links a:not(.nav-cta).active::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+  color: var(--accent-ink);
 }
 
 .nav-links a.nav-cta {
@@ -759,7 +736,7 @@ h1, h2, h3, h4 {
 
 .about-portrait-frame {
   position: relative;
-  aspect-ratio: 1 / 1; /* Exact 1:1 match for sketch & real photo */
+  aspect-ratio: 1 / 1; /* Exact 1:1 match for ink sketch */
   overflow: visible;   /* Keep the fountain pen barrel completely unclipped! */
   cursor: pointer;
 }
@@ -782,32 +759,18 @@ h1, h2, h3, h4 {
   display: block;
   z-index: 1;
   mix-blend-mode: multiply;
-  will-change: opacity;
+  transform: scale(1);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.about-portrait-frame.is-sketch-live:hover .sketch-reveal-svg {
+  transform: scale(1.03);
 }
 
 /* On archival dark mode, crisp clean framed sketch background so ink lines read clearly */
 [data-theme="dark"] .sketch-reveal-svg {
   mix-blend-mode: normal;
   filter: invert(0.92) contrast(1.08);
-}
-
-/* Full uncropped real portrait — matches framing cleanly without slicing hair */
-.about-real-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  z-index: 2;
-  opacity: 0;
-  transform: scale(1);
-  will-change: opacity, transform;
-  transition: transform 0.8s var(--ease-out);
-}
-
-.about-portrait-frame.is-photo-live:hover .about-real-photo {
-  transform: scale(1.03);
 }
 
 .sketch-pen-svg {
@@ -842,15 +805,14 @@ h1, h2, h3, h4 {
   font-size: 20px;
 }
 
-/* Reduced motion: show real portrait cleanly right away */
+/* Reduced motion: show full ink sketch cleanly right away without pen animation */
 @media (prefers-reduced-motion: reduce) {
-  .about-real-photo {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .sketch-reveal-svg,
   .sketch-pen-svg {
     display: none !important;
+  }
+  #sketchMaskPath {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
 
@@ -869,40 +831,6 @@ h1, h2, h3, h4 {
 .about-body strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-/* Hand-drawn animated ink underline */
-.ink-underline {
-  position: relative;
-  display: inline-block;
-  color: var(--ink);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.ink-underline svg {
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: -5px;
-  width: calc(100% + 4px);
-  height: 11px;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.ink-underline path {
-  fill: none;
-  stroke: var(--accent-warm);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 240;
-  stroke-dashoffset: 240;
-  transition: stroke-dashoffset 0.9s var(--ease-out);
-}
-
-.ink-underline.is-drawn path {
-  stroke-dashoffset: 0;
 }
 
 .about-index {
@@ -1719,32 +1647,6 @@ h1, h2, h3, h4 {
 .contact-meaningful {
   position: relative;
   display: inline-block;
-  padding-bottom: 6px;
-}
-
-.contact-underline-svg {
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  bottom: -6px;
-  width: calc(100% + 8px);
-  height: 18px;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.contact-underline-svg path {
-  fill: none;
-  stroke: var(--accent-ink);
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  transition: stroke-dashoffset 1s var(--ease-out);
-}
-
-.contact-meaningful.is-drawn .contact-underline-svg path {
-  stroke-dashoffset: 0;
 }
 
 .contact-grid {
@@ -2228,11 +2130,5 @@ a.cd-row,
   .cannon-gun-wrap.is-recoiling,
   .skill-item.skill-pulse {
     animation: none !important;
-  }
-
-  .ink-underline path,
-  .contact-meaningful .contact-underline-svg path {
-    stroke-dashoffset: 0 !important;
-    transition: none !important;
   }
 }

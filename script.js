@@ -235,13 +235,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   runHeroCalligraphy();
 
-  // ---- 5. CONTINUOUS LOOPING "ROYAL PEN" SCROLL RIBBON (Inspired by Reference Video) ----
+  // ---- 5. SMOOTH MARGIN-ROUTED SCROLL PEN SPLINE ----
   const pageStory = document.getElementById('pageStory');
   const inkLayer = document.getElementById('storyInkLayer');
   const inkPath = document.getElementById('storyInkPath');
-  const inkArrow = document.getElementById('storyInkArrow');
   const storyPen = document.getElementById('storyPen');
   let inkScrollTrigger = null;
+
+  // Catmull-Rom → Cubic Bezier converter for silky C1-continuous curves (zero kinks/elbows)
+  function catmullRomToPath(points, tension = 0.5) {
+    if (!points || points.length < 2) return '';
+    if (points.length === 2) {
+      return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)} L ${points[1].x.toFixed(1)} ${points[1].y.toFixed(1)}`;
+    }
+    const factor = tension / 3;
+    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[Math.max(0, i - 1)];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[Math.min(points.length - 1, i + 2)];
+
+      const cp1x = p1.x + (p2.x - p0.x) * factor;
+      const cp1y = p1.y + (p2.y - p0.y) * factor;
+      const cp2x = p2.x - (p3.x - p1.x) * factor;
+      const cp2y = p2.y - (p3.y - p1.y) * factor;
+
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
 
   function buildStoryInkPath() {
     if (!pageStory || !inkLayer || !inkPath || !storyPen) return;
@@ -253,7 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const w = pageStory.clientWidth;
     if (prefersReducedMotion || !hasGSAP || w < 300) {
       inkPath.setAttribute('d', '');
-      if (inkArrow) inkArrow.setAttribute('d', '');
       storyPen.classList.remove('is-visible');
       return;
     }
@@ -273,186 +295,92 @@ document.addEventListener('DOMContentLoaded', () => {
         bottom: r.bottom + window.scrollY - pageTop,
         left: r.left,
         right: r.right,
-        cx: r.left + r.width * 0.5,
-        cy: r.top + window.scrollY - pageTop + r.height * 0.5,
-        w: r.width,
-        h: r.height
+        cy: r.top + window.scrollY - pageTop + r.height * 0.5
       };
     };
 
-    // Real DOM anchors for every band so the cursive ribbon weaves cleanly through open whitespace!
-    const heroWord = rectInPage('#heroCalligraphy');
-    const heroFoot = rectInPage('#hero .hero-foot');
-    const aboutSec = rectInPage('#about');
-    const expHead = rectInPage('#experience .section-split-head');
-    const expTimeline = rectInPage('#storyTimeline');
-    const skillsSec = rectInPage('#skills');
-    const skillsRow = rectInPage('#skillCannonStage');
-    const projSec = rectInPage('#projects');
-    const credSec = rectInPage('#certifications');
+    // Measure actual readable content right edge so the line NEVER collides with text
+    const refContainer = document.querySelector('#about .container') || document.querySelector('.container');
+    let contentRight = w - 24;
+    if (refContainer) {
+      const r = refContainer.getBoundingClientRect();
+      const padRight = parseFloat(window.getComputedStyle(refContainer).paddingRight) || 20;
+      contentRight = r.right - padRight;
+    }
+    const rightGutter = Math.max(0, w - contentRight);
+
+    const heroSec = rectInPage('#hero');
     const contactHead = rectInPage('#contact .contact-headline-wrap');
-    const meaningful = rectInPage('.contact-meaningful');
 
-    const padX = isNarrow ? 20 : Math.max(48, w * 0.08);
-    const L = padX;
-    const R = w - padX;
-    const C = w * 0.5;
+    // Start gently below hero fold, glide continuously beside every section, end softly beside Contact heading
+    const startY = heroSec ? Math.max(240, heroSec.bottom - 140) : 520;
+    const endY = contactHead ? contactHead.bottom + 24 : Math.max(startY + 600, h - 380);
+    const spanY = Math.max(400, endY - startY);
 
-    // Key Y coordinates anchored to real sections
-    const yStart = heroWord ? heroWord.bottom + 24 : 380;
-    const yHeroBot = heroFoot ? heroFoot.top - 12 : 760;
-    const yAboutTop = aboutSec ? aboutSec.top + 38 : 960;
-    const yAboutBot = aboutSec ? aboutSec.bottom - 38 : 1580;
-    const yExpTop = expHead ? expHead.bottom + 14 : 1850;
-    const yExpMid = expTimeline ? expTimeline.cy : 2300;
-    const yExpBot = expTimeline ? expTimeline.bottom + 28 : 2720;
-    const ySkillsTop = skillsSec ? skillsSec.top + 40 : 2920;
-    const ySkillsGap = skillsRow ? skillsRow.bottom + 24 : 3320;
-    const ySkillsBot = skillsSec ? skillsSec.bottom - 36 : 3820;
-    const yProjTop = projSec ? projSec.top + 44 : 4000;
-    const yProjBot = projSec ? projSec.bottom - 42 : 4780;
-    const yCredTop = credSec ? credSec.top + 44 : 4980;
-    const yCredBot = credSec ? credSec.bottom - 38 : 5600;
-    const yContactTop = contactHead ? contactHead.top - 10 : 5820;
+    // Strictly inside empty outer margin (desktop) or slim right-edge rail (laptop/tablet/mobile)
+    const hasWideMargin = rightGutter >= 54;
+    const safeMinX = hasWideMargin ? contentRight + 16 : w - Math.max(10, Math.min(22, rightGutter - 6));
+    const safeMaxX = w - (isNarrow ? 6 : 14);
+    const baseX = (safeMinX + safeMaxX) * 0.5;
+    const swayAmp = hasWideMargin
+      ? Math.min(18, (safeMaxX - safeMinX) * 0.42)
+      : Math.max(1.5, Math.min(4, (safeMaxX - safeMinX) * 0.42));
 
-    // Ending point right beside "meaningful." period — just like the Royal Pen video finale!
-    const endX = meaningful
-      ? Math.min(R - 18, meaningful.right + (isNarrow ? 18 : 42))
-      : (isNarrow ? w * 0.72 : C + 120);
-    const endY = meaningful
-      ? meaningful.cy + 14
-      : yContactTop + 140;
-
-    let d;
-    if (isNarrow) {
-      // Mobile: graceful sweeping cursive ribbon weaving cleanly between sections without crowding text
-      d = [
-        `M ${(w * 0.78).toFixed(1)} ${(yStart + 4).toFixed(1)}`,
-        `C ${(R + 6).toFixed(1)} ${(yStart + 80).toFixed(1)}, ${(R - 6).toFixed(1)} ${(yHeroBot - 80).toFixed(1)}, ${(w * 0.62).toFixed(1)} ${(yAboutTop - 8).toFixed(1)}`,
-        `C ${(w * 0.25).toFixed(1)} ${(yAboutTop + 18).toFixed(1)}, ${(R - 4).toFixed(1)} ${(yAboutTop + 34).toFixed(1)}, ${(R - 6).toFixed(1)} ${(yAboutTop + 140).toFixed(1)}`,
-        `C ${(R - 2).toFixed(1)} ${(yAboutBot - 220).toFixed(1)}, ${(R - 10).toFixed(1)} ${(yAboutBot - 40).toFixed(1)}, ${(w * 0.56).toFixed(1)} ${(yAboutBot + 10).toFixed(1)}`,
-        `C ${(w * 0.14).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}, ${(R - 8).toFixed(1)} ${(yExpTop - 28).toFixed(1)}, ${(R - 8).toFixed(1)} ${yExpTop.toFixed(1)}`,
-        `C ${(R + 4).toFixed(1)} ${(yExpMid - 60).toFixed(1)}, ${(R - 14).toFixed(1)} ${(yExpMid + 140).toFixed(1)}, ${(R - 8).toFixed(1)} ${yExpBot.toFixed(1)}`,
-        `C ${(R - 2).toFixed(1)} ${(ySkillsTop + 20).toFixed(1)}, ${(w * 0.2).toFixed(1)} ${(ySkillsGap - 18).toFixed(1)}, ${(w * 0.12).toFixed(1)} ${ySkillsGap.toFixed(1)}`,
-        `C ${(w * 0.04).toFixed(1)} ${(ySkillsGap + 18).toFixed(1)}, ${(R - 8).toFixed(1)} ${(ySkillsBot - 90).toFixed(1)}, ${(R - 6).toFixed(1)} ${ySkillsBot.toFixed(1)}`,
-        `C ${(R - 6).toFixed(1)} ${(yProjTop + 20).toFixed(1)}, ${(R - 12).toFixed(1)} ${(yProjBot - 40).toFixed(1)}, ${(R - 6).toFixed(1)} ${yProjBot.toFixed(1)}`,
-        `C ${(R - 6).toFixed(1)} ${(yCredTop + 40).toFixed(1)}, ${(R - 14).toFixed(1)} ${(yCredBot - 80).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${yCredBot.toFixed(1)}`,
-        `C ${(w * 0.44).toFixed(1)} ${(yCredBot + 40).toFixed(1)}, ${(endX + 40).toFixed(1)} ${(endY - 90).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
-      ].join(' ');
-    } else {
-      // Desktop: Full dramatic looping Royal Pen choreography (Hero → curlicue → About → Journey → Skills → Work → Credentials → Contact finale!)
-      const rxLoop = Math.min(w - 56, R + 12);
-      const lxLoop = Math.max(46, L - 12);
-      const xStart = heroWord ? Math.min(rxLoop - 40, heroWord.right - 22) : w * 0.74;
-
-      d = [
-        // 1. Swoop out from the Hero "portfolio" flourish with a graceful drop into About gap
-        `M ${xStart.toFixed(1)} ${yStart.toFixed(1)}`,
-        `C ${(xStart + 130).toFixed(1)} ${(yStart + 36).toFixed(1)}, ${(rxLoop + 10).toFixed(1)} ${(yStart + 150).toFixed(1)}, ${(w * 0.8).toFixed(1)} ${(yHeroBot - 22).toFixed(1)}`,
-        `C ${(w * 0.68).toFixed(1)} ${(yHeroBot + 42).toFixed(1)}, ${(w * 0.74).toFixed(1)} ${(yAboutTop - 32).toFixed(1)}, ${(w * 0.86).toFixed(1)} ${(yAboutTop + 6).toFixed(1)}`,
-
-        // 2. Signature curlicue loop along the top open margin of About → sweeping cleanly across the bottom gap
-        `C ${(rxLoop + 18).toFixed(1)} ${(yAboutTop + 34).toFixed(1)}, ${(rxLoop - 16).toFixed(1)} ${(yAboutTop + 260).toFixed(1)}, ${(rxLoop - 22).toFixed(1)} ${(yAboutBot - 150).toFixed(1)}`,
-        `C ${(rxLoop - 28).toFixed(1)} ${(yAboutBot + 16).toFixed(1)}, ${(w * 0.68).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}, ${(C + 60).toFixed(1)} ${(yAboutBot - 4).toFixed(1)}`,
-        // Playful cursive loop-de-loop between About & Journey
-        `C ${(C - 26).toFixed(1)} ${(yAboutBot - 32).toFixed(1)}, ${(C - 38).toFixed(1)} ${(yAboutBot + 36).toFixed(1)}, ${(C + 4).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}`,
-        `C ${(C + 48).toFixed(1)} ${(yAboutBot + 12).toFixed(1)}, ${(w * 0.24).toFixed(1)} ${(yAboutBot + 54).toFixed(1)}, ${(lxLoop + 26).toFixed(1)} ${(yExpTop - 36).toFixed(1)}`,
-
-        // 3. Sweep under the Journey heading & drift gracefully down along the right-of-timeline breathing room
-        `C ${(w * 0.34).toFixed(1)} ${(yExpTop + 14).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${(yExpTop - 22).toFixed(1)}, ${(w * 0.82).toFixed(1)} ${(yExpTop + 38).toFixed(1)}`,
-        `C ${(w * 0.92).toFixed(1)} ${(yExpTop + 110).toFixed(1)}, ${(rxLoop - 18).toFixed(1)} ${(yExpMid - 60).toFixed(1)}, ${(w * 0.84).toFixed(1)} ${(yExpMid + 160).toFixed(1)}`,
-        `C ${(w * 0.78).toFixed(1)} ${(yExpBot + 10).toFixed(1)}, ${(w * 0.42).toFixed(1)} ${(yExpBot + 26).toFixed(1)}, ${(lxLoop + 18).toFixed(1)} ${(ySkillsTop + 16).toFixed(1)}`,
-
-        // 4. Cut cleanly across the open gap between the My Skills gun & the ruled ledger!
-        `C ${(lxLoop - 12).toFixed(1)} ${(ySkillsGap - 46).toFixed(1)}, ${(w * 0.26).toFixed(1)} ${(ySkillsGap + 8).toFixed(1)}, ${(C).toFixed(1)} ${(ySkillsGap - 4).toFixed(1)}`,
-        `C ${(w * 0.72).toFixed(1)} ${(ySkillsGap - 16).toFixed(1)}, ${(rxLoop - 8).toFixed(1)} ${(ySkillsGap + 14).toFixed(1)}, ${(rxLoop - 18).toFixed(1)} ${(ySkillsBot - 110).toFixed(1)}`,
-        `C ${(rxLoop - 28).toFixed(1)} ${(ySkillsBot + 18).toFixed(1)}, ${(w * 0.74).toFixed(1)} ${(yProjTop - 24).toFixed(1)}, ${(w * 0.56).toFixed(1)} ${(yProjTop + 16).toFixed(1)}`,
-
-        // 5. Trace cleanly above "Things I've built." → glide gently along the open margin down past Projects
-        `C ${(w * 0.76).toFixed(1)} ${(yProjTop + 42).toFixed(1)}, ${(rxLoop + 4).toFixed(1)} ${(yProjTop + 90).toFixed(1)}, ${(rxLoop - 8).toFixed(1)} ${(yProjTop + 280).toFixed(1)}`,
-        `C ${(rxLoop - 18).toFixed(1)} ${(yProjBot - 180).toFixed(1)}, ${(rxLoop - 6).toFixed(1)} ${(yProjBot + 28).toFixed(1)}, ${(w * 0.68).toFixed(1)} ${(yCredTop + 8).toFixed(1)}`,
-
-        // 6. Sweep across Credentials open header gap with a graceful leftward arc
-        `C ${(w * 0.36).toFixed(1)} ${(yCredTop - 16).toFixed(1)}, ${(lxLoop + 8).toFixed(1)} ${(yCredTop + 40).toFixed(1)}, ${(lxLoop + 18).toFixed(1)} ${(yCredTop + 220).toFixed(1)}`,
-        `C ${(lxLoop + 26).toFixed(1)} ${(yCredBot - 80).toFixed(1)}, ${(w * 0.34).toFixed(1)} ${(yCredBot + 36).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${(yContactTop - 36).toFixed(1)}`,
-
-        // 7. Signature Royal Pen FINALE: silky smooth cursive ribbon curling right beside "meaningful."
-        `C ${(w * 0.9).toFixed(1)} ${(yContactTop - 52).toFixed(1)}, ${(endX + 160).toFixed(1)} ${(endY - 120).toFixed(1)}, ${(endX + 86).toFixed(1)} ${(endY - 64).toFixed(1)}`,
-        `C ${(endX + 34).toFixed(1)} ${(endY - 116).toFixed(1)}, ${(endX - 18).toFixed(1)} ${(endY - 46).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
-      ].join(' ');
+    // Evenly-spaced sinusoidal spline knots for ultra-smooth, calm motion across every section
+    const stepTarget = isNarrow ? 260 : 300;
+    const count = Math.max(6, Math.round(spanY / stepTarget));
+    const pts = [];
+    for (let i = 0; i <= count; i++) {
+      const t = i / count;
+      const y = startY + spanY * t;
+      // Soft taper at start & end so the pen enters and rests effortlessly
+      const env = Math.sin(t * Math.PI);
+      const wave = Math.sin(t * Math.PI * (hasWideMargin ? 5.0 : 4.0));
+      const x = Math.max(safeMinX, Math.min(safeMaxX, baseX + wave * swayAmp * (0.35 + 0.65 * env)));
+      pts.push({ x, y });
     }
 
+    const d = catmullRomToPath(pts, 0.5);
     inkPath.setAttribute('d', d);
-
-    // Subtle crisp flourish arrow at the end point pointing gently toward "meaningful."
-    if (inkArrow) {
-      inkArrow.setAttribute(
-        'd',
-        `M ${(endX + 10).toFixed(1)} ${(endY - 8).toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)} L ${(endX + 12).toFixed(1)} ${(endY + 5).toFixed(1)}`
-      );
-    }
 
     const totalLen = inkPath.getTotalLength();
     inkPath.style.strokeDasharray = `${totalLen}`;
     inkPath.style.strokeDashoffset = `${totalLen}`;
 
-    const arrowLen = inkArrow ? inkArrow.getTotalLength() : 0;
-    if (inkArrow && arrowLen) {
-      inkArrow.style.strokeDasharray = `${arrowLen}`;
-      inkArrow.style.strokeDashoffset = `${arrowLen}`;
-    }
-
-    const penScale = isNarrow ? 0.68 : 1.0;
+    const penScale = isNarrow ? 0.62 : (hasWideMargin ? 0.96 : 0.78);
+    let smoothedTilt = 0;
 
     inkScrollTrigger = ScrollTrigger.create({
       trigger: pageStory,
       start: 'top top',
-      end: () => `+=${Math.max(700, endY + 120 - window.innerHeight * 0.62)}`,
-      scrub: 0.45,
+      end: () => `+=${Math.max(700, endY + 100 - window.innerHeight * 0.62)}`,
+      scrub: 0.5,
       onUpdate: (self) => {
         const prog = self.progress;
         const dist = totalLen * prog;
         inkPath.style.strokeDashoffset = `${(totalLen - dist).toFixed(1)}`;
 
-        if (inkArrow && arrowLen) {
-          const aProg = Math.max(0, Math.min(1, (prog - 0.96) / 0.04));
-          inkArrow.style.strokeDashoffset = `${(arrowLen * (1 - aProg)).toFixed(1)}`;
-        }
-
         const pt = inkPath.getPointAtLength(dist);
-        const ptPrev = inkPath.getPointAtLength(Math.max(0, dist - 8));
-        const ptNext = inkPath.getPointAtLength(Math.min(totalLen, dist + 8));
+        const ptPrev = inkPath.getPointAtLength(Math.max(0, dist - 18));
+        const ptNext = inkPath.getPointAtLength(Math.min(totalLen, dist + 18));
         const dx = ptNext.x - ptPrev.x;
-        const dy = ptNext.y - ptPrev.y;
 
-        // Realistic wrist tilt following horizontal sweep direction (just like writing across paper!)
-        const tilt = Math.max(-24, Math.min(26, dx * 0.9 + dy * 0.05));
+        // Smoothly damped wrist tilt following gentle horizontal sway (zero jitter!)
+        const targetTilt = Math.max(-14, Math.min(14, dx * 0.55));
+        smoothedTilt += (targetTilt - smoothedTilt) * 0.25;
 
         storyPen.setAttribute(
           'transform',
-          `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${penScale})`
+          `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${smoothedTilt.toFixed(2)}) scale(${penScale})`
         );
 
-        // Stay visible seamlessly across EVERY section — and park cleanly beside "meaningful." at the end!
-        storyPen.classList.toggle('is-visible', prog > 0.015);
+        storyPen.classList.toggle('is-visible', prog > 0.012);
       }
     });
   }
 
   // ---- 6. SCROLL-DRIVEN STORYTELLING CHOREOGRAPHY ----
   function initScrollChoreography() {
-    // Ink underlines & contact signature underline (works with or without GSAP)
-    const underlineTargets = document.querySelectorAll('.ink-underline, .contact-meaningful');
-    const ulObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-drawn');
-          ulObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.45 });
-    underlineTargets.forEach((el) => ulObserver.observe(el));
-
     // Active timeline dots
     const tlItems = document.querySelectorAll('.st-item');
     const tlObserver = new IntersectionObserver((entries) => {
@@ -482,16 +410,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // About Portrait: Pen moves smoothly RIGHT ON the photo (unclipped), draws the sketch, then real photo overlays cleanly at matching scale!
+    // About Sketch Portrait: Pen sweeps smoothly across the frame, drawing the permanent ink sketch!
     const sketchStage = document.getElementById('aboutSketchStage');
-    const sketchSvg = document.getElementById('sketchRevealSvg');
     const sketchMaskPath = document.getElementById('sketchMaskPath');
     const sketchPen = document.getElementById('sketchPen');
-    const realPhoto = document.getElementById('aboutRealPhoto');
     let sketchTl = null;
 
-    function playSketchToPhoto() {
-      if (!sketchStage || !sketchMaskPath || !realPhoto) return;
+    function playSketchReveal() {
+      if (!sketchStage || !sketchMaskPath) return;
       if (sketchTl) {
         sketchTl.kill();
         sketchTl = null;
@@ -500,17 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prefersReducedMotion || !hasGSAP) {
         sketchMaskPath.style.strokeDasharray = 'none';
         sketchMaskPath.style.strokeDashoffset = '0';
-        if (sketchSvg) sketchSvg.style.opacity = '0';
-        realPhoto.style.opacity = '1';
-        realPhoto.style.transform = 'scale(1)';
-        sketchStage.classList.add('is-photo-live');
+        if (sketchPen) gsap.set(sketchPen, { opacity: 0 });
+        sketchStage.classList.add('is-sketch-live');
         return;
       }
 
       const totalLen = sketchMaskPath.getTotalLength();
-      sketchStage.classList.remove('is-photo-live');
-      if (sketchSvg) gsap.set(sketchSvg, { opacity: 1 });
-      gsap.set(realPhoto, { opacity: 0, scale: 1 });
+      sketchStage.classList.remove('is-sketch-live');
       sketchMaskPath.style.strokeDasharray = `${totalLen}`;
       sketchMaskPath.style.strokeDashoffset = `${totalLen}`;
 
@@ -525,12 +447,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const proxy = { p: 0 };
       sketchTl = gsap.timeline();
 
-      // Step 1: Pen lands on the portrait
+      // Step 1: Pen lands on the sketch frame
       if (sketchPen) {
         sketchTl.to(sketchPen, { opacity: 1, duration: 0.18, ease: 'power2.out' }, 0);
       }
 
-      // Step 2: Pen sweeps across the portrait, drawing the entire ink crosshatch sketch
+      // Step 2: Pen sweeps across the frame, revealing the entire ink crosshatch sketch
       sketchTl.to(proxy, {
         p: 1,
         duration: 1.85,
@@ -549,51 +471,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, 0.1);
 
-      // Step 3: Pen lifts cleanly off the portrait
+      // Step 3: Pen lifts cleanly off the finished sketch
       if (sketchPen) {
-        sketchTl.to(sketchPen, { opacity: 0, duration: 0.28, ease: 'power2.out' }, 1.92);
-      }
-
-      // Step 4: Clean simultaneous dissolve — sketch fades OUT while FULL UNCROPPED real photo fades IN (zero cropped head, zero ghost!)
-      if (sketchSvg) {
-        sketchTl.to(sketchSvg, {
+        sketchTl.to(sketchPen, {
           opacity: 0,
-          duration: 0.65,
-          ease: 'power2.inOut'
-        }, 2.2);
+          duration: 0.3,
+          ease: 'power2.out',
+          onComplete: () => sketchStage.classList.add('is-sketch-live')
+        }, 1.92);
+      } else {
+        sketchTl.call(() => sketchStage.classList.add('is-sketch-live'), [], 1.95);
       }
-
-      sketchTl.to(realPhoto, {
-        opacity: 1,
-        duration: 0.7,
-        ease: 'power2.out',
-        onComplete: () => sketchStage.classList.add('is-photo-live')
-      }, 2.22);
     }
 
-    if (sketchStage && sketchMaskPath && realPhoto) {
+    if (sketchStage && sketchMaskPath) {
       if (prefersReducedMotion || !hasGSAP) {
-        playSketchToPhoto();
+        playSketchReveal();
       } else {
         const initLen = sketchMaskPath.getTotalLength();
         sketchMaskPath.style.strokeDasharray = `${initLen}`;
         sketchMaskPath.style.strokeDashoffset = `${initLen}`;
-        gsap.set(realPhoto, { opacity: 0, scale: 1 });
 
         ScrollTrigger.create({
           trigger: sketchStage,
           start: 'top 76%',
           once: true,
-          onEnter: playSketchToPhoto
+          onEnter: playSketchReveal
         });
       }
 
-      // Click or press Enter/Space directly on the portrait itself to replay (no external button clutter!)
-      sketchStage.addEventListener('click', playSketchToPhoto);
+      // Click or press Enter/Space directly on the sketch to replay drawing
+      sketchStage.addEventListener('click', playSketchReveal);
       sketchStage.addEventListener('keydown', (e) => {
         if (e.code === 'Space' || e.code === 'Enter') {
           e.preventDefault();
-          playSketchToPhoto();
+          playSketchReveal();
         }
       });
     }
