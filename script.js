@@ -395,41 +395,106 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Portrait clip-mask reveal + gentle parallax
-    const portraitFrame = document.querySelector('.reveal-clip');
-    if (portraitFrame) {
-      gsap.fromTo(
-        portraitFrame,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.05,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: portraitFrame,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse'
+    // About Portrait: Pen draws the ink crosshatch sketch FIRST, then the real photo develops smoothly!
+    const sketchStage = document.getElementById('aboutSketchStage');
+    const sketchMaskPath = document.getElementById('sketchMaskPath');
+    const sketchPen = document.getElementById('sketchPen');
+    const realPhoto = document.getElementById('aboutRealPhoto');
+    const replayBtn = document.getElementById('replaySketchBtn');
+    let sketchTl = null;
+
+    function playSketchToPhoto() {
+      if (!sketchStage || !sketchMaskPath || !realPhoto) return;
+      if (sketchTl) {
+        sketchTl.kill();
+        sketchTl = null;
+      }
+
+      if (prefersReducedMotion || !hasGSAP) {
+        sketchMaskPath.style.strokeDasharray = 'none';
+        sketchMaskPath.style.strokeDashoffset = '0';
+        realPhoto.style.opacity = '1';
+        realPhoto.style.transform = 'none';
+        sketchStage.classList.add('is-photo-live');
+        return;
+      }
+
+      const totalLen = sketchMaskPath.getTotalLength();
+      sketchStage.classList.remove('is-photo-live');
+      gsap.set(realPhoto, { opacity: 0, scale: 1.02 });
+      sketchMaskPath.style.strokeDasharray = `${totalLen}`;
+      sketchMaskPath.style.strokeDashoffset = `${totalLen}`;
+
+      const startPt = sketchMaskPath.getPointAtLength(0);
+      if (sketchPen) {
+        gsap.set(sketchPen, {
+          opacity: 0,
+          attr: { transform: `translate(${Math.max(10, startPt.x).toFixed(1)}, ${startPt.y.toFixed(1)})` }
+        });
+      }
+
+      const proxy = { p: 0 };
+      sketchTl = gsap.timeline();
+
+      // Step 1: Pen enters
+      if (sketchPen) {
+        sketchTl.to(sketchPen, { opacity: 1, duration: 0.18, ease: 'power2.out' }, 0);
+      }
+
+      // Step 2: Pen sweeps back & forth, drawing the entire ink crosshatch sketch onto the paper
+      sketchTl.to(proxy, {
+        p: 1,
+        duration: 1.85,
+        ease: 'sine.inOut',
+        onUpdate: () => {
+          const dist = totalLen * proxy.p;
+          sketchMaskPath.style.strokeDashoffset = `${(totalLen - dist).toFixed(1)}`;
+          if (sketchPen) {
+            const pt = sketchMaskPath.getPointAtLength(Math.min(totalLen, dist));
+            const ptNext = sketchMaskPath.getPointAtLength(Math.min(totalLen, dist + 8));
+            const dir = ptNext.x >= pt.x ? 1 : -1;
+            const px = Math.max(8, Math.min(392, pt.x));
+            const py = Math.max(12, Math.min(392, pt.y));
+            sketchPen.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${dir * 6})`);
           }
         }
-      );
+      }, 0.1);
 
-      const portraitImg = portraitFrame.querySelector('img');
-      if (portraitImg) {
-        gsap.fromTo(
-          portraitImg,
-          { y: -20, scale: 1.08 },
-          {
-            y: 22,
-            scale: 1.08,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: portraitFrame,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          }
-        );
+      // Step 3: Pen lifts cleanly off the paper
+      if (sketchPen) {
+        sketchTl.to(sketchPen, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 1.92);
+      }
+
+      // Step 4: Brief pause to admire the finished ink sketch (~0.35s), then real photo develops seamlessly!
+      sketchTl.to(realPhoto, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.9,
+        ease: 'power2.out',
+        onComplete: () => sketchStage.classList.add('is-photo-live')
+      }, 2.25);
+    }
+
+    if (sketchStage && sketchMaskPath && realPhoto) {
+      if (prefersReducedMotion || !hasGSAP) {
+        playSketchToPhoto();
+      } else {
+        // Initialize blank canvas ready to be drawn
+        const initLen = sketchMaskPath.getTotalLength();
+        sketchMaskPath.style.strokeDasharray = `${initLen}`;
+        sketchMaskPath.style.strokeDashoffset = `${initLen}`;
+        gsap.set(realPhoto, { opacity: 0, scale: 1.02 });
+
+        ScrollTrigger.create({
+          trigger: sketchStage,
+          start: 'top 76%',
+          once: true,
+          onEnter: playSketchToPhoto
+        });
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', playSketchToPhoto);
       }
     }
 

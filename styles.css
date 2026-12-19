@@ -743,29 +743,66 @@ h1, h2, h3, h4 {
 
 .about-portrait-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1; /* Exact 1:1 match so sketch & real portrait align pixel-for-pixel */
   border-radius: 6px;
   overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
 }
 
-.about-portrait-frame img {
+.sketch-reveal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* On archival dark mode, crisp clean framed sketch background so ink lines read clearly */
+[data-theme="dark"] .sketch-reveal-svg {
+  mix-blend-mode: normal;
+  filter: invert(0.92) contrast(1.08);
+}
+
+.about-real-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(1.02);
+  will-change: opacity, transform;
   transition: transform 0.8s var(--ease-out);
 }
 
-.about-portrait-frame:hover img {
-  transform: scale(1.025);
+.about-portrait-frame.is-photo-live:hover .about-real-photo {
+  transform: scale(1.03);
+}
+
+.sketch-pen-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sketch-pen {
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .about-portrait-cap {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin-top: 12px;
   padding-top: 10px;
@@ -775,8 +812,49 @@ h1, h2, h3, h4 {
   color: var(--ink-secondary);
 }
 
-.about-portrait-cap .hand-note {
-  font-size: 21px;
+.about-portrait-cap > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.about-portrait-cap .cap-note {
+  font-size: 20px;
+}
+
+.replay-sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s var(--ease-std), color 0.2s var(--ease-std);
+  flex-shrink: 0;
+}
+
+.replay-sketch-btn:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+/* Reduced motion: show real portrait cleanly right away */
+@media (prefers-reduced-motion: reduce) {
+  .about-real-photo {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sketch-pen-svg,
+  .replay-sketch-btn {
+    display: none !important;
+  }
 }
 
 .about-copy-col .editorial-heading {
