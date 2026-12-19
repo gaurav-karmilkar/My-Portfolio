@@ -1169,8 +1169,8 @@ document.addEventListener('DOMContentLoaded', () => {
         sfxEnabled = !sfxEnabled;
         soundBtn.setAttribute('aria-pressed', String(sfxEnabled));
         soundBtn.innerHTML = sfxEnabled
-          ? '<i class="ri-volume-up-fill" aria-hidden="true"></i><span>SFX On</span>'
-          : '<i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX Off</span>';
+          ? '<i class="ri-volume-up-fill" aria-hidden="true"></i><span>SFX</span>'
+          : '<i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX</span>';
         if (sfxEnabled) playShotSfx();
       });
     }
@@ -1186,7 +1186,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (shotCountEl) shotCountEl.textContent = '0';
         if (cannonDot) cannonDot.classList.remove('complete');
         cannonStage.classList.remove('has-fired');
-        if (trayList) trayList.innerHTML = '<span class="cannon-tray-empty">No skills fired yet — pull the trigger →</span>';
+        if (trayList) trayList.innerHTML = '';
         skillRowMap.forEach((row) => row.classList.remove('skill-fired', 'skill-pulse'));
       });
     }
