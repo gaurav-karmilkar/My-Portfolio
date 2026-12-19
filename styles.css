@@ -1697,6 +1697,10 @@ h1, h2, h3, h4 {
 /* ============================================
    CONTACT CLOSING & FOOTER
    ============================================ */
+.contact {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
 .contact-headline-wrap {
   display: flex;
   align-items: flex-end;
@@ -1940,7 +1944,7 @@ a.cd-row,
 .footer {
   background: var(--bg-soft);
   border-top: 1px solid var(--line);
-  padding: 28px 0;
+  padding: 20px 0;
 }
 
 .footer-inner {

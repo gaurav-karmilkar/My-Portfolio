@@ -376,9 +376,9 @@ document.addEventListener('DOMContentLoaded', () => {
         `C ${(w * 0.36).toFixed(1)} ${(yCredTop - 16).toFixed(1)}, ${(lxLoop + 8).toFixed(1)} ${(yCredTop + 40).toFixed(1)}, ${(lxLoop + 18).toFixed(1)} ${(yCredTop + 220).toFixed(1)}`,
         `C ${(lxLoop + 26).toFixed(1)} ${(yCredBot - 80).toFixed(1)}, ${(w * 0.34).toFixed(1)} ${(yCredBot + 36).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${(yContactTop - 36).toFixed(1)}`,
 
-        // 7. Signature Royal Pen FINALE: giant sweeping ribbon curling down from upper-right right beside "meaningful."!
-        `C ${(w * 0.88).toFixed(1)} ${(yContactTop - 68).toFixed(1)}, ${(rxLoop - 12).toFixed(1)} ${(yContactTop + 22).toFixed(1)}, ${(endX + 128).toFixed(1)} ${(endY - 58).toFixed(1)}`,
-        `C ${(endX + 64).toFixed(1)} ${(endY - 128).toFixed(1)}, ${(endX - 18).toFixed(1)} ${(endY - 54).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
+        // 7. Signature Royal Pen FINALE: silky smooth cursive ribbon curling right beside "meaningful."
+        `C ${(w * 0.9).toFixed(1)} ${(yContactTop - 52).toFixed(1)}, ${(endX + 160).toFixed(1)} ${(endY - 120).toFixed(1)}, ${(endX + 86).toFixed(1)} ${(endY - 64).toFixed(1)}`,
+        `C ${(endX + 34).toFixed(1)} ${(endY - 116).toFixed(1)}, ${(endX - 18).toFixed(1)} ${(endY - 46).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
       ].join(' ');
     }
 
