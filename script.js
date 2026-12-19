@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   runHeroCalligraphy();
 
-  // ---- 5. CONTINUOUS HAND-DRAWN SCROLL INK TRAIL (Desktop ≥ 1024px) ----
+  // ---- 5. CONTINUOUS LOOPING "ROYAL PEN" SCROLL RIBBON (Inspired by Reference Video) ----
   const pageStory = document.getElementById('pageStory');
   const inkLayer = document.getElementById('storyInkLayer');
   const inkPath = document.getElementById('storyInkPath');
@@ -262,54 +262,133 @@ document.addEventListener('DOMContentLoaded', () => {
     inkLayer.setAttribute('viewBox', `0 0 ${w} ${h}`);
     inkLayer.style.height = `${h}px`;
 
-    const refContainer = document.querySelector('#about .container');
-    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
-    const rightSpace = cRect ? (w - cRect.right) : 0;
     const isNarrow = w < 768;
-
     const pageTop = pageStory.getBoundingClientRect().top + window.scrollY;
-    const yOf = (sel, ratio = 0.5) => {
+    const rectInPage = (sel) => {
       const el = document.querySelector(sel);
       if (!el) return null;
       const r = el.getBoundingClientRect();
-      return r.top + window.scrollY - pageTop + r.height * ratio;
+      return {
+        top: r.top + window.scrollY - pageTop,
+        bottom: r.bottom + window.scrollY - pageTop,
+        left: r.left,
+        right: r.right,
+        cx: r.left + r.width * 0.5,
+        cy: r.top + window.scrollY - pageTop + r.height * 0.5,
+        w: r.width,
+        h: r.height
+      };
     };
 
-    const yHeroEnd = yOf('#hero', 0.9) || 680;
-    const yAbout = yOf('#about', 0.45) || 1200;
-    const yExp = yOf('#experience', 0.4) || 2000;
-    const ySkills = yOf('#skills', 0.35) || 2900;
-    const yProjects = yOf('#projects', 0.45) || 3700;
-    const yCred = yOf('#certifications', 0.5) || 4400;
-    const yContact = yOf('#contact', 0.22) || (h - 420);
+    // Real DOM anchors for every band so the cursive ribbon weaves cleanly through open whitespace!
+    const heroWord = rectInPage('#heroCalligraphy');
+    const heroFoot = rectInPage('#hero .hero-foot');
+    const aboutSec = rectInPage('#about');
+    const expHead = rectInPage('#experience .section-split-head');
+    const expTimeline = rectInPage('#storyTimeline');
+    const skillsSec = rectInPage('#skills');
+    const skillsRow = rectInPage('#skillCannonStage');
+    const projSec = rectInPage('#projects');
+    const credSec = rectInPage('#certifications');
+    const contactHead = rectInPage('#contact .contact-headline-wrap');
+    const meaningful = rectInPage('.contact-meaningful');
 
-    // Wide screens: graceful S-curve in the open right gutter.
-    // Laptops / tablets / phones: slim crisp right-edge rail so the pen travels EVERY section cleanly without crossing text!
-    const xGutter = rightSpace >= 52
-      ? cRect.right + rightSpace * 0.52
-      : w - (isNarrow ? 11 : 18);
-    const sway = rightSpace >= 52
-      ? Math.min(14, rightSpace * 0.2)
-      : (isNarrow ? 3 : 5);
+    const padX = isNarrow ? 20 : Math.max(48, w * 0.08);
+    const L = padX;
+    const R = w - padX;
+    const C = w * 0.5;
 
-    const d = [
-      `M ${(xGutter - sway * 0.5).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(yHeroEnd + 160).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yAbout - 120).toFixed(1)}, ${xGutter.toFixed(1)} ${yAbout.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yExp - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${yExp.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(yExp + 240).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${ySkills.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(ySkills + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yProjects - 160).toFixed(1)}, ${xGutter.toFixed(1)} ${yProjects.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(yProjects + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yCred - 160).toFixed(1)}, ${xGutter.toFixed(1)} ${yCred.toFixed(1)}`,
-      `C ${(xGutter + sway * 0.6).toFixed(1)} ${(yCred + 160).toFixed(1)}, ${(xGutter - sway * 0.5).toFixed(1)} ${(yContact - 80).toFixed(1)}, ${xGutter.toFixed(1)} ${yContact.toFixed(1)}`
-    ].join(' ');
+    // Key Y coordinates anchored to real sections
+    const yStart = heroWord ? heroWord.bottom + 24 : 380;
+    const yHeroBot = heroFoot ? heroFoot.top - 12 : 760;
+    const yAboutTop = aboutSec ? aboutSec.top + 38 : 960;
+    const yAboutBot = aboutSec ? aboutSec.bottom - 38 : 1580;
+    const yExpTop = expHead ? expHead.bottom + 14 : 1850;
+    const yExpMid = expTimeline ? expTimeline.cy : 2300;
+    const yExpBot = expTimeline ? expTimeline.bottom + 28 : 2720;
+    const ySkillsTop = skillsSec ? skillsSec.top + 40 : 2920;
+    const ySkillsGap = skillsRow ? skillsRow.bottom + 24 : 3320;
+    const ySkillsBot = skillsSec ? skillsSec.bottom - 36 : 3820;
+    const yProjTop = projSec ? projSec.top + 44 : 4000;
+    const yProjBot = projSec ? projSec.bottom - 42 : 4780;
+    const yCredTop = credSec ? credSec.top + 44 : 4980;
+    const yCredBot = credSec ? credSec.bottom - 38 : 5600;
+    const yContactTop = contactHead ? contactHead.top - 10 : 5820;
+
+    // Ending point right beside "meaningful." period — just like the Royal Pen video finale!
+    const endX = meaningful
+      ? Math.min(R - 18, meaningful.right + (isNarrow ? 18 : 42))
+      : (isNarrow ? w * 0.72 : C + 120);
+    const endY = meaningful
+      ? meaningful.cy + 14
+      : yContactTop + 140;
+
+    let d;
+    if (isNarrow) {
+      // Mobile: graceful sweeping cursive ribbon weaving cleanly between sections without crowding text
+      d = [
+        `M ${(w * 0.78).toFixed(1)} ${(yStart + 4).toFixed(1)}`,
+        `C ${(R + 6).toFixed(1)} ${(yStart + 80).toFixed(1)}, ${(R - 6).toFixed(1)} ${(yHeroBot - 80).toFixed(1)}, ${(w * 0.62).toFixed(1)} ${(yAboutTop - 8).toFixed(1)}`,
+        `C ${(w * 0.25).toFixed(1)} ${(yAboutTop + 18).toFixed(1)}, ${(R - 4).toFixed(1)} ${(yAboutTop + 34).toFixed(1)}, ${(R - 6).toFixed(1)} ${(yAboutTop + 140).toFixed(1)}`,
+        `C ${(R - 2).toFixed(1)} ${(yAboutBot - 220).toFixed(1)}, ${(R - 10).toFixed(1)} ${(yAboutBot - 40).toFixed(1)}, ${(w * 0.56).toFixed(1)} ${(yAboutBot + 10).toFixed(1)}`,
+        `C ${(w * 0.14).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}, ${(R - 8).toFixed(1)} ${(yExpTop - 28).toFixed(1)}, ${(R - 8).toFixed(1)} ${yExpTop.toFixed(1)}`,
+        `C ${(R + 4).toFixed(1)} ${(yExpMid - 60).toFixed(1)}, ${(R - 14).toFixed(1)} ${(yExpMid + 140).toFixed(1)}, ${(R - 8).toFixed(1)} ${yExpBot.toFixed(1)}`,
+        `C ${(R - 2).toFixed(1)} ${(ySkillsTop + 20).toFixed(1)}, ${(w * 0.2).toFixed(1)} ${(ySkillsGap - 18).toFixed(1)}, ${(w * 0.12).toFixed(1)} ${ySkillsGap.toFixed(1)}`,
+        `C ${(w * 0.04).toFixed(1)} ${(ySkillsGap + 18).toFixed(1)}, ${(R - 8).toFixed(1)} ${(ySkillsBot - 90).toFixed(1)}, ${(R - 6).toFixed(1)} ${ySkillsBot.toFixed(1)}`,
+        `C ${(R - 6).toFixed(1)} ${(yProjTop + 20).toFixed(1)}, ${(R - 12).toFixed(1)} ${(yProjBot - 40).toFixed(1)}, ${(R - 6).toFixed(1)} ${yProjBot.toFixed(1)}`,
+        `C ${(R - 6).toFixed(1)} ${(yCredTop + 40).toFixed(1)}, ${(R - 14).toFixed(1)} ${(yCredBot - 80).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${yCredBot.toFixed(1)}`,
+        `C ${(w * 0.44).toFixed(1)} ${(yCredBot + 40).toFixed(1)}, ${(endX + 40).toFixed(1)} ${(endY - 90).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
+      ].join(' ');
+    } else {
+      // Desktop: Full dramatic looping Royal Pen choreography (Hero → curlicue → About → Journey → Skills → Work → Credentials → Contact finale!)
+      const rxLoop = Math.min(w - 56, R + 12);
+      const lxLoop = Math.max(46, L - 12);
+      const xStart = heroWord ? Math.min(rxLoop - 40, heroWord.right - 22) : w * 0.74;
+
+      d = [
+        // 1. Swoop out from the Hero "portfolio" flourish with a graceful drop into About gap
+        `M ${xStart.toFixed(1)} ${yStart.toFixed(1)}`,
+        `C ${(xStart + 130).toFixed(1)} ${(yStart + 36).toFixed(1)}, ${(rxLoop + 10).toFixed(1)} ${(yStart + 150).toFixed(1)}, ${(w * 0.8).toFixed(1)} ${(yHeroBot - 22).toFixed(1)}`,
+        `C ${(w * 0.68).toFixed(1)} ${(yHeroBot + 42).toFixed(1)}, ${(w * 0.74).toFixed(1)} ${(yAboutTop - 32).toFixed(1)}, ${(w * 0.86).toFixed(1)} ${(yAboutTop + 6).toFixed(1)}`,
+
+        // 2. Signature curlicue loop along the top open margin of About → sweeping cleanly across the bottom gap
+        `C ${(rxLoop + 18).toFixed(1)} ${(yAboutTop + 34).toFixed(1)}, ${(rxLoop - 16).toFixed(1)} ${(yAboutTop + 260).toFixed(1)}, ${(rxLoop - 22).toFixed(1)} ${(yAboutBot - 150).toFixed(1)}`,
+        `C ${(rxLoop - 28).toFixed(1)} ${(yAboutBot + 16).toFixed(1)}, ${(w * 0.68).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}, ${(C + 60).toFixed(1)} ${(yAboutBot - 4).toFixed(1)}`,
+        // Playful cursive loop-de-loop between About & Journey
+        `C ${(C - 26).toFixed(1)} ${(yAboutBot - 32).toFixed(1)}, ${(C - 38).toFixed(1)} ${(yAboutBot + 36).toFixed(1)}, ${(C + 4).toFixed(1)} ${(yAboutBot + 24).toFixed(1)}`,
+        `C ${(C + 48).toFixed(1)} ${(yAboutBot + 12).toFixed(1)}, ${(w * 0.24).toFixed(1)} ${(yAboutBot + 54).toFixed(1)}, ${(lxLoop + 26).toFixed(1)} ${(yExpTop - 36).toFixed(1)}`,
+
+        // 3. Sweep under the Journey heading & drift gracefully down along the right-of-timeline breathing room
+        `C ${(w * 0.34).toFixed(1)} ${(yExpTop + 14).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${(yExpTop - 22).toFixed(1)}, ${(w * 0.82).toFixed(1)} ${(yExpTop + 38).toFixed(1)}`,
+        `C ${(w * 0.92).toFixed(1)} ${(yExpTop + 110).toFixed(1)}, ${(rxLoop - 18).toFixed(1)} ${(yExpMid - 60).toFixed(1)}, ${(w * 0.84).toFixed(1)} ${(yExpMid + 160).toFixed(1)}`,
+        `C ${(w * 0.78).toFixed(1)} ${(yExpBot + 10).toFixed(1)}, ${(w * 0.42).toFixed(1)} ${(yExpBot + 26).toFixed(1)}, ${(lxLoop + 18).toFixed(1)} ${(ySkillsTop + 16).toFixed(1)}`,
+
+        // 4. Cut cleanly across the open gap between the My Skills gun & the ruled ledger!
+        `C ${(lxLoop - 12).toFixed(1)} ${(ySkillsGap - 46).toFixed(1)}, ${(w * 0.26).toFixed(1)} ${(ySkillsGap + 8).toFixed(1)}, ${(C).toFixed(1)} ${(ySkillsGap - 4).toFixed(1)}`,
+        `C ${(w * 0.72).toFixed(1)} ${(ySkillsGap - 16).toFixed(1)}, ${(rxLoop - 8).toFixed(1)} ${(ySkillsGap + 14).toFixed(1)}, ${(rxLoop - 18).toFixed(1)} ${(ySkillsBot - 110).toFixed(1)}`,
+        `C ${(rxLoop - 28).toFixed(1)} ${(ySkillsBot + 18).toFixed(1)}, ${(w * 0.74).toFixed(1)} ${(yProjTop - 24).toFixed(1)}, ${(w * 0.56).toFixed(1)} ${(yProjTop + 16).toFixed(1)}`,
+
+        // 5. Trace cleanly above "Things I've built." → glide gently along the open margin down past Projects
+        `C ${(w * 0.76).toFixed(1)} ${(yProjTop + 42).toFixed(1)}, ${(rxLoop + 4).toFixed(1)} ${(yProjTop + 90).toFixed(1)}, ${(rxLoop - 8).toFixed(1)} ${(yProjTop + 280).toFixed(1)}`,
+        `C ${(rxLoop - 18).toFixed(1)} ${(yProjBot - 180).toFixed(1)}, ${(rxLoop - 6).toFixed(1)} ${(yProjBot + 28).toFixed(1)}, ${(w * 0.68).toFixed(1)} ${(yCredTop + 8).toFixed(1)}`,
+
+        // 6. Sweep across Credentials open header gap with a graceful leftward arc
+        `C ${(w * 0.36).toFixed(1)} ${(yCredTop - 16).toFixed(1)}, ${(lxLoop + 8).toFixed(1)} ${(yCredTop + 40).toFixed(1)}, ${(lxLoop + 18).toFixed(1)} ${(yCredTop + 220).toFixed(1)}`,
+        `C ${(lxLoop + 26).toFixed(1)} ${(yCredBot - 80).toFixed(1)}, ${(w * 0.34).toFixed(1)} ${(yCredBot + 36).toFixed(1)}, ${(w * 0.72).toFixed(1)} ${(yContactTop - 36).toFixed(1)}`,
+
+        // 7. Signature Royal Pen FINALE: giant sweeping ribbon curling down from upper-right right beside "meaningful."!
+        `C ${(w * 0.88).toFixed(1)} ${(yContactTop - 68).toFixed(1)}, ${(rxLoop - 12).toFixed(1)} ${(yContactTop + 22).toFixed(1)}, ${(endX + 128).toFixed(1)} ${(endY - 58).toFixed(1)}`,
+        `C ${(endX + 64).toFixed(1)} ${(endY - 128).toFixed(1)}, ${(endX - 18).toFixed(1)} ${(endY - 54).toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`
+      ].join(' ');
+    }
 
     inkPath.setAttribute('d', d);
 
+    // Subtle crisp flourish arrow at the end point pointing gently toward "meaningful."
     if (inkArrow) {
-      const ex = xGutter;
-      const ey = yContact;
       inkArrow.setAttribute(
         'd',
-        `M ${(ex - 6).toFixed(1)} ${(ey - 9).toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${(ex + 6).toFixed(1)} ${(ey - 9).toFixed(1)}`
+        `M ${(endX + 10).toFixed(1)} ${(endY - 8).toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)} L ${(endX + 12).toFixed(1)} ${(endY + 5).toFixed(1)}`
       );
     }
 
@@ -323,12 +402,12 @@ document.addEventListener('DOMContentLoaded', () => {
       inkArrow.style.strokeDashoffset = `${arrowLen}`;
     }
 
-    const penScale = isNarrow ? 0.66 : 0.96;
+    const penScale = isNarrow ? 0.68 : 1.0;
 
     inkScrollTrigger = ScrollTrigger.create({
       trigger: pageStory,
       start: 'top top',
-      end: () => `+=${Math.max(600, yContact + 180 - window.innerHeight * 0.45)}`,
+      end: () => `+=${Math.max(700, endY + 120 - window.innerHeight * 0.62)}`,
       scrub: 0.45,
       onUpdate: (self) => {
         const prog = self.progress;
@@ -336,22 +415,26 @@ document.addEventListener('DOMContentLoaded', () => {
         inkPath.style.strokeDashoffset = `${(totalLen - dist).toFixed(1)}`;
 
         if (inkArrow && arrowLen) {
-          const aProg = Math.max(0, Math.min(1, (prog - 0.94) / 0.06));
+          const aProg = Math.max(0, Math.min(1, (prog - 0.96) / 0.04));
           inkArrow.style.strokeDashoffset = `${(arrowLen * (1 - aProg)).toFixed(1)}`;
         }
 
         const pt = inkPath.getPointAtLength(dist);
-        const pt2 = inkPath.getPointAtLength(Math.min(totalLen, dist + 6));
-        const angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
-        const tilt = Math.max(-16, Math.min(16, (angle - 90) * 0.18));
+        const ptPrev = inkPath.getPointAtLength(Math.max(0, dist - 8));
+        const ptNext = inkPath.getPointAtLength(Math.min(totalLen, dist + 8));
+        const dx = ptNext.x - ptPrev.x;
+        const dy = ptNext.y - ptPrev.y;
+
+        // Realistic wrist tilt following horizontal sweep direction (just like writing across paper!)
+        const tilt = Math.max(-24, Math.min(26, dx * 0.9 + dy * 0.05));
 
         storyPen.setAttribute(
           'transform',
           `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${penScale})`
         );
 
-        // Always visible through EVERY section (About, Journey, Skills, Projects, Credentials, Contact)
-        storyPen.classList.toggle('is-visible', prog > 0.01 && prog < 0.995);
+        // Stay visible seamlessly across EVERY section — and park cleanly beside "meaningful." at the end!
+        storyPen.classList.toggle('is-visible', prog > 0.015);
       }
     });
   }
