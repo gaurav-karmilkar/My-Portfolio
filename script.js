@@ -3,6 +3,38 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // ---- THEME SWITCHER (Persisted + Syncs Canvas & Cannon) ----
+  const themeSwatches = document.querySelectorAll('.theme-swatch');
+  let accentRgb = '255, 106, 26';
+
+  function syncAccentRgb() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+    if (raw) accentRgb = raw;
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('gk-theme', theme);
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+    themeSwatches.forEach(btn => {
+      const isActive = btn.dataset.setTheme === theme;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+    syncAccentRgb();
+  }
+
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'ember');
+
+  themeSwatches.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.setTheme);
+    });
+  });
+
   // ---- NAVBAR SCROLL EFFECT ----
   const navbar = document.querySelector('.navbar');
   const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
@@ -145,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(57, 255, 20, ${this.opacity})`;
+        ctx.fillStyle = `rgba(${accentRgb}, ${this.opacity})`;
         ctx.fill();
       }
     }
@@ -167,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (dist < 150) {
             const opacity = (1 - dist / 150) * 0.15;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(57, 255, 20, ${opacity})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -283,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const btn = this.querySelector('.form-submit');
       const originalText = btn.innerHTML;
       btn.innerHTML = '<i class="ri-check-line"></i> Message Sent!';
-      btn.style.background = '#2bcc10';
+      btn.style.background = 'var(--accent-dim)';
       setTimeout(() => {
         btn.innerHTML = originalText;
         btn.style.background = '';
@@ -310,19 +342,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (cannonStage && cannonArena && billsLayer && gunWrap && gunTrigger && muzzleAnchor) {
     const SKILLS_AMMO = [
-      { name: 'Python', cat: 'Programming', pct: '85%', icon: 'ri-terminal-box-fill', color: '#39FF14' },
-      { name: 'Java', cat: 'Programming', pct: '80%', icon: 'ri-cup-fill', color: '#39FF14' },
-      { name: 'JavaScript', cat: 'Programming', pct: '78%', icon: 'ri-javascript-fill', color: '#39FF14' },
-      { name: 'HTML5', cat: 'Web Dev', pct: '92%', icon: 'ri-html5-fill', color: '#00f5a0' },
-      { name: 'CSS3', cat: 'Web Dev', pct: '88%', icon: 'ri-css3-fill', color: '#00f5a0' },
-      { name: 'Responsive Design', cat: 'Web Dev', pct: '85%', icon: 'ri-smartphone-line', color: '#00f5a0' },
-      { name: 'AWS Services', cat: 'Cloud', pct: '75%', icon: 'ri-amazon-fill', color: '#b4ff39' },
-      { name: 'Git & GitHub', cat: 'DevOps', pct: '82%', icon: 'ri-git-branch-fill', color: '#b4ff39' },
-      { name: 'Cloud Architecture', cat: 'Cloud', pct: '70%', icon: 'ri-cloud-fill', color: '#b4ff39' },
-      { name: 'Figma', cat: 'UI/UX', pct: '82%', icon: 'ri-pen-nib-fill', color: '#2de8b4' },
-      { name: 'Stitch (Google)', cat: 'UI/UX', pct: '75%', icon: 'ri-sparkling-fill', color: '#2de8b4' },
-      { name: 'Canva', cat: 'Design', pct: '88%', icon: 'ri-palette-fill', color: '#2de8b4' },
-      { name: 'VS Code', cat: 'Tools', pct: '90%', icon: 'ri-code-box-fill', color: '#2de8b4' }
+      { name: 'Python', cat: 'Programming', pct: '85%', icon: 'ri-terminal-box-fill', color: 'var(--bill-c1)' },
+      { name: 'Java', cat: 'Programming', pct: '80%', icon: 'ri-cup-fill', color: 'var(--bill-c1)' },
+      { name: 'JavaScript', cat: 'Programming', pct: '78%', icon: 'ri-javascript-fill', color: 'var(--bill-c1)' },
+      { name: 'HTML5', cat: 'Web Dev', pct: '92%', icon: 'ri-html5-fill', color: 'var(--bill-c2)' },
+      { name: 'CSS3', cat: 'Web Dev', pct: '88%', icon: 'ri-css3-fill', color: 'var(--bill-c2)' },
+      { name: 'Responsive Design', cat: 'Web Dev', pct: '85%', icon: 'ri-smartphone-line', color: 'var(--bill-c2)' },
+      { name: 'AWS Services', cat: 'Cloud', pct: '75%', icon: 'ri-amazon-fill', color: 'var(--bill-c3)' },
+      { name: 'Git & GitHub', cat: 'DevOps', pct: '82%', icon: 'ri-git-branch-fill', color: 'var(--bill-c3)' },
+      { name: 'Cloud Architecture', cat: 'Cloud', pct: '70%', icon: 'ri-cloud-fill', color: 'var(--bill-c3)' },
+      { name: 'Figma', cat: 'UI/UX', pct: '82%', icon: 'ri-pen-nib-fill', color: 'var(--bill-c4)' },
+      { name: 'Stitch (Google)', cat: 'UI/UX', pct: '75%', icon: 'ri-sparkling-fill', color: 'var(--bill-c4)' },
+      { name: 'Canva', cat: 'Design', pct: '88%', icon: 'ri-palette-fill', color: 'var(--bill-c4)' },
+      { name: 'VS Code', cat: 'Tools', pct: '90%', icon: 'ri-code-box-fill', color: 'var(--bill-c4)' }
     ];
 
     if (totalCountEl) totalCountEl.textContent = SKILLS_AMMO.length;
@@ -540,13 +572,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const el = acquireBillNode();
       updateBillContent(el, skill);
 
-      // Launch trajectory adapted for desktop (rightward arc) vs mobile (up-right fan)
+      // Launch trajectory adapted for desktop (rightward arc) vs mobile (tight upward fan)
       const angleDeg = isCompact
-        ? -118 + Math.random() * 56
+        ? -128 + Math.random() * 44
         : -32 + Math.random() * 40;
       const angle = (angleDeg * Math.PI) / 180;
       const speed = isCompact
-        ? 250 + Math.random() * 140
+        ? 220 + Math.random() * 115
         : 430 + Math.random() * 250;
 
       activeBills.push({

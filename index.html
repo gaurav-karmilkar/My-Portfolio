@@ -21,6 +21,11 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function(){try{var t=localStorage.getItem('gk-theme')||'ember';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','ember');}})();
+  </script>
 </head>
 <body>
 
@@ -40,10 +45,19 @@
         <a href="#contact" class="nav-cta">Let's Talk</a>
       </div>
 
-      <div class="nav-toggle" id="navToggle">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="nav-actions">
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-swatch" data-set-theme="ember" title="Ember Dark (Orange)" aria-label="Ember Dark theme"></button>
+          <button type="button" class="theme-swatch" data-set-theme="editorial" title="Editorial Light (White & Orange)" aria-label="Editorial Light theme"></button>
+          <button type="button" class="theme-swatch" data-set-theme="emerald" title="Emerald Dark (Green)" aria-label="Emerald Dark theme"></button>
+          <button type="button" class="theme-swatch" data-set-theme="cobalt" title="Cobalt Dark (Blue)" aria-label="Cobalt Dark theme"></button>
+        </div>
+
+        <div class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </div>
   </nav>
@@ -91,7 +105,7 @@
               <div class="hero-stat-label">Projects</div>
             </div>
             <div class="hero-stat">
-              <div class="hero-stat-value" data-count="3">0</div>
+              <div class="hero-stat-value" data-count="4">0</div>
               <div class="hero-stat-label">Certifications</div>
             </div>
             <div class="hero-stat">
@@ -193,7 +207,7 @@
               <div class="about-stat-label">Projects</div>
             </div>
             <div class="about-stat-card">
-              <div class="about-stat-value" data-count="3">0</div>
+              <div class="about-stat-value" data-count="4">0</div>
               <div class="about-stat-label">Certifications</div>
             </div>
             <div class="about-stat-card">
@@ -324,7 +338,7 @@
             </div>
             <div class="cannon-controls">
               <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
-                <i class="ri-flashlight-fill"></i><span>Burst ×5</span>
+                <i class="ri-flashlight-fill"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
               </button>
               <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
                 <i class="ri-volume-mute-fill"></i><span>SFX Off</span>
@@ -433,8 +447,8 @@
                     <path d="M -8 24 C -2 39 4 50 11 60 C 12 63 8 67 4 66 C -5 62 -15 52 -19 36 L -21 24 Z" fill="url(#gunTriggerGrad)" stroke="#5c0208" stroke-width="1.4" stroke-linejoin="round"/>
                     <!-- Trigger specular edge -->
                     <path d="M -5 29 C 0 41 4 50 9 58" stroke="rgba(255,210,214,0.65)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                    <!-- Subtle neon focus/hover ring on trigger -->
-                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="#39FF14" stroke-width="1.8"/>
+                    <!-- Subtle accent focus/hover ring on trigger -->
+                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
                   </g>
 
                   <!-- Lanyard Loop at bottom heel -->
@@ -477,7 +491,7 @@
                   <!-- Dark Bill Ejector Slot -->
                   <rect x="131" y="-34" width="7.5" height="44" rx="2.5" fill="#090a09" stroke="#2d0205" stroke-width="1"/>
                   <!-- Tiny peeking skill-bill edge inside slot -->
-                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="#39FF14" opacity="0.65" class="muzzle-bill-peek"/>
+                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="var(--accent)" opacity="0.8" class="muzzle-bill-peek"/>
                   <!-- Exact muzzle spawn anchor -->
                   <circle id="muzzleAnchor" cx="137" cy="-12" r="2" fill="transparent"/>
 
@@ -507,10 +521,10 @@
 
                 <!-- Pointer callout pointing directly at the trigger -->
                 <g class="trigger-callout" id="triggerCallout">
-                  <path d="M 272 246 Q 248 242 222 204" stroke="#39FF14" stroke-width="1.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
-                  <polygon points="219,199 229,204 221,210" fill="#39FF14"/>
-                  <rect x="268" y="232" width="128" height="28" rx="14" fill="rgba(12, 18, 13, 0.92)" stroke="rgba(57, 255, 20, 0.45)" stroke-width="1.2"/>
-                  <text x="332" y="250" text-anchor="middle" fill="#39FF14" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">PULL TRIGGER</text>
+                  <path d="M 272 246 Q 248 242 222 204" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+                  <polygon points="219,199 229,204 221,210" fill="var(--accent)"/>
+                  <rect x="268" y="232" width="128" height="28" rx="14" fill="rgba(16, 13, 11, 0.92)" stroke="rgba(var(--accent-rgb), 0.55)" stroke-width="1.2"/>
+                  <text x="332" y="250" text-anchor="middle" fill="var(--accent)" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">PULL TRIGGER</text>
                 </g>
               </svg>
             </div>
