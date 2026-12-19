@@ -105,7 +105,7 @@
 
           <!-- Authentic SVG Stroke Calligraphy written live by the Royal Pen -->
           <div class="hero-calligraphy-wrap" aria-label="portfolio">
-            <svg class="hero-calligraphy-svg" id="heroCalligraphy" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Handwritten portfolio wordmark">
+            <svg class="hero-calligraphy-svg" id="heroCalligraphy" viewBox="-10 0 778 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Handwritten portfolio wordmark">
               <!-- Invisible subtle pencil guide underneath -->
               <g class="calligraphy-guide" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 38 118 C 52 96 64 82 68 82 C 62 122 52 174 46 202"/>
@@ -120,10 +120,9 @@
                 <path d="M 632 96 C 600 94 590 128 604 144 C 618 158 654 144 654 116 C 654 100 642 94 632 96 C 640 116 660 124 686 116 C 708 110 726 102 740 94"/>
                 <path d="M 278 70 C 306 66 336 62 362 62"/>
                 <path d="M 366 94 C 390 90 416 86 436 84"/>
-                <path d="M 571 68 C 575 65 581 67 581 71 C 581 76 575 78 571 75 C 569 73 569 70 571 68"/>
               </g>
 
-              <!-- Animated royal ink strokes -->
+              <!-- Animated burnt-orange ink strokes -->
               <g class="calligraphy-ink" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
                 <path class="draw-stroke" d="M 38 118 C 52 96 64 82 68 82 C 62 122 52 174 46 202"/>
                 <path class="draw-stroke" d="M 60 116 C 74 84 118 82 114 116 C 110 144 74 150 58 134"/>
@@ -137,8 +136,9 @@
                 <path class="draw-stroke" d="M 632 96 C 600 94 590 128 604 144 C 618 158 654 144 654 116 C 654 100 642 94 632 96 C 640 116 660 124 686 116 C 708 110 726 102 740 94"/>
                 <path class="draw-stroke draw-accent" d="M 278 70 C 306 66 336 62 362 62"/>
                 <path class="draw-stroke draw-accent" d="M 366 94 C 390 90 416 86 436 84"/>
-                <path class="draw-stroke draw-accent" d="M 571 68 C 575 65 581 67 581 71 C 581 76 575 78 571 75 C 569 73 569 70 571 68"/>
               </g>
+              <!-- Solid calligraphic ink dot for "i" -->
+              <circle class="draw-dot" id="iDot" cx="575" cy="71" r="5" fill="currentColor"/>
 
               <!-- Hero Fountain Pen synced directly to the active stroke nib -->
               <g class="hero-pen" id="heroPen" transform="translate(38, 118)" aria-hidden="true">
@@ -164,7 +164,7 @@
           </h1>
 
           <p class="hero-desc hero-stagger">
-            Computer Science student blending full-stack engineering, UI/UX direction, and AWS cloud — shipping clean software that feels human.
+            Computer Science student blending full-stack engineering, UI/UX direction, and AWS cloud to ship clean, human-centered software.
           </p>
 
           <div class="hero-actions hero-stagger">
@@ -351,53 +351,63 @@
       </div>
     </section>
 
-    <!-- ==================== TOOLKIT / SKILLS (No % + Interactive My Skills Cannon) ==================== -->
+    <!-- ==================== TOOLKIT / SKILLS (Open Right-Side Cannon — No Box!) ==================== -->
     <section class="skills" id="skills">
-      <div class="container">
+      <!-- Unboxed full-section falling bills layer (skills shoot left & fall naturally below the gun!) -->
+      <div class="cannon-bills-layer" id="cannonBillsLayer" aria-hidden="true"></div>
+
+      <div class="container skills-container">
         <div class="section-eyebrow">
           <span class="eyebrow-num">03</span>
           <span class="eyebrow-title">Toolkit</span>
           <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <div class="section-split-head">
-          <h2 class="editorial-heading reveal-lines">
-            <span class="line-mask"><span class="line-inner">Tools &amp; <em class="serif-em">craft.</em></span></span>
-          </h2>
-          <p class="hand-margin-note">pull the trigger or tap any skill ↓</p>
-        </div>
+        <!-- Split Header: Left Copy & Controls · Right Unboxed "My Skills." Gun aiming LEFT -->
+        <div class="skills-hero-row" id="skillCannonStage">
+          <div class="skills-intro-col">
+            <h2 class="editorial-heading reveal-lines">
+              <span class="line-mask"><span class="line-inner">Tools &amp; <em class="serif-em">craft.</em></span></span>
+            </h2>
+            <p class="skills-lead-copy">
+              Pull the trigger on the right — every skill shoots out and falls straight onto the sheet below. Click any ledger row to fire it directly.
+            </p>
 
-        <!-- Preserved Signature Interactive Feature: Red "My Skills." Cash Cannon -->
-        <div class="skill-cannon-stage" id="skillCannonStage" aria-label="Interactive My Skills cannon">
-          <div class="cannon-bg-grid" aria-hidden="true"></div>
-
-          <div class="cannon-hud">
-            <div class="cannon-counter" aria-live="polite">
-              <span class="cannon-dot" aria-hidden="true"></span>
-              <span>LOADED: <strong id="skillsShotCount">0</strong> / <span id="skillsTotalCount">13</span> SKILLS</span>
+            <!-- Clean unboxed inline controls (all functional!) -->
+            <div class="cannon-toolbar">
+              <span class="cannon-counter" aria-live="polite">
+                <span class="cannon-dot" aria-hidden="true"></span>
+                <span><strong id="skillsShotCount">0</strong> / <span id="skillsTotalCount">13</span> fired</span>
+              </span>
+              <div class="cannon-controls">
+                <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
+                  <i class="ri-flashlight-fill" aria-hidden="true"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
+                </button>
+                <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
+                  <i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX Off</span>
+                </button>
+                <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Clear fired bills &amp; reset counter" aria-label="Reset cannon">
+                  <i class="ri-refresh-line" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-            <div class="cannon-controls">
-              <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
-                <i class="ri-flashlight-fill" aria-hidden="true"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
-              </button>
-              <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
-                <i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX Off</span>
-              </button>
-              <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Clear fired bills &amp; reset counter" aria-label="Reset cannon">
-                <i class="ri-refresh-line" aria-hidden="true"></i>
-              </button>
+
+            <!-- Quiet flat fired-skills tray -->
+            <div class="cannon-tray" id="cannonTray">
+              <div class="cannon-tray-list" id="cannonTrayList">
+                <span class="cannon-tray-empty">No skills fired yet — pull the trigger →</span>
+              </div>
             </div>
           </div>
 
-          <div class="cannon-arena" id="cannonArena">
-            <div class="cannon-bills-layer" id="cannonBillsLayer" aria-hidden="true"></div>
-
+          <!-- Right-side Unboxed Glossy Red "My Skills." Gun aiming LEFT -->
+          <div class="cannon-open-right" id="cannonArena">
             <div class="cannon-muzzle-fx" id="cannonMuzzleFx" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </div>
 
             <div class="cannon-gun-wrap" id="cannonGunWrap">
-              <svg class="cannon-gun-svg" id="cannonGunSvg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red My Skills cash cannon">
+              <svg class="cannon-gun-svg" id="cannonGunSvg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red My Skills cash cannon pointing left">
                 <defs>
                   <linearGradient id="gunBodyGrad" x1="0" y1="0" x2="0.15" y2="1">
                     <stop offset="0%" stop-color="#ff3442"/>
@@ -442,15 +452,17 @@
                     <stop offset="100%" stop-color="#4f545c"/>
                   </radialGradient>
                   <radialGradient id="gunShadowGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#000000" stop-opacity="0.5"/>
-                    <stop offset="65%" stop-color="#000000" stop-opacity="0.18"/>
+                    <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+                    <stop offset="65%" stop-color="#000000" stop-opacity="0.07"/>
                     <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
 
-                <ellipse cx="188" cy="296" rx="128" ry="18" fill="url(#gunShadowGrad)"/>
+                <!-- Subtle paper contact shadow -->
+                <ellipse cx="222" cy="296" rx="126" ry="15" fill="url(#gunShadowGrad)"/>
 
-                <g transform="translate(198, 134) rotate(-17)">
+                <!-- Gun housing mirrored horizontally so it aims LEFT/UP-LEFT -->
+                <g transform="translate(232, 134) scale(-1, 1) rotate(-17)">
                   <path d="M 38 24 L 22 69 Q 18 80 6 80 L -28 80 Q -38 80 -36 68 L -30 42 L -20 42 L -25 65 Q -26 70 -20 70 L 3 70 Q 10 70 13 63 L 26 24 Z" fill="url(#gunGripGrad)" stroke="#5c0208" stroke-width="1.5" stroke-linejoin="round"/>
                   <path d="M 27 25 L 14 63 Q 11 70 3 70 L -20 70" stroke="rgba(255,150,158,0.45)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
@@ -458,7 +470,7 @@
                     <rect x="-34" y="18" width="76" height="68" rx="14" fill="transparent" pointer-events="all"/>
                     <path d="M -8 24 C -2 39 4 50 11 60 C 12 63 8 67 4 66 C -5 62 -15 52 -19 36 L -21 24 Z" fill="url(#gunTriggerGrad)" stroke="#5c0208" stroke-width="1.4" stroke-linejoin="round"/>
                     <path d="M -5 29 C 0 41 4 50 9 58" stroke="rgba(255,210,214,0.65)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="#F7F5EF" stroke-width="1.6"/>
+                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="var(--accent-ink)" stroke-width="1.8"/>
                   </g>
 
                   <path d="M -94 128 L -114 139 Q -120 142 -117 148 L -108 158 Q -104 162 -98 159 L -80 147 Z" fill="#8f050f" stroke="#4d0207" stroke-width="1.5"/>
@@ -484,7 +496,7 @@
 
                   <path d="M 128 -54 L 144 -40 L 144 20 Q 144 30 134 32 L 122 32 L 128 -54 Z" fill="url(#gunMuzzleGrad)" stroke="#3d0206" stroke-width="1.4" stroke-linejoin="round"/>
                   <rect x="131" y="-34" width="7.5" height="44" rx="2.5" fill="#111111" stroke="#2d0205" stroke-width="1"/>
-                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="#F7F5EF" opacity="0.85" class="muzzle-bill-peek"/>
+                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="#F7F5EF" opacity="0.9" class="muzzle-bill-peek"/>
                   <circle id="muzzleAnchor" cx="137" cy="-12" r="2" fill="transparent"/>
 
                   <rect x="-108" y="-54" width="236" height="86" rx="10" fill="url(#gunBodyGrad)" stroke="#5c0208" stroke-width="1.6"/>
@@ -498,7 +510,8 @@
                   <circle cx="112" cy="-38" r="3" fill="#470207" opacity="0.7"/>
                   <circle cx="112" cy="14" r="3" fill="#470207" opacity="0.7"/>
 
-                  <g transform="translate(16, -2)">
+                  <!-- Counter-mirrored text so "My Skills." reads crisply left-to-right! -->
+                  <g transform="translate(8, -2) scale(-1, 1)">
                     <text x="2" y="12" text-anchor="middle" fill="#6b030a" font-size="45">
                       <tspan font-family="'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif" font-weight="800" letter-spacing="-2">My </tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="52">Skills.</tspan>
                     </text>
@@ -508,25 +521,14 @@
                   </g>
                 </g>
 
+                <!-- Pointer callout pointing directly at the mirrored trigger -->
                 <g class="trigger-callout" id="triggerCallout">
-                  <path d="M 272 246 Q 248 242 222 204" stroke="#F7F5EF" stroke-width="1.5" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
-                  <polygon points="219,199 229,204 221,210" fill="#F7F5EF"/>
-                  <rect x="268" y="232" width="126" height="28" rx="14" fill="#171717" stroke="rgba(247, 245, 239, 0.35)" stroke-width="1"/>
-                  <text x="331" y="250" text-anchor="middle" fill="#F7F5EF" font-family="'Inter', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4">PULL TRIGGER</text>
+                  <path d="M 156 248 Q 186 242 208 204" stroke="var(--accent-ink)" stroke-width="1.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+                  <polygon points="211,199 201,204 209,210" fill="var(--accent-ink)"/>
+                  <rect x="36" y="234" width="124" height="28" rx="14" fill="var(--ink)"/>
+                  <text x="98" y="252" text-anchor="middle" fill="var(--bg)" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">PULL TRIGGER</text>
                 </g>
               </svg>
-            </div>
-
-            <div class="cannon-hint" id="cannonHint">
-              <span class="cannon-hint-hand">click or hold the trigger!</span>
-              <small>Press <kbd>Space</kbd> when focused</small>
-            </div>
-          </div>
-
-          <div class="cannon-tray" id="cannonTray">
-            <span class="cannon-tray-label"><i class="ri-stack-line" aria-hidden="true"></i> Fired:</span>
-            <div class="cannon-tray-list" id="cannonTrayList">
-              <span class="cannon-tray-empty">No skills fired yet — pull the trigger.</span>
             </div>
           </div>
         </div>

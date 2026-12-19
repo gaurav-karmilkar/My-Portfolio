@@ -65,16 +65,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Smooth anchor scrolling (Lenis-aware)
+  // Smooth anchor scrolling (Lenis-aware, special top handling for #hero)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
       if (!href || href === '#') return;
+      e.preventDefault();
+      if (href === '#hero') {
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 0.9 });
+        } else {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+        return;
+      }
       const target = document.querySelector(href);
       if (!target) return;
-      e.preventDefault();
       if (lenis) {
-        lenis.scrollTo(target, { offset: -64, duration: 1.0 });
+        lenis.scrollTo(target, { offset: -64, duration: 0.95 });
       } else {
         target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
@@ -115,15 +123,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const y = window.scrollY;
     if (navbar) navbar.classList.toggle('scrolled', y > 36);
 
-    const probe = y + window.innerHeight * 0.32;
+    // Clear all active underlines cleanly while at Hero top
+    if (y < 180) {
+      navLinks.forEach((l) => l.classList.remove('active'));
+      navTick = false;
+      return;
+    }
+
+    // Use viewport-relative getBoundingClientRect (immune to GSAP pin-spacer offsets)
+    const probeY = window.innerHeight * 0.34;
+    let activeId = '';
     sections.forEach((sec) => {
-      const top = sec.offsetTop;
-      const bottom = top + sec.offsetHeight;
-      if (probe >= top && probe < bottom) {
-        const id = sec.id;
-        navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+      if (sec.id === 'hero') return;
+      const r = sec.getBoundingClientRect();
+      if (r.top <= probeY && r.bottom >= probeY) {
+        activeId = sec.id;
       }
     });
+    navLinks.forEach((l) => l.classList.toggle('active', activeId !== '' && l.getAttribute('href') === `#${activeId}`));
     navTick = false;
   }
 
@@ -195,6 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorTime += segDur + (idx >= 9 ? 0.035 : 0.008);
     });
 
+    // Pop solid calligraphic "i" dot cleanly
+    const iDot = document.getElementById('iDot');
+    if (iDot) {
+      gsap.set(iDot, { scale: 0, transformOrigin: 'center center' });
+      tl.to(iDot, { scale: 1, duration: 0.16, ease: 'back.out(2.2)' }, cursorTime - 0.12);
+    }
+
     // Lift pen cleanly away after finishing the last flourish
     if (heroPen) {
       tl.to(heroPen, {
@@ -227,7 +251,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const w = pageStory.clientWidth;
-    if (w < 1024 || prefersReducedMotion || !hasGSAP) {
+    const refContainer = document.querySelector('#about .container');
+    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
+    const rightSpace = cRect ? (w - cRect.right) : 0;
+
+    // Only draw side-gutter pen when there is genuinely open space (>= 60px) so it NEVER crosses text
+    if (w < 1260 || rightSpace < 60 || prefersReducedMotion || !hasGSAP) {
       inkPath.setAttribute('d', '');
       if (inkArrow) inkArrow.setAttribute('d', '');
       storyPen.classList.remove('is-visible');
@@ -246,40 +275,35 @@ document.addEventListener('DOMContentLoaded', () => {
       return r.top + window.scrollY - pageTop + r.height * ratio;
     };
 
-    const yHeroEnd = yOf('#hero', 0.92) || 700;
+    const yHeroEnd = yOf('#hero', 0.94) || 700;
     const yAbout = yOf('#about', 0.45) || 1200;
-    const yExp = yOf('#experience', 0.35) || 2000;
-    const ySkills = yOf('#skills', 0.25) || 2900;
+    const yExp = yOf('#experience', 0.4) || 2000;
+    const ySkills = yOf('#skills', 0.35) || 2900;
     const yCred = yOf('#certifications', 0.5) || 4400;
     const yContactTop = yOf('#contact', 0.14) || 5000;
 
-    // Route ink strictly through the open outer gutters beside .container so it stays above section backgrounds without crossing content
-    const refContainer = document.querySelector('#about .container');
-    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
-    const gutterLeft = cRect && cRect.left > 44 ? cRect.left * 0.5 : 22;
-    const gutterRight = cRect && (w - cRect.right) > 44 ? cRect.right + (w - cRect.right) * 0.5 : w - 22;
-    const xRight = Math.min(w - 22, gutterRight);
-    const xLeft = Math.max(22, gutterLeft);
-    const xCenter = w * 0.5;
+    // Stay strictly inside the open RIGHT outer margin gutter — never sweeping across text!
+    const xGutter = cRect.right + rightSpace * 0.52;
+    const sway = Math.min(12, rightSpace * 0.18);
 
     const d = [
-      `M ${(xCenter + 40).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
-      `C ${(xCenter + 190).toFixed(1)} ${(yHeroEnd + 80).toFixed(1)}, ${xRight.toFixed(1)} ${(yHeroEnd + 95).toFixed(1)}, ${xRight.toFixed(1)} ${yAbout.toFixed(1)}`,
-      `C ${xRight.toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${xRight.toFixed(1)} ${(yExp - 140).toFixed(1)}, ${xRight.toFixed(1)} ${yExp.toFixed(1)}`,
-      `C ${xRight.toFixed(1)} ${(yExp + 240).toFixed(1)}, ${xLeft.toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${xLeft.toFixed(1)} ${ySkills.toFixed(1)}`,
-      `C ${xLeft.toFixed(1)} ${(ySkills + 320).toFixed(1)}, ${xLeft.toFixed(1)} ${(yCred - 220).toFixed(1)}, ${xLeft.toFixed(1)} ${yCred.toFixed(1)}`,
-      `C ${xLeft.toFixed(1)} ${(yCred + 180).toFixed(1)}, ${(xCenter - 180).toFixed(1)} ${(yContactTop - 50).toFixed(1)}, ${(xCenter - 36).toFixed(1)} ${(yContactTop + 18).toFixed(1)}`
+      `M ${(xGutter - sway * 0.6).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
+      `C ${(xGutter + sway).toFixed(1)} ${(yHeroEnd + 160).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yAbout - 120).toFixed(1)}, ${xGutter.toFixed(1)} ${yAbout.toFixed(1)}`,
+      `C ${(xGutter + sway).toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yExp - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${yExp.toFixed(1)}`,
+      `C ${(xGutter + sway).toFixed(1)} ${(yExp + 240).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${ySkills.toFixed(1)}`,
+      `C ${(xGutter + sway).toFixed(1)} ${(ySkills + 320).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yCred - 220).toFixed(1)}, ${xGutter.toFixed(1)} ${yCred.toFixed(1)}`,
+      `C ${(xGutter + sway * 0.6).toFixed(1)} ${(yCred + 160).toFixed(1)}, ${(xGutter - sway * 0.5).toFixed(1)} ${(yContactTop - 60).toFixed(1)}, ${(xGutter - sway * 0.8).toFixed(1)} ${(yContactTop + 26).toFixed(1)}`
     ].join(' ');
 
     inkPath.setAttribute('d', d);
 
-    // Subtle ending arrowhead pointing toward the closing Contact headline
+    // Subtle ending arrowhead pointing downward into Contact
     if (inkArrow) {
-      const ex = xCenter - 36;
-      const ey = yContactTop + 18;
+      const ex = xGutter - sway * 0.8;
+      const ey = yContactTop + 26;
       inkArrow.setAttribute(
         'd',
-        `M ${(ex - 11).toFixed(1)} ${(ey - 6).toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${(ex - 10).toFixed(1)} ${(ey + 7).toFixed(1)}`
+        `M ${(ex - 7).toFixed(1)} ${(ey - 9).toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${(ex + 7).toFixed(1)} ${(ey - 9).toFixed(1)}`
       );
     }
 
@@ -854,14 +878,21 @@ document.addEventListener('DOMContentLoaded', () => {
       playShotSfx();
       markSkillCollected(skill);
 
+      const skillsSection = document.getElementById('skills') || cannonArena;
+      const layerRect = skillsSection.getBoundingClientRect();
       const arenaRect = cannonArena.getBoundingClientRect();
       const muzzleRect = muzzleAnchor.getBoundingClientRect();
-      const startX = muzzleRect.left + muzzleRect.width * 0.5 - arenaRect.left;
-      const startY = muzzleRect.top + muzzleRect.height * 0.5 - arenaRect.top;
-      const isCompact = arenaRect.width < 680;
 
+      // Spawn coordinates in the FULL #skills section so bills fall straight below the gun across the open page!
+      const startX = muzzleRect.left + muzzleRect.width * 0.5 - layerRect.left;
+      const startY = muzzleRect.top + muzzleRect.height * 0.5 - layerRect.top;
+      const isCompact = layerRect.width < 760;
+
+      // Muzzle sparks anchored inside #cannonArena
       if (muzzleFx && !prefersReducedMotion) {
-        muzzleFx.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+        const fxX = muzzleRect.left + muzzleRect.width * 0.5 - arenaRect.left;
+        const fxY = muzzleRect.top + muzzleRect.height * 0.5 - arenaRect.top;
+        muzzleFx.style.transform = `translate3d(${fxX}px, ${fxY}px, 0)`;
         muzzleFx.classList.remove('is-firing');
         void muzzleFx.offsetWidth;
         muzzleFx.classList.add('is-firing');
@@ -877,9 +908,14 @@ document.addEventListener('DOMContentLoaded', () => {
       body.lastElementChild.textContent = skill.name;
       el.lastElementChild.textContent = skill.idx;
 
-      const angleDeg = isCompact ? -128 + Math.random() * 44 : -32 + Math.random() * 40;
+      // Aim LEFT/UP-LEFT out of the right-side gun, then gravity drops bills gracefully DOWN BELOW over the sheet!
+      const angleDeg = isCompact
+        ? -132 + Math.random() * 44
+        : -168 + Math.random() * 34;
       const angle = (angleDeg * Math.PI) / 180;
-      const speed = isCompact ? 220 + Math.random() * 115 : 420 + Math.random() * 240;
+      const speed = isCompact
+        ? 230 + Math.random() * 140
+        : 380 + Math.random() * 280;
 
       activeBills.push({
         el,
@@ -887,16 +923,16 @@ document.addEventListener('DOMContentLoaded', () => {
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        gravity: prefersReducedMotion ? 22 : isCompact ? 190 + Math.random() * 70 : 210 + Math.random() * 80,
-        drag: 1.45 + Math.random() * 0.45,
-        swayFreq: 4 + Math.random() * 3,
-        swayAmp: prefersReducedMotion ? 0 : 26 + Math.random() * 30,
-        flutterFreq: 5.5 + Math.random() * 3,
+        gravity: prefersReducedMotion ? 45 : 320 + Math.random() * 110,
+        drag: 0.95 + Math.random() * 0.35,
+        swayFreq: 3.8 + Math.random() * 2.8,
+        swayAmp: prefersReducedMotion ? 0 : 32 + Math.random() * 36,
+        flutterFreq: 5.2 + Math.random() * 2.8,
         phase: Math.random() * Math.PI * 2,
-        rotZ: (Math.random() - 0.5) * 26,
-        spinZ: prefersReducedMotion ? 0 : (Math.random() - 0.5) * 130,
+        rotZ: (Math.random() - 0.5) * 28,
+        spinZ: prefersReducedMotion ? 0 : (Math.random() - 0.5) * 140,
         age: 0,
-        life: 2.3 + Math.random() * 0.8
+        life: 2.6 + Math.random() * 0.9
       });
 
       if (!rafId) {
@@ -985,7 +1021,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (shotCountEl) shotCountEl.textContent = '0';
         if (cannonDot) cannonDot.classList.remove('complete');
         cannonStage.classList.remove('has-fired');
-        if (trayList) trayList.innerHTML = '<span class="cannon-tray-empty">No skills fired yet — pull the trigger.</span>';
+        if (trayList) trayList.innerHTML = '<span class="cannon-tray-empty">No skills fired yet — pull the trigger →</span>';
         skillRowMap.forEach((row) => row.classList.remove('skill-fired', 'skill-pulse'));
       });
     }
