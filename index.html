@@ -8,10 +8,10 @@
   <meta name="keywords" content="Gaurav Karmilkar, Full Stack Developer, Web Developer, UI/UX Designer, Cloud Computing, AWS, Portfolio">
   <meta name="author" content="Gaurav Karmilkar">
   
-  <!-- Fonts: Helvetica Neue (system) + Inter fallback + Instrument Serif Italic -->
+  <!-- Fonts: Helvetica Neue Bold (system) + Inter 400-900 (Swiss neo-grotesque fallback) + Instrument Serif Italic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
@@ -22,9 +22,9 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 
-  <!-- Prevent theme flash -->
+  <!-- Prevent theme flash (Light / Dark mode only) -->
   <script>
-    (function(){try{var t=localStorage.getItem('gk-theme')||'ember';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','ember');}})();
+    (function(){try{var m=localStorage.getItem('gk-mode');if(m!=='light'&&m!=='dark'){m='light';}document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
   </script>
 </head>
 <body>
@@ -46,14 +46,13 @@
       </div>
 
       <div class="nav-actions">
-        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Color theme">
-          <button type="button" class="theme-swatch" data-set-theme="ember" title="Ember Dark (Orange)" aria-label="Ember Dark theme"></button>
-          <button type="button" class="theme-swatch" data-set-theme="editorial" title="Editorial Light (White & Orange)" aria-label="Editorial Light theme"></button>
-          <button type="button" class="theme-swatch" data-set-theme="emerald" title="Emerald Dark (Green)" aria-label="Emerald Dark theme"></button>
-          <button type="button" class="theme-swatch" data-set-theme="cobalt" title="Cobalt Dark (Blue)" aria-label="Cobalt Dark theme"></button>
-        </div>
+        <button type="button" class="mode-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light / dark mode">
+          <i class="ri-moon-clear-line mode-icon-dark" aria-hidden="true"></i>
+          <i class="ri-sun-line mode-icon-light" aria-hidden="true"></i>
+          <span class="mode-label">Dark</span>
+        </button>
 
-        <div class="nav-toggle" id="navToggle">
+        <div class="nav-toggle" id="navToggle" role="button" tabindex="0" aria-label="Toggle navigation menu">
           <span></span>
           <span></span>
           <span></span>
@@ -126,7 +125,7 @@
           <div class="hero-poster">
             <div class="hero-poster-backdrop" aria-hidden="true"></div>
             <div class="hero-poster-frame">
-              <img src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar">
+              <img src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
               <div class="hero-poster-caption">
                 <span class="poster-index">01 / PORTRAIT</span>
                 <span class="poster-loc">Amravati, IN</span>
@@ -163,7 +162,7 @@
         <!-- Left - Image -->
         <div class="about-image-wrapper reveal">
           <div class="about-image">
-            <img src="assets/images/gaurav-profile.jpg" alt="About Gaurav Karmilkar">
+            <img src="assets/images/gaurav-profile.jpg" alt="About Gaurav Karmilkar" loading="lazy" decoding="async">
           </div>
           <div class="about-image-accent"></div>
           <div class="about-image-dot-grid"></div>
@@ -689,7 +688,7 @@
           <!-- Project 1 -->
           <div class="project-card reveal">
             <div class="project-image">
-              <img src="assets/images/project-placewise.png" alt="PlaceWise Platform">
+              <img src="assets/images/project-placewise.png" alt="PlaceWise Platform" loading="lazy" decoding="async">
               <div class="project-image-overlay">
                 <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
                   <i class="ri-external-link-line"></i>
@@ -712,7 +711,7 @@
           <!-- Project 2 -->
           <div class="project-card reveal reveal-delay-1">
             <div class="project-image">
-              <img src="assets/images/project-medisarthi.png" alt="MediSarthi Platform">
+              <img src="assets/images/project-medisarthi.png" alt="MediSarthi Platform" loading="lazy" decoding="async">
               <div class="project-image-overlay">
                 <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
                   <i class="ri-external-link-line"></i>
@@ -735,7 +734,7 @@
           <!-- Project 3 -->
           <div class="project-card reveal reveal-delay-2">
             <div class="project-image">
-              <img src="assets/images/project-academic.png" alt="Academic Rescue Platform">
+              <img src="assets/images/project-academic.png" alt="Academic Rescue Platform" loading="lazy" decoding="async">
               <div class="project-image-overlay">
                 <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
                   <i class="ri-external-link-line"></i>

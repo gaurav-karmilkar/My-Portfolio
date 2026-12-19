@@ -3,44 +3,54 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ---- THEME SWITCHER (Persisted across sessions) ----
-  const themeSwatches = document.querySelectorAll('.theme-swatch');
+  // ---- LIGHT / DARK MODE TOGGLE (Single Burnt-Orange Theme) ----
+  const themeToggle = document.getElementById('themeToggle');
+  const modeLabel = themeToggle ? themeToggle.querySelector('.mode-label') : null;
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
+  function applyMode(mode) {
+    const next = mode === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
     try {
-      localStorage.setItem('gk-theme', theme);
+      localStorage.setItem('gk-mode', next);
     } catch (_) {
       // Ignore storage restrictions
     }
-    themeSwatches.forEach(btn => {
-      const isActive = btn.dataset.setTheme === theme;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-pressed', String(isActive));
+    if (themeToggle) {
+      const toMode = next === 'dark' ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-label', `Switch to ${toMode} mode`);
+      themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+      if (modeLabel) modeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+    }
+  }
+
+  applyMode(document.documentElement.getAttribute('data-theme') || 'light');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyMode(current === 'dark' ? 'light' : 'dark');
     });
   }
 
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'ember');
-
-  themeSwatches.forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.setTheme);
-    });
-  });
-
-  // ---- NAVBAR SCROLL EFFECT ----
+  // ---- NAVBAR SCROLL EFFECT (Passive + rAF throttled) ----
   const navbar = document.querySelector('.navbar');
   const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
   const sections = document.querySelectorAll('section[id]');
+  let scrollTicking = false;
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-    updateActiveNavLink();
-  });
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      updateActiveNavLink();
+      scrollTicking = false;
+    });
+  }, { passive: true });
 
   function updateActiveNavLink() {
     const scrollY = window.scrollY + 120;
