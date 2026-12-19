@@ -3,14 +3,8 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ---- THEME SWITCHER (Persisted + Syncs Canvas & Cannon) ----
+  // ---- THEME SWITCHER (Persisted across sessions) ----
   const themeSwatches = document.querySelectorAll('.theme-swatch');
-  let accentRgb = '255, 106, 26';
-
-  function syncAccentRgb() {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
-    if (raw) accentRgb = raw;
-  }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -24,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
     });
-    syncAccentRgb();
   }
 
   applyTheme(document.documentElement.getAttribute('data-theme') || 'ember');
@@ -84,144 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ---- TYPING ANIMATION ----
-  const typedTextEl = document.querySelector('.typed-text');
-  const roles = [
-    'Full Stack Developer',
-    'UI/UX Designer',
-    'Cloud & DevOps Enthusiast',
-    'Problem Solver'
-  ];
-  let roleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 80;
-
-  function typeText() {
-    const currentRole = roles[roleIndex];
-
-    if (isDeleting) {
-      typedTextEl.textContent = currentRole.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 40;
-    } else {
-      typedTextEl.textContent = currentRole.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 80;
-    }
-
-    if (!isDeleting && charIndex === currentRole.length) {
-      typingSpeed = 2000; // Pause at end
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      typingSpeed = 400; // Pause before new word
-    }
-
-    setTimeout(typeText, typingSpeed);
-  }
-
-  if (typedTextEl) {
-    setTimeout(typeText, 1000);
-  }
-
-  // ---- PARTICLE CANVAS ----
-  const canvas = document.getElementById('heroCanvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animId;
-
-    function resizeCanvas() {
-      const hero = canvas.parentElement;
-      canvas.width = hero.offsetWidth;
-      canvas.height = hero.offsetHeight;
-    }
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-
-      reset() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.5 + 0.1;
-        this.fadeSpeed = Math.random() * 0.005 + 0.002;
-        this.fadingIn = true;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.fadingIn) {
-          this.opacity += this.fadeSpeed;
-          if (this.opacity >= 0.6) this.fadingIn = false;
-        } else {
-          this.opacity -= this.fadeSpeed;
-          if (this.opacity <= 0) this.reset();
-        }
-
-        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${accentRgb}, ${this.opacity})`;
-        ctx.fill();
-      }
-    }
-
-    // Create particles
-    const particleCount = Math.min(60, Math.floor((canvas.width * canvas.height) / 15000));
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    // Draw connections
-    function drawConnections() {
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 150) {
-            const opacity = (1 - dist / 150) * 0.15;
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(${accentRgb}, ${opacity})`;
-            ctx.lineWidth = 0.5;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      drawConnections();
-      animId = requestAnimationFrame(animateParticles);
-    }
-
-    animateParticles();
-  }
-
   // ---- SCROLL REVEAL ANIMATIONS ----
   const revealElements = document.querySelectorAll('.reveal');
 
@@ -237,23 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
-
-  // ---- SKILL BAR ANIMATION ----
-  const skillBars = document.querySelectorAll('.skill-bar-fill');
-
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        const width = bar.getAttribute('data-width');
-        bar.style.width = width + '%';
-      }
-    });
-  }, {
-    threshold: 0.3
-  });
-
-  skillBars.forEach(bar => skillObserver.observe(bar));
 
   // ---- COUNTER ANIMATION ----
   const counters = document.querySelectorAll('[data-count]');
@@ -342,19 +180,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (cannonStage && cannonArena && billsLayer && gunWrap && gunTrigger && muzzleAnchor) {
     const SKILLS_AMMO = [
-      { name: 'Python', cat: 'Programming', pct: '85%', icon: 'ri-terminal-box-fill', color: 'var(--bill-c1)' },
-      { name: 'Java', cat: 'Programming', pct: '80%', icon: 'ri-cup-fill', color: 'var(--bill-c1)' },
-      { name: 'JavaScript', cat: 'Programming', pct: '78%', icon: 'ri-javascript-fill', color: 'var(--bill-c1)' },
-      { name: 'HTML5', cat: 'Web Dev', pct: '92%', icon: 'ri-html5-fill', color: 'var(--bill-c2)' },
-      { name: 'CSS3', cat: 'Web Dev', pct: '88%', icon: 'ri-css3-fill', color: 'var(--bill-c2)' },
-      { name: 'Responsive Design', cat: 'Web Dev', pct: '85%', icon: 'ri-smartphone-line', color: 'var(--bill-c2)' },
-      { name: 'AWS Services', cat: 'Cloud', pct: '75%', icon: 'ri-amazon-fill', color: 'var(--bill-c3)' },
-      { name: 'Git & GitHub', cat: 'DevOps', pct: '82%', icon: 'ri-git-branch-fill', color: 'var(--bill-c3)' },
-      { name: 'Cloud Architecture', cat: 'Cloud', pct: '70%', icon: 'ri-cloud-fill', color: 'var(--bill-c3)' },
-      { name: 'Figma', cat: 'UI/UX', pct: '82%', icon: 'ri-pen-nib-fill', color: 'var(--bill-c4)' },
-      { name: 'Stitch (Google)', cat: 'UI/UX', pct: '75%', icon: 'ri-sparkling-fill', color: 'var(--bill-c4)' },
-      { name: 'Canva', cat: 'Design', pct: '88%', icon: 'ri-palette-fill', color: 'var(--bill-c4)' },
-      { name: 'VS Code', cat: 'Tools', pct: '90%', icon: 'ri-code-box-fill', color: 'var(--bill-c4)' }
+      { name: 'Python', cat: 'programming', pct: '01', icon: 'ri-terminal-box-fill', color: 'var(--bill-c1)' },
+      { name: 'Java', cat: 'programming', pct: '02', icon: 'ri-cup-fill', color: 'var(--bill-c1)' },
+      { name: 'JavaScript', cat: 'programming', pct: '03', icon: 'ri-javascript-fill', color: 'var(--bill-c1)' },
+      { name: 'HTML5', cat: 'web dev', pct: '04', icon: 'ri-html5-fill', color: 'var(--bill-c2)' },
+      { name: 'CSS3', cat: 'web dev', pct: '05', icon: 'ri-css3-fill', color: 'var(--bill-c2)' },
+      { name: 'Responsive Design', cat: 'web dev', pct: '06', icon: 'ri-smartphone-line', color: 'var(--bill-c2)' },
+      { name: 'AWS Services', cat: 'cloud', pct: '07', icon: 'ri-amazon-fill', color: 'var(--bill-c3)' },
+      { name: 'Git & GitHub', cat: 'devops', pct: '08', icon: 'ri-git-branch-fill', color: 'var(--bill-c3)' },
+      { name: 'Cloud Architecture', cat: 'cloud', pct: '09', icon: 'ri-cloud-fill', color: 'var(--bill-c3)' },
+      { name: 'Figma', cat: 'ui / ux', pct: '10', icon: 'ri-pen-nib-fill', color: 'var(--bill-c4)' },
+      { name: 'Stitch (Google)', cat: 'ui / ux', pct: '11', icon: 'ri-sparkling-fill', color: 'var(--bill-c4)' },
+      { name: 'Canva', cat: 'design', pct: '12', icon: 'ri-palette-fill', color: 'var(--bill-c4)' },
+      { name: 'VS Code', cat: 'tools', pct: '13', icon: 'ri-code-box-fill', color: 'var(--bill-c4)' }
     ];
 
     if (totalCountEl) totalCountEl.textContent = SKILLS_AMMO.length;
@@ -546,9 +384,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    function shootSkill() {
-      const skill = SKILLS_AMMO[ammoIndex % SKILLS_AMMO.length];
-      ammoIndex++;
+    function shootSkill(specificSkill) {
+      let skill = specificSkill;
+      if (!skill || !skill.name) {
+        skill = SKILLS_AMMO[ammoIndex % SKILLS_AMMO.length];
+        ammoIndex++;
+      }
 
       cannonStage.classList.add('has-fired');
       playRecoil();
@@ -616,16 +457,41 @@ document.addEventListener('DOMContentLoaded', () => {
       burstTimers.forEach(t => clearTimeout(t));
       burstTimers = [];
       for (let i = 0; i < count; i++) {
-        burstTimers.push(setTimeout(shootSkill, i * 115));
+        burstTimers.push(setTimeout(() => shootSkill(), i * 115));
       }
     }
+
+    // Clicking any skill row in the editorial ledger fires that exact skill!
+    skillRowMap.forEach((row, skillName) => {
+      const match = SKILLS_AMMO.find(s => s.name === skillName);
+      if (!match) return;
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+      row.title = `Fire ${skillName} from the cannon`;
+      const fireRow = () => {
+        const rect = cannonStage.getBoundingClientRect();
+        if (rect.bottom < 80 || rect.top > window.innerHeight * 0.7) {
+          cannonStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => shootSkill(match), 320);
+        } else {
+          shootSkill(match);
+        }
+      };
+      row.addEventListener('click', fireRow);
+      row.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          fireRow();
+        }
+      });
+    });
 
     // Trigger pointer interactions (click = single shot, hold = rapid-fire!)
     gunTrigger.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       shootSkill();
       stopHoldFire();
-      holdTimer = setInterval(shootSkill, 165);
+      holdTimer = setInterval(() => shootSkill(), 165);
     });
 
     window.addEventListener('pointerup', stopHoldFire);

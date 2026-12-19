@@ -8,10 +8,10 @@
   <meta name="keywords" content="Gaurav Karmilkar, Full Stack Developer, Web Developer, UI/UX Designer, Cloud Computing, AWS, Portfolio">
   <meta name="author" content="Gaurav Karmilkar">
   
-  <!-- Fonts -->
+  <!-- Fonts: Helvetica Neue (system) + Inter fallback + Instrument Serif Italic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
@@ -33,7 +33,7 @@
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="#hero" class="nav-logo">
-        Gaurav<span class="dot"></span>
+        gaurav<span class="serif-accent">k.</span>
       </a>
 
       <div class="nav-links" id="navLinks">
@@ -65,90 +65,97 @@
   <main>
     <!-- ==================== HERO SECTION ==================== -->
     <section class="hero" id="hero">
-      <canvas class="hero-canvas" id="heroCanvas"></canvas>
-      <div class="hero-gradient hero-gradient-1"></div>
-      <div class="hero-gradient hero-gradient-2"></div>
+      <div class="hero-arch-grid" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">gk<span class="serif-italic">.</span></div>
+      <div class="hero-gradient hero-gradient-1" aria-hidden="true"></div>
 
       <div class="container">
-        <!-- Left Content -->
+        <!-- Left Editorial Masthead -->
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            Open to Opportunities
+          <div class="hero-eyebrow">
+            <span class="eyebrow-square" aria-hidden="true"></span>
+            <span>Available for Internships &amp; Creative Builds</span>
           </div>
 
           <h1 class="hero-name">
-            Gaurav<br>
-            <span class="gradient-text">Karmilkar</span>
+            <span class="hn-sans">gaurav</span>
+            <span class="hn-serif-row">
+              <span class="hn-serif">karmilkar</span><span class="hn-period" aria-hidden="true"></span>
+            </span>
           </h1>
 
-          <div class="hero-title-wrapper">
-            I'm a <span class="typed-text"></span><span class="cursor"></span>
-          </div>
-
-          <p class="hero-description">
-            Passionate CS Engineering student building innovative solutions with modern web technologies, cloud infrastructure, and creative design thinking.
+          <p class="hero-lead">
+            Computer Science engineer shaping <em class="serif-inline">intentional</em> web products, clean UI systems, and AWS cloud foundations.
           </p>
+
+          <div class="hero-meta-strip">
+            <span>Full Stack Dev</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>UI / UX Design</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>AWS &amp; DevOps</span>
+          </div>
 
           <div class="hero-buttons">
             <a href="#projects" class="btn-primary">
-              View Projects <i class="ri-arrow-right-line"></i>
+              Selected Work <i class="ri-arrow-right-up-line"></i>
             </a>
-            <a href="#contact" class="btn-secondary">
-              <i class="ri-mail-line"></i> Contact Me
+            <a href="#skills" class="btn-secondary">
+              Pull Skill Cannon <i class="ri-crosshair-2-line"></i>
             </a>
           </div>
 
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-value" data-count="3" data-suffix="+">0</div>
-              <div class="hero-stat-label">Projects</div>
+              <div class="hero-stat-label">Shipped Projects</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value" data-count="4">0</div>
-              <div class="hero-stat-label">Certifications</div>
+              <div class="hero-stat-label">Credentials</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value" data-count="8.2" data-suffix="">0</div>
-              <div class="hero-stat-label">CGPA</div>
+              <div class="hero-stat-label">B.Tech CGPA</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Visual -->
+        <!-- Right Editorial Portrait Poster (Semaan-inspired) -->
         <div class="hero-visual">
-          <div class="hero-visual-wrapper">
-            <div class="hero-visual-ring"></div>
-            <div class="hero-visual-ring-2"></div>
-            <div class="hero-visual-center">
-              <img src="assets/images/gaurav-profile.jpg" alt="Gaurav Karmilkar">
+          <div class="hero-poster">
+            <div class="hero-poster-backdrop" aria-hidden="true"></div>
+            <div class="hero-poster-frame">
+              <img src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar">
+              <div class="hero-poster-caption">
+                <span class="poster-index">01 / PORTRAIT</span>
+                <span class="poster-loc">Amravati, IN</span>
+              </div>
             </div>
-
-            <!-- Floating badges around the visual -->
-            <div class="hero-float-badge">
-              <i class="ri-aws-fill"></i> AWS Certified
-            </div>
-            <div class="hero-float-badge">
-              <i class="ri-google-fill"></i> GSA 2026
-            </div>
-            <div class="hero-float-badge">
-              <i class="ri-code-s-slash-fill"></i> Full Stack
-            </div>
-            <div class="hero-float-badge">
-              <i class="ri-cloud-fill"></i> Cloud
+            <div class="hero-poster-stamp" aria-hidden="true">
+              <span class="stamp-role">Google Student Ambassador</span>
+              <span class="stamp-year"><em>'26</em></span>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator">
-        <div class="scroll-mouse">
-          <div class="scroll-mouse-dot"></div>
-        </div>
-        <span>Scroll</span>
       </div>
     </section>
+
+    <!-- ==================== KINETIC EDITORIAL MARQUEE ==================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Full Stack</span><em class="mq-serif">engineering</em><span class="mq-sep"></span>
+        <span>UI / UX</span><em class="mq-serif">direction</em><span class="mq-sep"></span>
+        <span>AWS Cloud</span><em class="mq-serif">foundations</em><span class="mq-sep"></span>
+        <span>Figma &amp; Stitch</span><em class="mq-serif">systems</em><span class="mq-sep"></span>
+        <span>Hackathons</span><em class="mq-serif">&amp; community</em><span class="mq-sep"></span>
+        <span>Full Stack</span><em class="mq-serif">engineering</em><span class="mq-sep"></span>
+        <span>UI / UX</span><em class="mq-serif">direction</em><span class="mq-sep"></span>
+        <span>AWS Cloud</span><em class="mq-serif">foundations</em><span class="mq-sep"></span>
+        <span>Figma &amp; Stitch</span><em class="mq-serif">systems</em><span class="mq-sep"></span>
+        <span>Hackathons</span><em class="mq-serif">&amp; community</em><span class="mq-sep"></span>
+      </div>
+    </div>
 
     <!-- ==================== ABOUT SECTION ==================== -->
     <section class="about" id="about">
@@ -164,8 +171,8 @@
 
         <!-- Right - Text -->
         <div class="about-text">
-          <span class="section-label reveal">About Me</span>
-          <h2 class="section-title reveal reveal-delay-1">Turning Ideas Into<br><span class="accent">Digital Reality</span></h2>
+          <span class="section-label reveal"><span class="idx">01</span> About</span>
+          <h2 class="section-title reveal reveal-delay-1">Turning ideas into <em class="serif-display">digital craft.</em></h2>
           <p class="about-description reveal reveal-delay-2">
             Motivated and enthusiastic Computer Science Engineering student at Prof. Ram Meghe Institute of Technology & Research, Amravati. With a strong foundation in Python, Java, Web Development, and Cloud Computing, I'm an active Google Student Ambassador and AWS Student Builder with experience in project development, community engagement, and hackathons. Passionate about building innovative solutions and contributing to real-world impact.
           </p>
@@ -226,10 +233,12 @@
     <!-- ==================== EXPERIENCE / TIMELINE ==================== -->
     <section class="experience" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">My Journey</span>
-          <h2 class="section-title reveal reveal-delay-1">Education & <span class="accent">Experience</span></h2>
-          <p class="section-subtitle reveal reveal-delay-2">A timeline of my academic journey and community involvement.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-label reveal"><span class="idx">02</span> Journey</span>
+            <h2 class="section-title reveal reveal-delay-1">Education &amp; <em class="serif-display">experience.</em></h2>
+          </div>
+          <p class="section-subtitle reveal reveal-delay-2">From classroom fundamentals to building communities with Google &amp; AWS.</p>
         </div>
 
         <div class="timeline">
@@ -319,10 +328,12 @@
     <!-- ==================== SKILLS SECTION ==================== -->
     <section class="skills" id="skills">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">What I Know</span>
-          <h2 class="section-title reveal reveal-delay-1">Technical <span class="accent">Skills</span></h2>
-          <p class="section-subtitle reveal reveal-delay-2">Pull the trigger on the <strong class="accent">My Skills</strong> cannon to fire my tech stack across the screen — or browse the full breakdown below.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-label reveal"><span class="idx">03</span> Toolkit</span>
+            <h2 class="section-title reveal reveal-delay-1">My <em class="serif-display">skills.</em></h2>
+          </div>
+          <p class="section-subtitle reveal reveal-delay-2">Pull the trigger on the cannon to fire my stack across the screen — click any row below to inspect or shoot it again.</p>
         </div>
 
         <!-- ==================== MY SKILLS INTERACTIVE CANNON ==================== -->
@@ -510,12 +521,16 @@
                   <circle cx="112" cy="-38" r="3" fill="#470207" opacity="0.7"/>
                   <circle cx="112" cy="14" r="3" fill="#470207" opacity="0.7"/>
 
-                  <!-- Iconic Branded Wordmark: "My Skills" (Supreme Futura Bold Italic vibe) -->
-                  <g transform="translate(18, -2)">
+                  <!-- Iconic Branded Wordmark: "My Skills" (Helvetica Neue Bold × Instrument Serif Italic) -->
+                  <g transform="translate(16, -2)">
                     <!-- Subtle embossed dark shadow -->
-                    <text x="2.2" y="12.2" text-anchor="middle" fill="#6b030a" font-family="'Outfit', 'Inter', sans-serif" font-size="44" font-weight="800" font-style="italic" letter-spacing="-1.4">My Skills</text>
+                    <text x="2" y="12" text-anchor="middle" fill="#6b030a" font-size="45">
+                      <tspan font-family="'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif" font-weight="800" letter-spacing="-2">My </tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="52">Skills.</tspan>
+                    </text>
                     <!-- Crisp white wordmark -->
-                    <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="'Outfit', 'Inter', sans-serif" font-size="44" font-weight="800" font-style="italic" letter-spacing="-1.4">My Skills</text>
+                    <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-size="45">
+                      <tspan font-family="'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif" font-weight="800" letter-spacing="-2">My </tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="52">Skills.</tspan>
+                    </text>
                   </g>
                 </g>
 
@@ -546,95 +561,112 @@
           </div>
         </div>
 
-        <div class="skills-grid">
+        <!-- Editorial Ruled Skills Ledger (No fake % bars) -->
+        <div class="skills-grid skills-ledger">
           <!-- Programming Languages -->
           <div class="skill-category reveal">
-            <div class="skill-category-icon">
-              <i class="ri-code-s-slash-fill"></i>
+            <div class="skill-cat-head">
+              <span class="skill-cat-num">01</span>
+              <div>
+                <h3>Programming</h3>
+                <span class="skill-cat-sub">Core logic &amp; scripting</span>
+              </div>
+              <i class="ri-code-s-slash-line skill-cat-icon" aria-hidden="true"></i>
             </div>
-            <h3>Programming</h3>
             <div class="skill-list">
               <div class="skill-item" data-skill="Python">
                 <span class="skill-item-name">Python</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                <span class="skill-item-tag">Automation &amp; backends</span>
               </div>
               <div class="skill-item" data-skill="Java">
                 <span class="skill-item-name">Java</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                <span class="skill-item-tag">OOP &amp; DSA</span>
               </div>
               <div class="skill-item" data-skill="JavaScript">
                 <span class="skill-item-name">JavaScript</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+                <span class="skill-item-tag">Interactive UIs</span>
               </div>
             </div>
           </div>
 
           <!-- Web Development -->
           <div class="skill-category reveal reveal-delay-1">
-            <div class="skill-category-icon">
-              <i class="ri-layout-4-fill"></i>
+            <div class="skill-cat-head">
+              <span class="skill-cat-num">02</span>
+              <div>
+                <h3>Web Development</h3>
+                <span class="skill-cat-sub">Structure, style &amp; speed</span>
+              </div>
+              <i class="ri-layout-4-line skill-cat-icon" aria-hidden="true"></i>
             </div>
-            <h3>Web Development</h3>
             <div class="skill-list">
               <div class="skill-item" data-skill="HTML5">
                 <span class="skill-item-name">HTML5</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+                <span class="skill-item-tag">Semantic markup</span>
               </div>
               <div class="skill-item" data-skill="CSS3">
                 <span class="skill-item-name">CSS3</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                <span class="skill-item-tag">Motion &amp; layout</span>
               </div>
               <div class="skill-item" data-skill="Responsive Design">
                 <span class="skill-item-name">Responsive Design</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                <span class="skill-item-tag">Mobile-first grids</span>
               </div>
             </div>
           </div>
 
           <!-- Cloud & DevOps -->
           <div class="skill-category reveal reveal-delay-2">
-            <div class="skill-category-icon">
-              <i class="ri-cloud-fill"></i>
+            <div class="skill-cat-head">
+              <span class="skill-cat-num">03</span>
+              <div>
+                <h3>Cloud &amp; DevOps</h3>
+                <span class="skill-cat-sub">Deploy &amp; scale cleanly</span>
+              </div>
+              <i class="ri-cloud-line skill-cat-icon" aria-hidden="true"></i>
             </div>
-            <h3>Cloud & DevOps</h3>
             <div class="skill-list">
               <div class="skill-item" data-skill="AWS Services">
                 <span class="skill-item-name">AWS Services</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                <span class="skill-item-tag">Certified practitioner</span>
               </div>
               <div class="skill-item" data-skill="Git & GitHub">
-                <span class="skill-item-name">Git & GitHub</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                <span class="skill-item-name">Git &amp; GitHub</span>
+                <span class="skill-item-tag">Version control</span>
               </div>
               <div class="skill-item" data-skill="Cloud Architecture">
                 <span class="skill-item-name">Cloud Architecture</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div>
+                <span class="skill-item-tag">Foundations</span>
               </div>
             </div>
           </div>
 
           <!-- Tools & UI/UX -->
           <div class="skill-category reveal reveal-delay-3">
-            <div class="skill-category-icon">
-              <i class="ri-tools-fill"></i>
+            <div class="skill-cat-head">
+              <span class="skill-cat-num">04</span>
+              <div>
+                <h3>Tools &amp; UI/UX</h3>
+                <span class="skill-cat-sub">Craft &amp; prototyping</span>
+              </div>
+              <i class="ri-pen-nib-line skill-cat-icon" aria-hidden="true"></i>
             </div>
-            <h3>Tools & UI/UX</h3>
             <div class="skill-list">
               <div class="skill-item" data-skill="Figma">
                 <span class="skill-item-name">Figma</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+                <span class="skill-item-tag">Wireframes &amp; systems</span>
               </div>
               <div class="skill-item" data-skill="Stitch (Google)">
                 <span class="skill-item-name">Stitch (Google)</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+                <span class="skill-item-tag">Rapid UI concepts</span>
               </div>
               <div class="skill-item" data-skill="Canva">
                 <span class="skill-item-name">Canva</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                <span class="skill-item-tag">Event branding</span>
               </div>
               <div class="skill-item" data-skill="VS Code">
                 <span class="skill-item-name">VS Code</span>
-                <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                <span class="skill-item-tag">Daily editor</span>
               </div>
             </div>
           </div>
@@ -645,10 +677,12 @@
     <!-- ==================== PROJECTS SECTION ==================== -->
     <section class="projects" id="projects">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">My Work</span>
-          <h2 class="section-title reveal reveal-delay-1">Featured <span class="accent">Projects</span></h2>
-          <p class="section-subtitle reveal reveal-delay-2">Innovative solutions I've built to solve real-world problems.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-label reveal"><span class="idx">04</span> Selected Work</span>
+            <h2 class="section-title reveal reveal-delay-1">Featured <em class="serif-display">projects.</em></h2>
+          </div>
+          <p class="section-subtitle reveal reveal-delay-2">Practical web tools designed for students, healthcare access, and campus placements.</p>
         </div>
 
         <div class="projects-grid">
@@ -727,10 +761,12 @@
     <!-- ==================== CERTIFICATIONS SECTION ==================== -->
     <section class="certifications" id="certifications">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label reveal">Credentials</span>
-          <h2 class="section-title reveal reveal-delay-1">Certifications & <span class="accent">Achievements</span></h2>
-          <p class="section-subtitle reveal reveal-delay-2">Recognized certifications and accomplishments in tech and cloud.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-label reveal"><span class="idx">05</span> Credentials</span>
+            <h2 class="section-title reveal reveal-delay-1">Proof of <em class="serif-display">work.</em></h2>
+          </div>
+          <p class="section-subtitle reveal reveal-delay-2">Verified certifications, ambassador programs, and hackathon milestones.</p>
         </div>
 
         <div class="certs-grid">
@@ -802,8 +838,8 @@
       <div class="container">
         <!-- Left - Info -->
         <div class="contact-info">
-          <span class="section-label reveal">Get in Touch</span>
-          <h2 class="section-title reveal reveal-delay-1">Let's Work<br><span class="accent">Together</span></h2>
+          <span class="section-label reveal"><span class="idx">06</span> Contact</span>
+          <h2 class="section-title reveal reveal-delay-1">Let's build <em class="serif-display">something real.</em></h2>
           <p class="section-subtitle reveal reveal-delay-2">
             Have a project in mind or want to collaborate? Feel free to reach out. I'm always excited to discuss new ideas and opportunities.
           </p>
@@ -880,19 +916,21 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== FOOTER COLOPHON ==================== -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-left">
-        <span class="footer-logo">Gaurav<span class="dot"></span></span>
-        <span class="footer-copy">© 2025 All rights reserved.</span>
-      </div>
-
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="https://github.com/gaurav-karmilkar" target="_blank">GitHub</a>
+      <div class="footer-colophon">
+        <a href="#hero" class="footer-mega">gaurav <em class="serif-display">karmilkar.</em></a>
+        <div class="footer-meta">
+          <span class="footer-copy">© 2026 Gaurav Karmilkar — Set in Helvetica Neue &amp; Instrument Serif.</span>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+            <a href="https://github.com/gaurav-karmilkar" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
