@@ -253,18 +253,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const yCred = yOf('#certifications', 0.5) || 4400;
     const yContactTop = yOf('#contact', 0.14) || 5000;
 
-    // Gentle curves tucked into the outer margins so ink NEVER crosses readable text
-    const xRight = Math.min(w - 34, w * 0.945);
-    const xLeft = Math.max(34, w * 0.055);
+    // Route ink strictly through the open outer gutters beside .container so it stays above section backgrounds without crossing content
+    const refContainer = document.querySelector('#about .container');
+    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
+    const gutterLeft = cRect && cRect.left > 44 ? cRect.left * 0.5 : 22;
+    const gutterRight = cRect && (w - cRect.right) > 44 ? cRect.right + (w - cRect.right) * 0.5 : w - 22;
+    const xRight = Math.min(w - 22, gutterRight);
+    const xLeft = Math.max(22, gutterLeft);
     const xCenter = w * 0.5;
 
     const d = [
       `M ${(xCenter + 40).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
-      `C ${(xCenter + 190).toFixed(1)} ${(yHeroEnd + 90).toFixed(1)}, ${xRight.toFixed(1)} ${(yHeroEnd + 110).toFixed(1)}, ${(xRight - 14).toFixed(1)} ${yAbout.toFixed(1)}`,
-      `C ${(xRight - 28).toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${xRight.toFixed(1)} ${(yExp - 140).toFixed(1)}, ${(xRight - 18).toFixed(1)} ${yExp.toFixed(1)}`,
-      `C ${(xRight - 42).toFixed(1)} ${(yExp + 240).toFixed(1)}, ${xLeft.toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${(xLeft + 14).toFixed(1)} ${ySkills.toFixed(1)}`,
-      `C ${(xLeft + 6).toFixed(1)} ${(ySkills + 320).toFixed(1)}, ${(xLeft + 4).toFixed(1)} ${(yCred - 220).toFixed(1)}, ${(xLeft + 18).toFixed(1)} ${yCred.toFixed(1)}`,
-      `C ${(xLeft + 28).toFixed(1)} ${(yCred + 180).toFixed(1)}, ${(xCenter - 180).toFixed(1)} ${(yContactTop - 50).toFixed(1)}, ${(xCenter - 36).toFixed(1)} ${(yContactTop + 18).toFixed(1)}`
+      `C ${(xCenter + 190).toFixed(1)} ${(yHeroEnd + 80).toFixed(1)}, ${xRight.toFixed(1)} ${(yHeroEnd + 95).toFixed(1)}, ${xRight.toFixed(1)} ${yAbout.toFixed(1)}`,
+      `C ${xRight.toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${xRight.toFixed(1)} ${(yExp - 140).toFixed(1)}, ${xRight.toFixed(1)} ${yExp.toFixed(1)}`,
+      `C ${xRight.toFixed(1)} ${(yExp + 240).toFixed(1)}, ${xLeft.toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${xLeft.toFixed(1)} ${ySkills.toFixed(1)}`,
+      `C ${xLeft.toFixed(1)} ${(ySkills + 320).toFixed(1)}, ${xLeft.toFixed(1)} ${(yCred - 220).toFixed(1)}, ${xLeft.toFixed(1)} ${yCred.toFixed(1)}`,
+      `C ${xLeft.toFixed(1)} ${(yCred + 180).toFixed(1)}, ${(xCenter - 180).toFixed(1)} ${(yContactTop - 50).toFixed(1)}, ${(xCenter - 36).toFixed(1)} ${(yContactTop + 18).toFixed(1)}`
     ].join(' ');
 
     inkPath.setAttribute('d', d);

@@ -13,8 +13,8 @@
   --ink-muted: #7B766E;
   --line: rgba(23, 23, 23, 0.11);
   --line-strong: rgba(23, 23, 23, 0.22);
-  --accent-ink: #243D80;       /* Signature Royal Fountain-Pen Ink */
-  --accent-warm: #B84A24;      /* Restrained heritage sienna dot/note */
+  --accent-ink: #C84B1A;       /* Signature Editorial Burnt Orange Ink */
+  --accent-warm: #9E3610;      /* Deeper terracotta for annotations & metadata */
   --accent-contrast: #F7F5EF;
   --nav-bg: rgba(247, 245, 239, 0.9);
   --grain-opacity: 0.032;
@@ -25,9 +25,9 @@
   --stage-bar: rgba(20, 18, 16, 0.9);
   --bill-bg: #1F1C19;
   --bill-c1: #E0764E;
-  --bill-c2: #89A6F0;
+  --bill-c2: #FF944D;
   --bill-c3: #C8A96B;
-  --bill-c4: #7CC4A8;
+  --bill-c4: #F2A65A;
 
   /* Typography — Max 3 Complementary Typefaces */
   --font-sans: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
@@ -51,8 +51,8 @@
   --ink-muted: #847E74;
   --line: rgba(242, 239, 233, 0.11);
   --line-strong: rgba(242, 239, 233, 0.24);
-  --accent-ink: #8BA8F2;
-  --accent-warm: #E27A52;
+  --accent-ink: #FF7A33;
+  --accent-warm: #F49D6E;
   --accent-contrast: #131210;
   --nav-bg: rgba(19, 18, 16, 0.9);
   --grain-opacity: 0.025;
@@ -352,14 +352,14 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 6; /* Above opaque section backgrounds & cards, below navbar (800) */
   color: var(--accent-ink);
   overflow: visible;
 }
 
 .story-ink-path,
 .story-ink-arrow {
-  opacity: 0.42;
+  opacity: 0.56;
 }
 
 .story-pen {
@@ -374,7 +374,7 @@ h1, h2, h3, h4 {
 
 [data-theme="dark"] .story-ink-path,
 [data-theme="dark"] .story-ink-arrow {
-  opacity: 0.36;
+  opacity: 0.5;
 }
 
 /* ============================================
@@ -407,23 +407,22 @@ h1, h2, h3, h4 {
 }
 
 .nav-logo {
-  font-family: var(--font-sans);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   color: var(--ink);
+  transition: color 0.2s var(--ease-std);
 }
 
-.nav-logo-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 24px;
+.nav-logo:hover {
   color: var(--accent-ink);
-  margin-left: 1px;
-  line-height: 1;
+}
+
+.nav-logo-gk {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 
 .nav-links {
@@ -1405,11 +1404,11 @@ h1, h2, h3, h4 {
 
 .skill-item:hover {
   padding-left: 14px;
-  background: rgba(36, 61, 128, 0.045);
+  background: rgba(200, 75, 26, 0.06);
 }
 
 [data-theme="dark"] .skill-item:hover {
-  background: rgba(139, 168, 242, 0.07);
+  background: rgba(255, 122, 51, 0.08);
 }
 
 .skill-item.skill-fired .skill-item-name {
@@ -1617,11 +1616,11 @@ h1, h2, h3, h4 {
 
 .cred-link:hover {
   padding-left: 18px;
-  background: rgba(36, 61, 128, 0.045);
+  background: rgba(200, 75, 26, 0.06);
 }
 
 [data-theme="dark"] .cred-link:hover {
-  background: rgba(139, 168, 242, 0.06);
+  background: rgba(255, 122, 51, 0.08);
 }
 
 .cred-num {
@@ -1881,7 +1880,7 @@ h1, h2, h3, h4 {
 }
 
 .form-status.is-info {
-  border-color: rgba(36, 61, 128, 0.45);
+  border-color: rgba(200, 75, 26, 0.45);
 }
 
 .form-status.is-info i {
@@ -1919,9 +1918,22 @@ h1, h2, h3, h4 {
 }
 
 .footer-brand {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  transition: color 0.2s var(--ease-std);
+}
+
+.footer-brand:hover {
+  color: var(--accent-ink);
+}
+
+.footer-brand-gk {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 
 .footer-copy {
