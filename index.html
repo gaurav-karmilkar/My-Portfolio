@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gaurav Karmilkar | Full Stack Developer & Cloud Enthusiast</title>
-  <meta name="description" content="Portfolio of Gaurav Karmilkar — Computer Science Engineering student, Full Stack Developer, UI/UX Designer, and Cloud & DevOps Enthusiast. AWS Certified | Google Student Ambassador.">
-  <meta name="keywords" content="Gaurav Karmilkar, Full Stack Developer, Web Developer, UI/UX Designer, Cloud Computing, AWS, Portfolio">
+  <title>Gaurav Karmilkar — Full Stack Developer, UI/UX Designer &amp; Cloud Enthusiast</title>
+  <meta name="description" content="Portfolio of Gaurav Karmilkar — Computer Science Engineering student, Full Stack Developer, UI/UX Designer, and AWS Cloud &amp; DevOps Enthusiast. AWS Certified | Google Student Ambassador '26.">
+  <meta name="keywords" content="Gaurav Karmilkar, Full Stack Developer, Web Developer, UI/UX Designer, Cloud Computing, AWS, Portfolio, Amravati">
   <meta name="author" content="Gaurav Karmilkar">
-  
-  <!-- Fonts: Helvetica Neue Bold (system) + Inter 400-900 (Swiss neo-grotesque fallback) + Instrument Serif Italic -->
+
+  <!-- Fonts: Instrument Serif (Editorial) · Inter + Helvetica Neue (Sans) · Caveat (Handwritten) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- Icons -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
-  
+
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <!-- Minimal Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23F7F5EF'/><text x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23243D80'>gk</text></svg>">
 
-  <!-- Prevent theme flash (Light / Dark mode only) -->
+  <!-- Prevent theme flash (Warm Paper Light default / Archival Dark) -->
   <script>
     (function(){try{var m=localStorage.getItem('gk-mode');if(m!=='light'&&m!=='dark'){m='light';}document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
   </script>
@@ -30,349 +30,347 @@
 <body>
 
   <!-- ==================== NAVIGATION ==================== -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="#hero" class="nav-logo">
-        gaurav<span class="serif-accent">k.</span>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Gaurav Karmilkar home">
+        gaurav<span class="nav-logo-serif">k.</span>
       </a>
 
-      <div class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#about">About</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience">Journey</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Work</a>
         <a href="#certifications">Credentials</a>
-        <a href="#contact" class="nav-cta">Let's Talk</a>
-      </div>
+        <a href="#contact" class="nav-cta magnetic-el">Let's talk</a>
+      </nav>
 
       <div class="nav-actions">
-        <button type="button" class="mode-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle light / dark mode">
+        <button type="button" class="mode-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle paper light / archival dark">
           <i class="ri-moon-clear-line mode-icon-dark" aria-hidden="true"></i>
           <i class="ri-sun-line mode-icon-light" aria-hidden="true"></i>
           <span class="mode-label">Dark</span>
         </button>
 
-        <div class="nav-toggle" id="navToggle" role="button" tabindex="0" aria-label="Toggle navigation menu">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
           <span></span>
           <span></span>
-          <span></span>
-        </div>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main>
-    <!-- ==================== HERO SECTION ==================== -->
+  <!-- Subtle paper texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Main page wrapper (hosts the continuous scroll ink trail) -->
+  <main class="page-story" id="pageStory">
+
+    <!-- Continuous Hand-Drawn Scroll Ink Trail (paths dynamically computed to stay clear of content) -->
+    <svg class="story-ink-layer" id="storyInkLayer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path class="story-ink-path" id="storyInkPath" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="story-ink-arrow" id="storyInkArrow" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Scroll-synchronized traveling fountain pen -->
+      <g class="story-pen" id="storyPen" transform="translate(-200, -200)">
+        <g transform="rotate(36) translate(0, 0)">
+          <!-- Nib tip at exact origin (0, 0) -->
+          <path d="M 0 0 L -5.5 -14 L -3.5 -22 L 3.5 -22 L 5.5 -14 Z" fill="#C9CFD9" stroke="#243D80" stroke-width="0.9" stroke-linejoin="round"/>
+          <path d="M 0 0 L 0 -12" stroke="#18274F" stroke-width="0.9"/>
+          <circle cx="0" cy="-12.5" r="1.2" fill="#18274F"/>
+          <!-- Grip collar -->
+          <rect x="-4.5" y="-31" width="9" height="9.5" rx="1.5" fill="#171717"/>
+          <rect x="-5" y="-33" width="10" height="2.4" rx="0.8" fill="#B89B62"/>
+          <!-- Royal ink barrel -->
+          <path d="M -4.8 -33 L -6.2 -72 Q -6.2 -78 0 -79 Q 6.2 -78 6.2 -72 L 4.8 -33 Z" fill="#243D80"/>
+          <rect x="-1.8" y="-73" width="2" height="36" rx="1" fill="rgba(255,255,255,0.22)"/>
+          <!-- Metal clip -->
+          <rect x="4.5" y="-72" width="1.8" height="24" rx="0.9" fill="#B89B62"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- ==================== HERO — SIGNATURE PEN EXPERIENCE ==================== -->
     <section class="hero" id="hero">
-      <div class="hero-arch-grid" aria-hidden="true"></div>
-      <div class="hero-watermark" aria-hidden="true">gk<span class="serif-italic">.</span></div>
+      <div class="container hero-layout">
+        <div class="hero-top-meta">
+          <span class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for internships &amp; freelance
+          </span>
+          <span class="hero-coords">Amravati, IN · 20.93° N</span>
+        </div>
 
-      <div class="container">
-        <!-- Left Editorial Masthead -->
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-square" aria-hidden="true"></span>
-            <span>Available for Internships &amp; Creative Builds</span>
+        <div class="hero-centerpiece">
+          <p class="hero-hand-intro">hi, I'm gaurav karmilkar —</p>
+
+          <!-- Authentic SVG Stroke Calligraphy written live by the Royal Pen -->
+          <div class="hero-calligraphy-wrap" aria-label="portfolio">
+            <svg class="hero-calligraphy-svg" id="heroCalligraphy" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Handwritten portfolio wordmark">
+              <!-- Invisible subtle pencil guide underneath -->
+              <g class="calligraphy-guide" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 38 118 C 52 96 64 82 68 82 C 62 122 52 174 46 202"/>
+                <path d="M 60 116 C 74 84 118 82 114 116 C 110 144 74 150 58 134"/>
+                <path d="M 156 96 C 126 94 114 128 128 144 C 142 158 176 144 176 116 C 176 100 164 94 156 96 C 164 116 184 122 200 106"/>
+                <path d="M 200 106 L 210 90 C 216 86 220 100 228 98 C 236 96 244 92 246 98 C 236 118 224 142 238 148 C 250 152 270 132 286 102"/>
+                <path d="M 286 102 C 304 68 318 38 324 24 C 314 68 298 124 300 142 C 302 154 326 146 348 118"/>
+                <path d="M 348 118 C 374 74 410 30 422 22 C 430 17 424 44 404 88 C 380 140 356 184 348 202 C 342 214 338 204 348 184 C 362 154 388 128 416 112"/>
+                <path d="M 444 96 C 414 94 404 128 418 144 C 432 158 466 144 466 116 C 466 100 454 94 444 96 C 452 116 474 118 492 98"/>
+                <path d="M 492 98 C 516 64 538 30 546 22 C 552 16 548 40 532 80 C 514 122 500 144 514 148 C 528 152 548 132 562 102"/>
+                <path d="M 562 102 C 554 124 550 142 562 146 C 574 150 590 130 604 106"/>
+                <path d="M 632 96 C 600 94 590 128 604 144 C 618 158 654 144 654 116 C 654 100 642 94 632 96 C 640 116 660 124 686 116 C 708 110 726 102 740 94"/>
+                <path d="M 278 70 C 306 66 336 62 362 62"/>
+                <path d="M 366 94 C 390 90 416 86 436 84"/>
+                <path d="M 571 68 C 575 65 581 67 581 71 C 581 76 575 78 571 75 C 569 73 569 70 571 68"/>
+              </g>
+
+              <!-- Animated royal ink strokes -->
+              <g class="calligraphy-ink" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                <path class="draw-stroke" d="M 38 118 C 52 96 64 82 68 82 C 62 122 52 174 46 202"/>
+                <path class="draw-stroke" d="M 60 116 C 74 84 118 82 114 116 C 110 144 74 150 58 134"/>
+                <path class="draw-stroke" d="M 156 96 C 126 94 114 128 128 144 C 142 158 176 144 176 116 C 176 100 164 94 156 96 C 164 116 184 122 200 106"/>
+                <path class="draw-stroke" d="M 200 106 L 210 90 C 216 86 220 100 228 98 C 236 96 244 92 246 98 C 236 118 224 142 238 148 C 250 152 270 132 286 102"/>
+                <path class="draw-stroke" d="M 286 102 C 304 68 318 38 324 24 C 314 68 298 124 300 142 C 302 154 326 146 348 118"/>
+                <path class="draw-stroke" d="M 348 118 C 374 74 410 30 422 22 C 430 17 424 44 404 88 C 380 140 356 184 348 202 C 342 214 338 204 348 184 C 362 154 388 128 416 112"/>
+                <path class="draw-stroke" d="M 444 96 C 414 94 404 128 418 144 C 432 158 466 144 466 116 C 466 100 454 94 444 96 C 452 116 474 118 492 98"/>
+                <path class="draw-stroke" d="M 492 98 C 516 64 538 30 546 22 C 552 16 548 40 532 80 C 514 122 500 144 514 148 C 528 152 548 132 562 102"/>
+                <path class="draw-stroke" d="M 562 102 C 554 124 550 142 562 146 C 574 150 590 130 604 106"/>
+                <path class="draw-stroke" d="M 632 96 C 600 94 590 128 604 144 C 618 158 654 144 654 116 C 654 100 642 94 632 96 C 640 116 660 124 686 116 C 708 110 726 102 740 94"/>
+                <path class="draw-stroke draw-accent" d="M 278 70 C 306 66 336 62 362 62"/>
+                <path class="draw-stroke draw-accent" d="M 366 94 C 390 90 416 86 436 84"/>
+                <path class="draw-stroke draw-accent" d="M 571 68 C 575 65 581 67 581 71 C 581 76 575 78 571 75 C 569 73 569 70 571 68"/>
+              </g>
+
+              <!-- Hero Fountain Pen synced directly to the active stroke nib -->
+              <g class="hero-pen" id="heroPen" transform="translate(38, 118)" aria-hidden="true">
+                <g transform="rotate(32)">
+                  <!-- Steel & brass nib with tip at exact (0,0) -->
+                  <path d="M 0 0 L -7.5 -20 L -5 -32 L 5 -32 L 7.5 -20 Z" fill="#D5DAE2" stroke="#1E3061" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M 0 0 L 0 -17" stroke="#18274F" stroke-width="1.2"/>
+                  <circle cx="0" cy="-17.5" r="1.8" fill="#18274F"/>
+                  <!-- Section & brass ring -->
+                  <rect x="-6.2" y="-44" width="12.4" height="12.5" rx="2" fill="#171717"/>
+                  <rect x="-7" y="-47" width="14" height="3.2" rx="1" fill="#C4A56B"/>
+                  <!-- Royal ink barrel -->
+                  <path d="M -6.6 -47 L -8.6 -102 Q -8.6 -110 0 -112 Q 8.6 -110 8.6 -102 L 6.6 -47 Z" fill="#243D80"/>
+                  <rect x="-2.4" y="-104" width="2.6" height="52" rx="1.3" fill="rgba(255,255,255,0.22)"/>
+                  <rect x="6.4" y="-102" width="2.4" height="34" rx="1.2" fill="#C4A56B"/>
+                </g>
+              </g>
+            </svg>
           </div>
 
-          <h1 class="hero-name">
-            <span class="hn-sans">gaurav</span>
-            <span class="hn-serif-row">
-              <span class="hn-serif">karmilkar</span><span class="hn-period" aria-hidden="true"></span>
-            </span>
+          <h1 class="hero-tagline">
+            I build <em class="serif-em">thoughtful</em> web products &amp; cloud foundations.
           </h1>
 
-          <p class="hero-lead">
-            Computer Science engineer shaping <em class="serif-inline">intentional</em> web products, clean UI systems, and AWS cloud foundations.
+          <p class="hero-desc hero-stagger">
+            Computer Science student blending full-stack engineering, UI/UX direction, and AWS cloud — shipping clean software that feels human.
           </p>
 
-          <div class="hero-meta-strip">
-            <span>Full Stack Dev</span>
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span>UI / UX Design</span>
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span>AWS &amp; DevOps</span>
-          </div>
-
-          <div class="hero-buttons">
-            <a href="#projects" class="btn-primary">
-              Selected Work <i class="ri-arrow-right-up-line"></i>
+          <div class="hero-actions hero-stagger">
+            <a href="#projects" class="btn-ink magnetic-el">
+              See selected work <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
             </a>
-            <a href="#skills" class="btn-secondary">
-              Pull Skill Cannon <i class="ri-crosshair-2-line"></i>
+            <a href="#contact" class="btn-quiet">
+              Let's talk <span class="quiet-arrow" aria-hidden="true">→</span>
             </a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hero-stat-value" data-count="3" data-suffix="+">0</div>
-              <div class="hero-stat-label">Shipped Projects</div>
-            </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value" data-count="4">0</div>
-              <div class="hero-stat-label">Credentials</div>
-            </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value" data-count="8.2" data-suffix="">0</div>
-              <div class="hero-stat-label">B.Tech CGPA</div>
-            </div>
           </div>
         </div>
 
-        <!-- Right Editorial Portrait Poster (Semaan-inspired) -->
-        <div class="hero-visual">
-          <div class="hero-poster">
-            <div class="hero-poster-backdrop" aria-hidden="true"></div>
-            <div class="hero-poster-frame">
-              <img src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
-              <div class="hero-poster-caption">
-                <span class="poster-index">01 / PORTRAIT</span>
-                <span class="poster-loc">Amravati, IN</span>
-              </div>
+        <!-- Bottom subtle ruled editorial bar -->
+        <div class="hero-foot hero-stagger">
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="3" data-suffix="+">3+</span>
+              <span class="hero-stat-lbl">Shipped projects</span>
             </div>
-            <div class="hero-poster-stamp" aria-hidden="true">
-              <span class="stamp-role">Google Student Ambassador</span>
-              <span class="stamp-year"><em>'26</em></span>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="4">4</span>
+              <span class="hero-stat-lbl">Credentials</span>
             </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="8.2">8.2</span>
+              <span class="hero-stat-lbl">B.Tech CGPA</span>
+            </div>
+          </div>
+
+          <div class="hero-roles-note">
+            <span>Full Stack</span>
+            <span class="sep-dot" aria-hidden="true">·</span>
+            <span>UI / UX</span>
+            <span class="sep-dot" aria-hidden="true">·</span>
+            <span>AWS &amp; DevOps</span>
+            <span class="hero-scroll-cue">scroll <em aria-hidden="true">↓</em></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== KINETIC EDITORIAL MARQUEE ==================== -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Full Stack</span><em class="mq-serif">engineering</em><span class="mq-sep"></span>
-        <span>UI / UX</span><em class="mq-serif">direction</em><span class="mq-sep"></span>
-        <span>AWS Cloud</span><em class="mq-serif">foundations</em><span class="mq-sep"></span>
-        <span>Figma &amp; Stitch</span><em class="mq-serif">systems</em><span class="mq-sep"></span>
-        <span>Hackathons</span><em class="mq-serif">&amp; community</em><span class="mq-sep"></span>
-        <span>Full Stack</span><em class="mq-serif">engineering</em><span class="mq-sep"></span>
-        <span>UI / UX</span><em class="mq-serif">direction</em><span class="mq-sep"></span>
-        <span>AWS Cloud</span><em class="mq-serif">foundations</em><span class="mq-sep"></span>
-        <span>Figma &amp; Stitch</span><em class="mq-serif">systems</em><span class="mq-sep"></span>
-        <span>Hackathons</span><em class="mq-serif">&amp; community</em><span class="mq-sep"></span>
-      </div>
-    </div>
-
-    <!-- ==================== ABOUT SECTION ==================== -->
+    <!-- ==================== ABOUT SECTION (Editorial Split — Single Portrait) ==================== -->
     <section class="about" id="about">
       <div class="container">
-        <!-- Left - Editorial Identity Card (replaces duplicate portrait) -->
-        <div class="about-card-wrap reveal">
-          <div class="about-editorial-card">
-            <div class="aec-top">
-              <span class="aec-index">PROFILE · 01</span>
-              <span class="aec-year">Class of <em>'28</em></span>
-            </div>
-
-            <div class="aec-headline">
-              <span class="aec-sans">CS</span>
-              <em class="aec-serif">engineer.</em>
-            </div>
-
-            <div class="aec-rows">
-              <div class="aec-row">
-                <span class="aec-key">College</span>
-                <span class="aec-val">PRMIT&amp;R, Amravati</span>
-              </div>
-              <div class="aec-row">
-                <span class="aec-key">Ambassador</span>
-                <span class="aec-val">Google Student '26</span>
-              </div>
-              <div class="aec-row">
-                <span class="aec-key">Cloud</span>
-                <span class="aec-val">AWS Certified CCP</span>
-              </div>
-              <div class="aec-row">
-                <span class="aec-key">Design</span>
-                <span class="aec-val">AWS Community Day</span>
-              </div>
-              <div class="aec-row">
-                <span class="aec-key">Languages</span>
-                <span class="aec-val">English · Hindi · Marathi</span>
-              </div>
-            </div>
-
-            <div class="aec-foot">
-              <span>20.93° N, 77.75° E</span>
-              <span class="aec-accent-sq" aria-hidden="true"></span>
-            </div>
-          </div>
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">01</span>
+          <span class="eyebrow-title">About</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <!-- Right - Text -->
-        <div class="about-text">
-          <span class="section-label reveal"><span class="idx">01</span> About</span>
-          <h2 class="section-title reveal reveal-delay-1">Turning ideas into <em class="serif-display">digital craft.</em></h2>
-          <p class="about-description reveal reveal-delay-2">
-            Motivated and enthusiastic Computer Science Engineering student at Prof. Ram Meghe Institute of Technology & Research, Amravati. With a strong foundation in Python, Java, Web Development, and Cloud Computing, I'm an active Google Student Ambassador and AWS Student Builder with experience in project development, community engagement, and hackathons. Passionate about building innovative solutions and contributing to real-world impact.
-          </p>
+        <div class="about-grid">
+          <!-- Single Portrait of Gaurav with Clip-Mask Reveal + Subtle Handwritten Note -->
+          <figure class="about-portrait-col">
+            <div class="about-portrait-frame reveal-clip">
+              <img src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="about-portrait-cap">
+              <span>Gaurav Karmilkar</span>
+              <span class="hand-note">that's me — Amravati, IN</span>
+            </figcaption>
+          </figure>
 
-          <div class="about-details reveal reveal-delay-3">
-            <div class="about-detail">
-              <div class="about-detail-icon"><i class="ri-graduation-cap-fill"></i></div>
-              <div class="about-detail-text">
-                <label>Education</label>
-                <span>B.Tech — CSE (2028)</span>
-              </div>
-            </div>
-            <div class="about-detail">
-              <div class="about-detail-icon"><i class="ri-map-pin-fill"></i></div>
-              <div class="about-detail-text">
-                <label>Location</label>
-                <span>Amravati, Maharashtra</span>
-              </div>
-            </div>
-            <div class="about-detail">
-              <div class="about-detail-icon"><i class="ri-mail-fill"></i></div>
-              <div class="about-detail-text">
-                <label>Email</label>
-                <span>gauravkarmilkar007@gmail.com</span>
-              </div>
-            </div>
-            <div class="about-detail">
-              <div class="about-detail-icon"><i class="ri-github-fill"></i></div>
-              <div class="about-detail-text">
-                <label>GitHub</label>
-                <span>gaurav-karmilkar</span>
-              </div>
-            </div>
-          </div>
+          <!-- Editorial Copy -->
+          <div class="about-copy-col">
+            <h2 class="editorial-heading reveal-lines">
+              <span class="line-mask"><span class="line-inner">Part builder,</span></span>
+              <span class="line-mask"><span class="line-inner"><em class="serif-em">fully curious.</em></span></span>
+            </h2>
 
-          <div class="about-stats reveal reveal-delay-4">
-            <div class="about-stat-card">
-              <div class="about-stat-value" data-count="3" data-suffix="+">0</div>
-              <div class="about-stat-label">Projects</div>
-            </div>
-            <div class="about-stat-card">
-              <div class="about-stat-value" data-count="4">0</div>
-              <div class="about-stat-label">Certifications</div>
-            </div>
-            <div class="about-stat-card">
-              <div class="about-stat-value" data-count="8.2">0</div>
-              <div class="about-stat-label">CGPA</div>
-            </div>
-            <div class="about-stat-card">
-              <div class="about-stat-value" data-count="50" data-suffix="">0</div>
-              <div class="about-stat-label">Top Hackathon</div>
-            </div>
+            <p class="about-body reveal-fade">
+              I'm a Computer Science Engineering student at <strong>Prof. Ram Meghe Institute of Technology &amp; Research, Amravati</strong>. My foundation spans Python, Java, modern web development, and cloud computing — grounded in real projects, hackathons, and student communities.
+            </p>
+
+            <p class="about-body reveal-fade">
+              As a <span class="ink-underline">Google Student Ambassador<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 9 C 56 3 148 4 218 8"/></svg></span> and <span class="ink-underline">AWS Certified practitioner<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 8 C 68 12 152 3 218 9"/></svg></span>, I care equally about reliable infrastructure and interfaces that feel effortless to use.
+            </p>
+
+            <!-- Quiet ruled personal index (no card soup) -->
+            <dl class="about-index reveal-fade">
+              <div class="about-index-row">
+                <dt>Degree</dt>
+                <dd>B.Tech — CSE (Class of '28)</dd>
+              </div>
+              <div class="about-index-row">
+                <dt>Community</dt>
+                <dd>Google Student Ambassador · AWS Student Builder</dd>
+              </div>
+              <div class="about-index-row">
+                <dt>Recognition</dt>
+                <dd>Top 50 Finalist / Winner in Hackathons</dd>
+              </div>
+              <div class="about-index-row">
+                <dt>Languages</dt>
+                <dd>English · Hindi · Marathi</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== EXPERIENCE / TIMELINE ==================== -->
+    <!-- ==================== EXPERIENCE / JOURNEY (Scroll-Progress Timeline) ==================== -->
     <section class="experience" id="experience">
       <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="section-label reveal"><span class="idx">02</span> Journey</span>
-            <h2 class="section-title reveal reveal-delay-1">Education &amp; <em class="serif-display">experience.</em></h2>
-          </div>
-          <p class="section-subtitle reveal reveal-delay-2">From classroom fundamentals to building communities with Google &amp; AWS.</p>
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">02</span>
+          <span class="eyebrow-title">Journey</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <div class="timeline">
-          <!-- Item 1 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 — 2028</span>
-              <div class="timeline-card">
-                <h3>Bachelor of Technology (B.Tech)</h3>
-                <p class="institution">Prof. Ram Meghe Institute of Technology & Research</p>
-                <p>Computer Science Engineering — CGPA: 8.2/10</p>
-                <span class="badge">Currently Pursuing</span>
-              </div>
-            </div>
+        <div class="section-split-head">
+          <h2 class="editorial-heading reveal-lines">
+            <span class="line-mask"><span class="line-inner">Learn, design,</span></span>
+            <span class="line-mask"><span class="line-inner"><em class="serif-em">build, share.</em></span></span>
+          </h2>
+          <p class="hand-margin-note" aria-hidden="true">so far —</p>
+        </div>
+
+        <div class="story-timeline" id="storyTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
           </div>
 
-          <!-- Item 2 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2026</span>
-              <div class="timeline-card">
-                <h3>Google Student Ambassador</h3>
-                <p class="institution">Google</p>
-                <p>Promoting technology learning, building student communities, and collaborating on initiatives that create impact.</p>
-              </div>
+          <article class="st-item">
+            <div class="st-year">2024 — 2028</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>Bachelor of Technology — Computer Science</h3>
+              <p class="st-org">Prof. Ram Meghe Institute of Technology &amp; Research, Amravati</p>
+              <p class="st-desc">Core coursework in Data Structures, OOP, DBMS, Operating Systems, Computer Networks, Software Engineering, Web Technologies, and Cloud Computing. CGPA: 8.2 / 10.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 3 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2025 — Present</span>
-              <div class="timeline-card">
-                <h3>AWS Student Builder</h3>
-                <p class="institution">Amazon Web Services</p>
-                <p>Engaged in AWS learning programs, workshops, and cloud technology initiatives to build and scale solutions.</p>
-              </div>
+          <article class="st-item">
+            <div class="st-year">2026</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>Google Student Ambassador</h3>
+              <p class="st-org">Google</p>
+              <p class="st-desc">Promoting technology learning, building active student communities, and collaborating on campus initiatives that create real impact.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 4 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2025</span>
-              <div class="timeline-card">
-                <h3>Designer — AWS Community Day Amravati</h3>
-                <p class="institution">AWS Community</p>
-                <p>Responsible for designing promotional content, creatives, and branding materials for AWS Community Day Amravati.</p>
-              </div>
+          <article class="st-item">
+            <div class="st-year">2025 — Present</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>AWS Student Builder</h3>
+              <p class="st-org">Amazon Web Services</p>
+              <p class="st-desc">Engaged in AWS learning programs, workshops, and cloud initiatives focused on building and scaling dependable applications.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 5 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2022</span>
-              <div class="timeline-card">
-                <h3>Higher Secondary Education (Class XII)</h3>
-                <p class="institution">Science Stream</p>
-                <p>Percentage: 84%</p>
-              </div>
+          <article class="st-item">
+            <div class="st-year">2025</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>Designer — AWS Community Day Amravati</h3>
+              <p class="st-org">AWS Community</p>
+              <p class="st-desc">Designed promotional content, visual creatives, and branding materials for AWS Community Day Amravati.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 6 -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2020</span>
-              <div class="timeline-card">
-                <h3>Secondary Education (Class X)</h3>
-                <p class="institution">School Board</p>
-                <p>Percentage: 95%</p>
-                <span class="badge">Distinction</span>
-              </div>
+          <article class="st-item">
+            <div class="st-year">2022</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>Higher Secondary Education (Class XII)</h3>
+              <p class="st-org">Science Stream</p>
+              <p class="st-desc">Graduated with 84%.</p>
             </div>
-          </div>
+          </article>
+
+          <article class="st-item">
+            <div class="st-year">2020</div>
+            <div class="st-dot" aria-hidden="true"></div>
+            <div class="st-content">
+              <h3>Secondary Education (Class X)</h3>
+              <p class="st-org">School Board</p>
+              <p class="st-desc">Graduated with 95% — Distinction.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SKILLS SECTION ==================== -->
+    <!-- ==================== TOOLKIT / SKILLS (No % + Interactive My Skills Cannon) ==================== -->
     <section class="skills" id="skills">
       <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="section-label reveal"><span class="idx">03</span> Toolkit</span>
-            <h2 class="section-title reveal reveal-delay-1">My <em class="serif-display">skills.</em></h2>
-          </div>
-          <p class="section-subtitle reveal reveal-delay-2">Pull the trigger on the cannon to fire my stack across the screen — click any row below to inspect or shoot it again.</p>
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">03</span>
+          <span class="eyebrow-title">Toolkit</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <!-- ==================== MY SKILLS INTERACTIVE CANNON ==================== -->
-        <div class="skill-cannon-stage reveal" id="skillCannonStage" aria-label="Interactive My Skills cannon">
+        <div class="section-split-head">
+          <h2 class="editorial-heading reveal-lines">
+            <span class="line-mask"><span class="line-inner">Tools &amp; <em class="serif-em">craft.</em></span></span>
+          </h2>
+          <p class="hand-margin-note">pull the trigger or tap any skill ↓</p>
+        </div>
+
+        <!-- Preserved Signature Interactive Feature: Red "My Skills." Cash Cannon -->
+        <div class="skill-cannon-stage" id="skillCannonStage" aria-label="Interactive My Skills cannon">
           <div class="cannon-bg-grid" aria-hidden="true"></div>
 
-          <!-- Top HUD Bar -->
           <div class="cannon-hud">
             <div class="cannon-counter" aria-live="polite">
               <span class="cannon-dot" aria-hidden="true"></span>
@@ -380,135 +378,96 @@
             </div>
             <div class="cannon-controls">
               <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
-                <i class="ri-flashlight-fill"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
+                <i class="ri-flashlight-fill" aria-hidden="true"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
               </button>
               <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
-                <i class="ri-volume-mute-fill"></i><span>SFX Off</span>
+                <i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX Off</span>
               </button>
-              <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Clear fired bills & reset counter" aria-label="Reset cannon">
-                <i class="ri-refresh-line"></i>
+              <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Clear fired bills &amp; reset counter" aria-label="Reset cannon">
+                <i class="ri-refresh-line" aria-hidden="true"></i>
               </button>
             </div>
           </div>
 
-          <!-- Stage Arena (bills fly inside this GPU-composited layer) -->
           <div class="cannon-arena" id="cannonArena">
-            <!-- Flying skill-bills pool container -->
             <div class="cannon-bills-layer" id="cannonBillsLayer" aria-hidden="true"></div>
 
-            <!-- Subtle muzzle flash anchored by JS -->
             <div class="cannon-muzzle-fx" id="cannonMuzzleFx" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </div>
 
-            <!-- Interactive SVG Money Gun ("My Skills") -->
             <div class="cannon-gun-wrap" id="cannonGunWrap">
               <svg class="cannon-gun-svg" id="cannonGunSvg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red My Skills cash cannon">
                 <defs>
-                  <!-- Glossy Candy-Apple Red Side Face -->
                   <linearGradient id="gunBodyGrad" x1="0" y1="0" x2="0.15" y2="1">
                     <stop offset="0%" stop-color="#ff3442"/>
                     <stop offset="18%" stop-color="#e31020"/>
                     <stop offset="68%" stop-color="#ba0814"/>
                     <stop offset="100%" stop-color="#7c040c"/>
                   </linearGradient>
-
-                  <!-- Top Bevel Highlight -->
                   <linearGradient id="gunTopGrad" x1="0" y1="0" x2="1" y2="0.4">
                     <stop offset="0%" stop-color="#b80915"/>
                     <stop offset="28%" stop-color="#f22938"/>
                     <stop offset="62%" stop-color="#ff6672"/>
                     <stop offset="100%" stop-color="#c40b18"/>
                   </linearGradient>
-
-                  <!-- Rear Cap 3D Perspective -->
                   <linearGradient id="gunRearGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#9e0711"/>
                     <stop offset="50%" stop-color="#78030b"/>
                     <stop offset="100%" stop-color="#4e0207"/>
                   </linearGradient>
-
-                  <!-- Front Muzzle Perspective -->
                   <linearGradient id="gunMuzzleGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#a80914"/>
                     <stop offset="55%" stop-color="#6e030a"/>
                     <stop offset="100%" stop-color="#470207"/>
                   </linearGradient>
-
-                  <!-- Grip Gradient -->
                   <linearGradient id="gunGripGrad" x1="0" y1="0" x2="1" y2="0.8">
                     <stop offset="0%" stop-color="#e01422"/>
                     <stop offset="45%" stop-color="#c20916"/>
                     <stop offset="100%" stop-color="#87040d"/>
                   </linearGradient>
-
-                  <!-- Trigger Gradient -->
                   <linearGradient id="gunTriggerGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#ff4755"/>
                     <stop offset="55%" stop-color="#e31020"/>
                     <stop offset="100%" stop-color="#96050e"/>
                   </linearGradient>
-
-                  <!-- Specular Plastic Sheen -->
                   <linearGradient id="gunSheenGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
                     <stop offset="45%" stop-color="#ffffff" stop-opacity="0.06"/>
                     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                   </linearGradient>
-
-                  <!-- Chrome Screw -->
                   <radialGradient id="screwGrad" cx="35%" cy="35%" r="65%">
                     <stop offset="0%" stop-color="#ffffff"/>
                     <stop offset="50%" stop-color="#b8bcc4"/>
                     <stop offset="100%" stop-color="#4f545c"/>
                   </radialGradient>
-
-                  <!-- Ground shadow -->
                   <radialGradient id="gunShadowGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
-                    <stop offset="65%" stop-color="#000000" stop-opacity="0.22"/>
+                    <stop offset="0%" stop-color="#000000" stop-opacity="0.5"/>
+                    <stop offset="65%" stop-color="#000000" stop-opacity="0.18"/>
                     <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
 
-                <!-- Soft contact shadow -->
                 <ellipse cx="188" cy="296" rx="128" ry="18" fill="url(#gunShadowGrad)"/>
 
-                <!-- Tilted Gun Group -->
                 <g transform="translate(198, 134) rotate(-17)">
-
-                  <!-- Trigger Guard (behind trigger) -->
                   <path d="M 38 24 L 22 69 Q 18 80 6 80 L -28 80 Q -38 80 -36 68 L -30 42 L -20 42 L -25 65 Q -26 70 -20 70 L 3 70 Q 10 70 13 63 L 26 24 Z" fill="url(#gunGripGrad)" stroke="#5c0208" stroke-width="1.5" stroke-linejoin="round"/>
                   <path d="M 27 25 L 14 63 Q 11 70 3 70 L -20 70" stroke="rgba(255,150,158,0.45)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
-                  <!-- Interactive Trigger Element -->
                   <g id="gunTrigger" class="gun-trigger" role="button" tabindex="0" aria-label="Pull trigger to shoot a skill">
-                    <!-- Generous invisible touch/click hitbox -->
                     <rect x="-34" y="18" width="76" height="68" rx="14" fill="transparent" pointer-events="all"/>
-                    <!-- Trigger blade -->
                     <path d="M -8 24 C -2 39 4 50 11 60 C 12 63 8 67 4 66 C -5 62 -15 52 -19 36 L -21 24 Z" fill="url(#gunTriggerGrad)" stroke="#5c0208" stroke-width="1.4" stroke-linejoin="round"/>
-                    <!-- Trigger specular edge -->
                     <path d="M -5 29 C 0 41 4 50 9 58" stroke="rgba(255,210,214,0.65)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                    <!-- Subtle accent focus/hover ring on trigger -->
-                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="#F7F5EF" stroke-width="1.6"/>
                   </g>
 
-                  <!-- Lanyard Loop at bottom heel -->
                   <path d="M -94 128 L -114 139 Q -120 142 -117 148 L -108 158 Q -104 162 -98 159 L -80 147 Z" fill="#8f050f" stroke="#4d0207" stroke-width="1.5"/>
-                  <path d="M -96 135 L -110 143 L -104 152 L -89 143 Z" fill="#0d0f0d" stroke="#4d0207" stroke-width="1"/>
-
-                  <!-- Handle / Grip -->
+                  <path d="M -96 135 L -110 143 L -104 152 L -89 143 Z" fill="#171717" stroke="#4d0207" stroke-width="1"/>
                   <path d="M -86 24 L -16 24 L -24 44 C -27 52 -32 55 -30 66 L -34 140 Q -36 150 -48 150 L -94 146 Q -106 144 -105 132 L -94 40 Q -92 28 -86 24 Z" fill="url(#gunGripGrad)" stroke="#590208" stroke-width="1.6" stroke-linejoin="round"/>
-
-                  <!-- Grip Rear Dark 3D Edge -->
                   <path d="M -94 26 L -106 38 L -116 128 Q -117 137 -105 142 L -105 132 L -94 40 Z" fill="url(#gunRearGrad)"/>
-
-                  <!-- Grip Recessed Molded Panel -->
                   <path d="M -84 40 L -36 40 L -42 136 L -95 132 Z" fill="rgba(75,0,6,0.16)" stroke="rgba(255,150,158,0.28)" stroke-width="1.1"/>
-                  <!-- Grip front highlight edge -->
                   <path d="M -20 27 L -27 44 C -30 52 -34 55 -33 66 L -37 136" stroke="rgba(255,140,150,0.42)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 
-                  <!-- Grip Chrome Screws -->
                   <g>
                     <circle cx="-42" cy="48" r="4.2" fill="url(#screwGrad)" stroke="#3e0206" stroke-width="0.8"/>
                     <path d="M -44.2 48 H -39.8 M -42 45.8 V 50.2" stroke="#36393f" stroke-width="1"/>
@@ -518,467 +477,421 @@
                     <path d="M -92 134 H -88 M -90 132 V 136" stroke="#36393f" stroke-width="0.9"/>
                   </g>
 
-                  <!-- Barrel Rear 3D Cap -->
                   <path d="M -108 -54 L -126 -44 L -126 22 Q -126 30 -116 32 L -102 32 L -108 -54 Z" fill="url(#gunRearGrad)" stroke="#470207" stroke-width="1.4" stroke-linejoin="round"/>
-
-                  <!-- Barrel Top Bevel Face -->
                   <path d="M -126 -44 L -104 -68 L 116 -68 L 128 -54 L -108 -54 Z" fill="url(#gunTopGrad)" stroke="#610309" stroke-width="1.2" stroke-linejoin="round"/>
-                  <!-- Top Cover Hinged Seam Line -->
                   <path d="M -92 -68 L -80 -54 L 112 -54 L 100 -68" stroke="rgba(65,0,4,0.55)" stroke-width="1.5" fill="none"/>
-                  <!-- Top Highlight Strip -->
                   <path d="M -86 -63 L 98 -63" stroke="rgba(255,215,218,0.6)" stroke-width="2" stroke-linecap="round"/>
 
-                  <!-- Barrel Front Muzzle Face (with bill ejector slot) -->
                   <path d="M 128 -54 L 144 -40 L 144 20 Q 144 30 134 32 L 122 32 L 128 -54 Z" fill="url(#gunMuzzleGrad)" stroke="#3d0206" stroke-width="1.4" stroke-linejoin="round"/>
-                  <!-- Dark Bill Ejector Slot -->
-                  <rect x="131" y="-34" width="7.5" height="44" rx="2.5" fill="#090a09" stroke="#2d0205" stroke-width="1"/>
-                  <!-- Tiny peeking skill-bill edge inside slot -->
-                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="var(--accent)" opacity="0.8" class="muzzle-bill-peek"/>
-                  <!-- Exact muzzle spawn anchor -->
+                  <rect x="131" y="-34" width="7.5" height="44" rx="2.5" fill="#111111" stroke="#2d0205" stroke-width="1"/>
+                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="#F7F5EF" opacity="0.85" class="muzzle-bill-peek"/>
                   <circle id="muzzleAnchor" cx="137" cy="-12" r="2" fill="transparent"/>
 
-                  <!-- Barrel Main Side Face -->
                   <rect x="-108" y="-54" width="236" height="86" rx="10" fill="url(#gunBodyGrad)" stroke="#5c0208" stroke-width="1.6"/>
-                  <!-- Specular Glossy Plastic Reflection -->
                   <path d="M -100 -52 L 118 -52 Q 126 -52 126 -44 L 126 -14 C 55 -28 -25 -12 -106 8 L -106 -44 Q -106 -52 -100 -52 Z" fill="url(#gunSheenGrad)"/>
-                  <!-- Lower molded crease -->
                   <path d="M -98 22 L 118 22" stroke="rgba(255,130,140,0.22)" stroke-width="1.5" stroke-linecap="round"/>
                   <path d="M -98 27 L 118 27" stroke="rgba(65,0,5,0.45)" stroke-width="1.5" stroke-linecap="round"/>
 
-                  <!-- Barrel Recessed Screw Holes (matching reference) -->
                   <circle cx="-90" cy="-38" r="3.6" fill="#3b0206" stroke="rgba(255,120,130,0.2)" stroke-width="0.9"/>
                   <circle cx="-90" cy="-14" r="3.6" fill="#3b0206" stroke="rgba(255,120,130,0.2)" stroke-width="0.9"/>
                   <circle cx="8" cy="21" r="3.2" fill="#360205" stroke="rgba(255,120,130,0.2)" stroke-width="0.8"/>
                   <circle cx="112" cy="-38" r="3" fill="#470207" opacity="0.7"/>
                   <circle cx="112" cy="14" r="3" fill="#470207" opacity="0.7"/>
 
-                  <!-- Iconic Branded Wordmark: "My Skills" (Helvetica Neue Bold × Instrument Serif Italic) -->
                   <g transform="translate(16, -2)">
-                    <!-- Subtle embossed dark shadow -->
                     <text x="2" y="12" text-anchor="middle" fill="#6b030a" font-size="45">
                       <tspan font-family="'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif" font-weight="800" letter-spacing="-2">My </tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="52">Skills.</tspan>
                     </text>
-                    <!-- Crisp white wordmark -->
                     <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-size="45">
                       <tspan font-family="'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif" font-weight="800" letter-spacing="-2">My </tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" font-size="52">Skills.</tspan>
                     </text>
                   </g>
                 </g>
 
-                <!-- Pointer callout pointing directly at the trigger -->
                 <g class="trigger-callout" id="triggerCallout">
-                  <path d="M 272 246 Q 248 242 222 204" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
-                  <polygon points="219,199 229,204 221,210" fill="var(--accent)"/>
-                  <rect x="268" y="232" width="128" height="28" rx="14" fill="rgba(16, 13, 11, 0.92)" stroke="rgba(var(--accent-rgb), 0.55)" stroke-width="1.2"/>
-                  <text x="332" y="250" text-anchor="middle" fill="var(--accent)" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">PULL TRIGGER</text>
+                  <path d="M 272 246 Q 248 242 222 204" stroke="#F7F5EF" stroke-width="1.5" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+                  <polygon points="219,199 229,204 221,210" fill="#F7F5EF"/>
+                  <rect x="268" y="232" width="126" height="28" rx="14" fill="#171717" stroke="rgba(247, 245, 239, 0.35)" stroke-width="1"/>
+                  <text x="331" y="250" text-anchor="middle" fill="#F7F5EF" font-family="'Inter', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4">PULL TRIGGER</text>
                 </g>
               </svg>
             </div>
 
-            <!-- Empty state prompt on right side of arena -->
             <div class="cannon-hint" id="cannonHint">
-              <i class="ri-cursor-fill"></i>
-              <span>Click or hold the <strong>trigger</strong><br>to shoot skills!</span>
+              <span class="cannon-hint-hand">click or hold the trigger!</span>
               <small>Press <kbd>Space</kbd> when focused</small>
             </div>
           </div>
 
-          <!-- Fired / Collected Skills Tray -->
           <div class="cannon-tray" id="cannonTray">
-            <span class="cannon-tray-label"><i class="ri-stack-fill"></i> Fired Skills:</span>
+            <span class="cannon-tray-label"><i class="ri-stack-line" aria-hidden="true"></i> Fired:</span>
             <div class="cannon-tray-list" id="cannonTrayList">
-              <span class="cannon-tray-empty">No skills fired yet — pull the trigger!</span>
+              <span class="cannon-tray-empty">No skills fired yet — pull the trigger.</span>
             </div>
           </div>
         </div>
 
-        <!-- Editorial Ruled Skills Ledger (No fake % bars) -->
-        <div class="skills-grid skills-ledger">
-          <!-- Programming Languages -->
-          <div class="skill-category reveal">
-            <div class="skill-cat-head">
-              <span class="skill-cat-num">01</span>
-              <div>
-                <h3>Programming</h3>
-                <span class="skill-cat-sub">Core logic &amp; scripting</span>
-              </div>
-              <i class="ri-code-s-slash-line skill-cat-icon" aria-hidden="true"></i>
+        <!-- Clean Ruled Editorial Skills Ledger (Zero %, clickable to shoot!) -->
+        <div class="skills-ledger">
+          <div class="ledger-group reveal-fade">
+            <div class="ledger-head">
+              <span class="ledger-num">01</span>
+              <h3>Programming</h3>
+              <span class="ledger-sub">logic &amp; scripting</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-skill="Python">
+            <ul class="ledger-list">
+              <li class="skill-item" data-skill="Python">
                 <span class="skill-item-name">Python</span>
                 <span class="skill-item-tag">Automation &amp; backends</span>
-              </div>
-              <div class="skill-item" data-skill="Java">
+              </li>
+              <li class="skill-item" data-skill="Java">
                 <span class="skill-item-name">Java</span>
                 <span class="skill-item-tag">OOP &amp; DSA</span>
-              </div>
-              <div class="skill-item" data-skill="JavaScript">
+              </li>
+              <li class="skill-item" data-skill="JavaScript">
                 <span class="skill-item-name">JavaScript</span>
-                <span class="skill-item-tag">Interactive UIs</span>
-              </div>
-            </div>
+                <span class="skill-item-tag">Interactive interfaces</span>
+              </li>
+            </ul>
           </div>
 
-          <!-- Web Development -->
-          <div class="skill-category reveal reveal-delay-1">
-            <div class="skill-cat-head">
-              <span class="skill-cat-num">02</span>
-              <div>
-                <h3>Web Development</h3>
-                <span class="skill-cat-sub">Structure, style &amp; speed</span>
-              </div>
-              <i class="ri-layout-4-line skill-cat-icon" aria-hidden="true"></i>
+          <div class="ledger-group reveal-fade">
+            <div class="ledger-head">
+              <span class="ledger-num">02</span>
+              <h3>Web Development</h3>
+              <span class="ledger-sub">structure &amp; motion</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-skill="HTML5">
+            <ul class="ledger-list">
+              <li class="skill-item" data-skill="HTML5">
                 <span class="skill-item-name">HTML5</span>
                 <span class="skill-item-tag">Semantic markup</span>
-              </div>
-              <div class="skill-item" data-skill="CSS3">
+              </li>
+              <li class="skill-item" data-skill="CSS3">
                 <span class="skill-item-name">CSS3</span>
-                <span class="skill-item-tag">Motion &amp; layout</span>
-              </div>
-              <div class="skill-item" data-skill="Responsive Design">
+                <span class="skill-item-tag">Editorial layouts</span>
+              </li>
+              <li class="skill-item" data-skill="Responsive Design">
                 <span class="skill-item-name">Responsive Design</span>
-                <span class="skill-item-tag">Mobile-first grids</span>
-              </div>
-            </div>
+                <span class="skill-item-tag">Fluid mobile grids</span>
+              </li>
+            </ul>
           </div>
 
-          <!-- Cloud & DevOps -->
-          <div class="skill-category reveal reveal-delay-2">
-            <div class="skill-cat-head">
-              <span class="skill-cat-num">03</span>
-              <div>
-                <h3>Cloud &amp; DevOps</h3>
-                <span class="skill-cat-sub">Deploy &amp; scale cleanly</span>
-              </div>
-              <i class="ri-cloud-line skill-cat-icon" aria-hidden="true"></i>
+          <div class="ledger-group reveal-fade">
+            <div class="ledger-head">
+              <span class="ledger-num">03</span>
+              <h3>Cloud &amp; DevOps</h3>
+              <span class="ledger-sub">deploy &amp; scale</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-skill="AWS Services">
+            <ul class="ledger-list">
+              <li class="skill-item" data-skill="AWS Services">
                 <span class="skill-item-name">AWS Services</span>
                 <span class="skill-item-tag">Certified practitioner</span>
-              </div>
-              <div class="skill-item" data-skill="Git & GitHub">
+              </li>
+              <li class="skill-item" data-skill="Git & GitHub">
                 <span class="skill-item-name">Git &amp; GitHub</span>
                 <span class="skill-item-tag">Version control</span>
-              </div>
-              <div class="skill-item" data-skill="Cloud Architecture">
+              </li>
+              <li class="skill-item" data-skill="Cloud Architecture">
                 <span class="skill-item-name">Cloud Architecture</span>
                 <span class="skill-item-tag">Foundations</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <!-- Tools & UI/UX -->
-          <div class="skill-category reveal reveal-delay-3">
-            <div class="skill-cat-head">
-              <span class="skill-cat-num">04</span>
-              <div>
-                <h3>Tools &amp; UI/UX</h3>
-                <span class="skill-cat-sub">Craft &amp; prototyping</span>
-              </div>
-              <i class="ri-pen-nib-line skill-cat-icon" aria-hidden="true"></i>
+          <div class="ledger-group reveal-fade">
+            <div class="ledger-head">
+              <span class="ledger-num">04</span>
+              <h3>Tools &amp; UI/UX</h3>
+              <span class="ledger-sub">design &amp; craft</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-skill="Figma">
+            <ul class="ledger-list">
+              <li class="skill-item" data-skill="Figma">
                 <span class="skill-item-name">Figma</span>
                 <span class="skill-item-tag">Wireframes &amp; systems</span>
-              </div>
-              <div class="skill-item" data-skill="Stitch (Google)">
+              </li>
+              <li class="skill-item" data-skill="Stitch (Google)">
                 <span class="skill-item-name">Stitch (Google)</span>
                 <span class="skill-item-tag">Rapid UI concepts</span>
-              </div>
-              <div class="skill-item" data-skill="Canva">
+              </li>
+              <li class="skill-item" data-skill="Canva">
                 <span class="skill-item-name">Canva</span>
                 <span class="skill-item-tag">Event branding</span>
-              </div>
-              <div class="skill-item" data-skill="VS Code">
+              </li>
+              <li class="skill-item" data-skill="VS Code">
                 <span class="skill-item-name">VS Code</span>
                 <span class="skill-item-tag">Daily editor</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS SECTION ==================== -->
+    <!-- ==================== PROJECTS SHOWCASE (Horizontal Scroll on Desktop) ==================== -->
     <section class="projects" id="projects">
-      <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="section-label reveal"><span class="idx">04</span> Selected Work</span>
-            <h2 class="section-title reveal reveal-delay-1">Featured <em class="serif-display">projects.</em></h2>
+      <div class="projects-pin" id="projectsPin">
+        <div class="container projects-header-wrap">
+          <div class="section-eyebrow">
+            <span class="eyebrow-num">04</span>
+            <span class="eyebrow-title">Selected Work</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
           </div>
-          <p class="section-subtitle reveal reveal-delay-2">Practical web tools designed for students, healthcare access, and campus placements.</p>
+
+          <div class="section-split-head">
+            <h2 class="editorial-heading reveal-lines">
+              <span class="line-mask"><span class="line-inner">Things I've <em class="serif-em">built.</em></span></span>
+            </h2>
+            <p class="projects-progress-label" id="projectsProgressLabel">
+              <span class="pp-current">01</span> / 03 <span class="hand-inline">scroll to browse →</span>
+            </p>
+          </div>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <div class="project-card reveal">
-            <div class="project-image">
-              <img src="assets/images/project-placewise.png" alt="PlaceWise Platform" loading="lazy" decoding="async">
-              <div class="project-image-overlay">
-                <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
-                  <i class="ri-external-link-line"></i>
-                </a>
+        <div class="projects-viewport" id="projectsViewport">
+          <div class="projects-track" id="projectsTrack">
+            <!-- Project 01 -->
+            <article class="project-slide">
+              <a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer" class="project-figure" aria-label="View PlaceWise on GitHub">
+                <img src="assets/images/project-placewise.png" alt="PlaceWise — Placement Preparation Platform" loading="lazy" decoding="async">
+                <span class="project-slide-idx">01</span>
+              </a>
+              <div class="project-meta">
+                <div class="project-meta-top">
+                  <span class="project-cat">Web Platform · Full Stack</span>
+                  <span class="project-stack">HTML · CSS · JS · Python</span>
+                </div>
+                <h3><a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer">PlaceWise <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+                <p>A placement preparation platform helping students access aptitude materials, interview resources, coding practice, and placement updates — with an admin flow for placement officers.</p>
               </div>
-            </div>
-            <div class="project-info">
-              <span class="project-number">PROJECT 01</span>
-              <h3>PlaceWise</h3>
-              <p>A placement preparation platform helping students access aptitude materials, interview resources, coding practice, and placement updates. Also allows officers to manage content and training materials efficiently.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">Python</span>
-              </div>
-            </div>
-          </div>
+            </article>
 
-          <!-- Project 2 -->
-          <div class="project-card reveal reveal-delay-1">
-            <div class="project-image">
-              <img src="assets/images/project-medisarthi.png" alt="MediSarthi Platform" loading="lazy" decoding="async">
-              <div class="project-image-overlay">
-                <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
-                  <i class="ri-external-link-line"></i>
-                </a>
+            <!-- Project 02 -->
+            <article class="project-slide">
+              <a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer" class="project-figure" aria-label="View MediSarthi on GitHub">
+                <img src="assets/images/project-medisarthi.png" alt="MediSarthi — Healthcare Assistance Platform" loading="lazy" decoding="async">
+                <span class="project-slide-idx">02</span>
+              </a>
+              <div class="project-meta">
+                <div class="project-meta-top">
+                  <span class="project-cat">Healthcare · UI/UX</span>
+                  <span class="project-stack">HTML · CSS · JavaScript</span>
+                </div>
+                <h3><a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer">MediSarthi <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+                <p>A healthcare-focused platform giving users straightforward access to medical information and essential health resources through a calm, intuitive interface.</p>
               </div>
-            </div>
-            <div class="project-info">
-              <span class="project-number">PROJECT 02</span>
-              <h3>MediSarthi</h3>
-              <p>A healthcare-focused platform providing users with easy access to medical information and healthcare-related services. Bridges the gap between users and essential healthcare resources through a simple interface.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">Healthcare</span>
-              </div>
-            </div>
-          </div>
+            </article>
 
-          <!-- Project 3 -->
-          <div class="project-card reveal reveal-delay-2">
-            <div class="project-image">
-              <img src="assets/images/project-academic.png" alt="Academic Rescue Platform" loading="lazy" decoding="async">
-              <div class="project-image-overlay">
-                <a href="https://github.com/gaurav-karmilkar" target="_blank" class="project-link-btn">
-                  <i class="ri-external-link-line"></i>
-                </a>
+            <!-- Project 03 -->
+            <article class="project-slide">
+              <a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer" class="project-figure" aria-label="View Academic Rescue on GitHub">
+                <img src="assets/images/project-academic.png" alt="Academic Rescue — Student Support Platform" loading="lazy" decoding="async">
+                <span class="project-slide-idx">03</span>
+              </a>
+              <div class="project-meta">
+                <div class="project-meta-top">
+                  <span class="project-cat">EdTech · Resource Hub</span>
+                  <span class="project-stack">HTML · CSS · JavaScript</span>
+                </div>
+                <h3><a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer">Academic Rescue <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></h3>
+                <p>An academic support hub organizing study materials and structured learning resources to help students stay prepared and perform consistently.</p>
               </div>
-            </div>
-            <div class="project-info">
-              <span class="project-number">PROJECT 03</span>
-              <h3>Academic Rescue</h3>
-              <p>An academic assistance platform helping students access study materials, resources, and learning support. Designed to improve academic performance with organized and structured resources.</p>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">Education</span>
-              </div>
-            </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="container projects-bar-wrap" aria-hidden="true">
+          <div class="projects-bar-track">
+            <div class="projects-bar-fill" id="projectsBarFill"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CERTIFICATIONS SECTION ==================== -->
+    <!-- ==================== CREDENTIALS & ACHIEVEMENTS (Editorial Index) ==================== -->
     <section class="certifications" id="certifications">
       <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="section-label reveal"><span class="idx">05</span> Credentials</span>
-            <h2 class="section-title reveal reveal-delay-1">Proof of <em class="serif-display">work.</em></h2>
-          </div>
-          <p class="section-subtitle reveal reveal-delay-2">Verified certifications, ambassador programs, and hackathon milestones.</p>
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">05</span>
+          <span class="eyebrow-title">Credentials</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <div class="certs-grid">
-          <!-- Cert 1 -->
-          <div class="cert-card reveal">
-            <div class="cert-icon">
-              <i class="ri-cloud-fill"></i>
-            </div>
-            <div class="cert-info">
+        <div class="section-split-head">
+          <h2 class="editorial-heading reveal-lines">
+            <span class="line-mask"><span class="line-inner">Proof of <em class="serif-em">work.</em></span></span>
+          </h2>
+          <p class="section-subtitle-quiet">Verified certifications, leadership roles &amp; hackathon milestones.</p>
+        </div>
+
+        <div class="cred-list">
+          <div class="cred-row reveal-fade">
+            <span class="cred-num">01</span>
+            <div class="cred-main">
               <h3>AWS Certified Cloud Practitioner</h3>
-              <span class="cert-issuer">Amazon Web Services</span>
-              <p>Foundational understanding of AWS Cloud services, architecture, and billing & pricing models.</p>
+              <p>Foundational understanding of AWS Cloud services, architecture, security, and pricing models.</p>
             </div>
+            <span class="cred-issuer">Amazon Web Services</span>
+            <span class="cred-action" aria-hidden="true"><i class="ri-award-line"></i></span>
           </div>
 
-          <!-- Cert 2 -->
-          <a href="https://lnkd.in/p/dC47SwRx" target="_blank" class="cert-card reveal reveal-delay-1" style="text-decoration:none;cursor:pointer;">
-            <div class="cert-icon">
-              <i class="ri-google-fill"></i>
-            </div>
-            <div class="cert-info">
+          <a href="https://lnkd.in/p/dC47SwRx" target="_blank" rel="noopener noreferrer" class="cred-row cred-link reveal-fade">
+            <span class="cred-num">02</span>
+            <div class="cred-main">
               <h3>Google Student Ambassador 2026</h3>
-              <span class="cert-issuer">Google</span>
-              <p>Selected as a campus ambassador to promote Google's developer ecosystem and foster student communities.</p>
+              <p>Campus ambassador promoting Google's developer ecosystem and building student communities.</p>
             </div>
+            <span class="cred-issuer">Google</span>
+            <span class="cred-action" aria-hidden="true"><i class="ri-arrow-right-up-line"></i></span>
           </a>
 
-          <!-- Cert 3 -->
-          <div class="cert-card reveal reveal-delay-2">
-            <div class="cert-icon">
-              <i class="ri-server-fill"></i>
-            </div>
-            <div class="cert-info">
+          <div class="cred-row reveal-fade">
+            <span class="cred-num">03</span>
+            <div class="cred-main">
               <h3>AWS Student Builder</h3>
-              <span class="cert-issuer">Amazon Web Services</span>
-              <p>Active participant in AWS learning programs, workshops, and cloud technology initiatives.</p>
+              <p>Active participant in AWS learning programs, technical workshops, and cloud initiatives.</p>
             </div>
+            <span class="cred-issuer">Amazon Web Services</span>
+            <span class="cred-action" aria-hidden="true"><i class="ri-cloud-line"></i></span>
           </div>
 
-          <!-- Achievement -->
-          <a href="https://drive.google.com/file/d/1zxyRBcuFdn_JVaKuLrKBfu6aw-tnx2-q/view?usp=drivesdk" target="_blank" class="cert-card reveal reveal-delay-3" style="text-decoration:none;cursor:pointer;">
-            <div class="cert-icon">
-              <i class="ri-robot-2-fill"></i>
+          <a href="https://drive.google.com/file/d/1zxyRBcuFdn_JVaKuLrKBfu6aw-tnx2-q/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cred-row cred-link reveal-fade">
+            <span class="cred-num">04</span>
+            <div class="cred-main">
+              <h3>IBM SkillsBuild Gen AI &amp; Cloud Computing</h3>
+              <p>Completed the 6-week BharatCares × IBM SkillsBuild internship in Generative AI &amp; Cloud Computing.</p>
             </div>
-            <div class="cert-info">
-              <h3>IBM SkillsBuild Gen AI & Cloud Computing</h3>
-              <span class="cert-issuer">BharatCares × IBM</span>
-              <p>Successfully completed the 6-week internship on Generative AI and Cloud Computing through IBM SkillsBuild.</p>
-            </div>
+            <span class="cred-issuer">BharatCares × IBM</span>
+            <span class="cred-action" aria-hidden="true"><i class="ri-arrow-right-up-line"></i></span>
           </a>
 
-          <!-- Achievement -->
-          <div class="cert-card reveal reveal-delay-3">
-            <div class="cert-icon">
-              <i class="ri-trophy-fill"></i>
-            </div>
-            <div class="cert-info">
+          <div class="cred-row reveal-fade">
+            <span class="cred-num">05</span>
+            <div class="cred-main">
               <h3>Top 50 Hackathon Finalist</h3>
-              <span class="cert-issuer">National Level</span>
-              <p>Recognized as Top 50 Finalist and Winner in competitive hackathon challenges and innovation programs.</p>
+              <p>Recognized among Top 50 finalists and winners across competitive national-level hackathons.</p>
             </div>
+            <span class="cred-issuer">National Level</span>
+            <span class="cred-action" aria-hidden="true"><i class="ri-trophy-line"></i></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT SECTION ==================== -->
+    <!-- ==================== CONTACT CLOSING SECTION ==================== -->
     <section class="contact" id="contact">
       <div class="container">
-        <!-- Left - Info -->
-        <div class="contact-info">
-          <span class="section-label reveal"><span class="idx">06</span> Contact</span>
-          <h2 class="section-title reveal reveal-delay-1">Let's build <em class="serif-display">something real.</em></h2>
-          <p class="section-subtitle reveal reveal-delay-2">
-            Have a project in mind or want to collaborate? Feel free to reach out. I'm always excited to discuss new ideas and opportunities.
-          </p>
-
-          <div class="contact-methods reveal reveal-delay-3">
-            <a href="mailto:gauravkarmilkar007@gmail.com" class="contact-method">
-              <div class="contact-method-icon"><i class="ri-mail-fill"></i></div>
-              <div class="contact-method-text">
-                <label>Email</label>
-                <span>gauravkarmilkar007@gmail.com</span>
-              </div>
-            </a>
-
-            <a href="tel:+918007426460" class="contact-method">
-              <div class="contact-method-icon"><i class="ri-phone-fill"></i></div>
-              <div class="contact-method-text">
-                <label>Phone</label>
-                <span>+91 8007426460</span>
-              </div>
-            </a>
-
-            <div class="contact-method">
-              <div class="contact-method-icon"><i class="ri-map-pin-fill"></i></div>
-              <div class="contact-method-text">
-                <label>Location</label>
-                <span>Amravati, Maharashtra, India</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-socials reveal reveal-delay-4">
-            <a href="https://github.com/gaurav-karmilkar" target="_blank" class="social-link" title="GitHub">
-              <i class="ri-github-fill"></i>
-            </a>
-            <a href="https://linkedin.com/in/gaurav-karmilkar-60485b341" target="_blank" class="social-link" title="LinkedIn">
-              <i class="ri-linkedin-fill"></i>
-            </a>
-            <a href="mailto:gauravkarmilkar007@gmail.com" class="social-link" title="Email">
-              <i class="ri-mail-fill"></i>
-            </a>
-          </div>
+        <div class="section-eyebrow">
+          <span class="eyebrow-num">06</span>
+          <span class="eyebrow-title">Contact</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
         </div>
 
-        <!-- Right - Form (Delivers directly to gauravkarmilkar007@gmail.com via FormSubmit) -->
-        <div class="contact-form-wrapper reveal">
-          <form class="contact-form" id="contactForm" action="https://formsubmit.co/gauravkarmilkar007@gmail.com" method="POST" novalidate>
-            <!-- FormSubmit configuration -->
-            <input type="hidden" name="_subject" value="New message from Gaurav Karmilkar Portfolio">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-headline-wrap">
+          <h2 class="contact-headline reveal-lines">
+            <span class="line-mask"><span class="line-inner">Let's make something</span></span>
+            <span class="line-mask">
+              <span class="line-inner">
+                <em class="serif-em contact-meaningful">meaningful.<svg class="contact-underline-svg" id="contactUnderline" viewBox="0 0 380 22" preserveAspectRatio="none" aria-hidden="true"><path d="M 4 15 C 94 4 246 3 376 12"/></svg></em>
+              </span>
+            </span>
+          </h2>
+          <p class="hand-margin-note contact-hand-note">say hello — I reply fast.</p>
+        </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required>
+        <div class="contact-grid">
+          <div class="contact-direct reveal-fade">
+            <a href="mailto:gauravkarmilkar007@gmail.com" class="cd-row">
+              <span class="cd-lbl">Email</span>
+              <span class="cd-val">gauravkarmilkar007@gmail.com</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+            <a href="tel:+918007426460" class="cd-row">
+              <span class="cd-lbl">Phone</span>
+              <span class="cd-val">+91 8007426460</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+            <a href="https://linkedin.com/in/gaurav-karmilkar-60485b341" target="_blank" rel="noopener noreferrer" class="cd-row">
+              <span class="cd-lbl">LinkedIn</span>
+              <span class="cd-val">gaurav-karmilkar</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer" class="cd-row">
+              <span class="cd-lbl">GitHub</span>
+              <span class="cd-val">@gaurav-karmilkar</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+            <div class="cd-row cd-static">
+              <span class="cd-lbl">Based in</span>
+              <span class="cd-val">Amravati, Maharashtra, India</span>
+            </div>
+
+            <!-- Quiet signature -->
+            <p class="contact-signature" aria-hidden="true">— gaurav karmilkar.</p>
+          </div>
+
+          <!-- Working FormSubmit Email Form (preserves exact delivery + Sent! state) -->
+          <div class="contact-form-wrap reveal-fade">
+            <form class="contact-form" id="contactForm" action="https://formsubmit.co/gauravkarmilkar007@gmail.com" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New message from Gaurav Karmilkar Portfolio">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
+                </div>
               </div>
+
               <div class="form-group">
-                <label for="email">Your Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" maxlength="160" placeholder="Internship, project inquiry, collaboration...">
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" maxlength="160" placeholder="Project inquiry, internship, collab...">
-            </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" minlength="5" maxlength="3000" placeholder="Tell me what we should build together..." required></textarea>
+              </div>
 
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" minlength="5" maxlength="3000" placeholder="Tell me about your project or idea..." required></textarea>
-            </div>
+              <button type="submit" class="btn-ink form-submit magnetic-el" id="formSubmitBtn">
+                <i class="ri-send-plane-fill" aria-hidden="true"></i><span>Send message</span>
+              </button>
 
-            <button type="submit" class="form-submit" id="formSubmitBtn">
-              <i class="ri-send-plane-fill"></i><span>Send Message</span>
-            </button>
-
-            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
-
-            <p class="form-note">
-              Delivers straight to <a href="mailto:gauravkarmilkar007@gmail.com">gauravkarmilkar007@gmail.com</a>
-            </p>
-          </form>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER COLOPHON ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-colophon">
-        <a href="#hero" class="footer-mega">gaurav <em class="serif-display">karmilkar.</em></a>
-        <div class="footer-meta">
-          <span class="footer-copy">© 2026 Gaurav Karmilkar — Set in Helvetica Neue &amp; Instrument Serif.</span>
-          <div class="footer-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Work</a>
-            <a href="#contact">Contact</a>
-            <a href="https://github.com/gaurav-karmilkar" target="_blank">GitHub ↗</a>
-          </div>
-        </div>
+    <div class="container footer-inner">
+      <a href="#hero" class="footer-brand">gaurav<em class="serif-em">k.</em></a>
+      <span class="footer-copy">© 2026 Gaurav Karmilkar · Set in Instrument Serif, Inter &amp; Caveat.</span>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Work</a>
+        <a href="https://github.com/gaurav-karmilkar" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/gaurav-karmilkar-60485b341" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="script.js"></script>
+  <!-- Motion Libraries (deferred, with native fallback if blocked/offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Application Script -->
+  <script defer src="script.js"></script>
 </body>
 </html>
