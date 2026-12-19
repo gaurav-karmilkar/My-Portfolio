@@ -356,37 +356,79 @@ h1, h2, h3, h4 {
 }
 
 .story-ink-path {
-  opacity: 0.56;
+  opacity: 0.58;
+}
+
+.story-ink-end-dot {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition: opacity 0.25s var(--ease-std), transform 0.35s var(--ease-out);
+}
+
+.story-ink-end-dot.is-visible {
+  opacity: 0.85;
+  transform: scale(1);
 }
 
 .story-pen {
   opacity: 0;
-  transition: opacity 0.3s var(--ease-std);
+  transition: opacity 0.32s var(--ease-std);
   will-change: transform;
-  /* Crisp subtle physical shadow as if hovering 2mm above the paper */
-  filter: drop-shadow(2px 6px 6px rgba(0, 0, 0, 0.18));
+  mix-blend-mode: multiply;
+  /* Delicate archival hover shadow along the pen silhouette */
+  filter: drop-shadow(1px 5px 5px rgba(23, 23, 23, 0.14));
 }
 
 .story-pen.is-visible {
   opacity: 1;
 }
 
-[data-theme="dark"] .story-ink-path {
-  opacity: 0.48;
-}
-
-[data-theme="dark"] .story-pen {
-  filter: drop-shadow(2px 7px 8px rgba(0, 0, 0, 0.5));
-}
-
-/* Engraved woodcut fountain pen adapts seamlessly to Light & Dark paper */
-.pen-engraving {
+.hero-pen,
+.sketch-pen {
   mix-blend-mode: multiply;
 }
 
+[data-theme="dark"] .story-ink-path {
+  opacity: 0.5;
+}
+
+[data-theme="dark"] .story-pen,
+[data-theme="dark"] .hero-pen,
+[data-theme="dark"] .sketch-pen {
+  mix-blend-mode: screen;
+  filter: none;
+}
+
+/* Engraved woodcut fountain pen adapts cleanly to both Light & Dark paper with zero box */
 [data-theme="dark"] .pen-engraving {
-  mix-blend-mode: normal;
-  filter: invert(0.92) sepia(0.06) brightness(1.06);
+  filter: invert(0.95) sepia(0.08) brightness(1.02);
+}
+
+/* Subtle section micro-interactions synced to the traveling pen */
+.eyebrow-num {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out), color 0.25s var(--ease-std);
+}
+
+section.is-pen-here .eyebrow-num {
+  transform: scale(1.16);
+}
+
+.about-portrait-frame.is-pen-kissed .about-portrait-clip {
+  border-color: var(--accent-ink);
+  transition: border-color 0.45s var(--ease-out);
+}
+
+.cannon-dot.is-pen-waked {
+  animation: penWakePulse 0.9s var(--ease-out) 1;
+}
+
+@keyframes penWakePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.9); }
+  100% { transform: scale(1); }
 }
 
 /* ============================================
@@ -2126,6 +2168,11 @@ a.cd-row,
     display: none !important;
   }
 
+  .about-portrait-frame.is-pen-kissed .about-portrait-clip {
+    border-color: var(--line-strong);
+  }
+
+  .cannon-dot.is-pen-waked,
   .trigger-pulse-ring,
   .cannon-gun-wrap.is-recoiling,
   .skill-item.skill-pulse {

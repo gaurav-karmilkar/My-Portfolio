@@ -68,11 +68,13 @@
 
     <!-- Continuous Hand-Drawn Scroll Ink Trail (paths dynamically computed to stay clear of content) -->
     <svg class="story-ink-layer" id="storyInkLayer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <path class="story-ink-path" id="storyInkPath" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="story-ink-path" id="storyInkPath" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Subtle calligrapher's finishing dot parked where the pen rests beside Contact -->
+      <circle class="story-ink-end-dot" id="storyInkEndDot" cx="-40" cy="-40" r="2.8" fill="currentColor"/>
       <!-- Scroll-synchronized traveling engraved fountain pen (nib pinned to origin 0,0) -->
       <g class="story-pen" id="storyPen" transform="translate(-200, -200)">
-        <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-5.4" y="-110" width="93" height="115" preserveAspectRatio="xMidYMid meet"/>
-        <circle cx="0" cy="0" r="2.1" fill="var(--accent-ink)"/>
+        <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-5.0" y="-97.9" width="84" height="102" preserveAspectRatio="xMidYMid meet"/>
+        <circle cx="0" cy="0" r="1.6" fill="var(--accent-ink)"/>
       </g>
     </svg>
 
@@ -128,8 +130,8 @@
 
               <!-- Hero Engraved Fountain Pen synced directly to the active stroke nib (0,0) -->
               <g class="hero-pen" id="heroPen" transform="translate(38, 118)" aria-hidden="true">
-                <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-7.8" y="-158" width="134" height="165" preserveAspectRatio="xMidYMid meet"/>
-                <circle cx="0" cy="0" r="2.6" fill="var(--accent-ink)"/>
+                <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-7.1" y="-139.2" width="120" height="145" preserveAspectRatio="xMidYMid meet"/>
+                <circle cx="0" cy="0" r="1.9" fill="var(--accent-ink)"/>
               </g>
             </svg>
           </div>
@@ -207,8 +209,8 @@
               <!-- Unclipped engraved fountain pen moving right across the sketch (nib at 0,0) -->
               <svg class="sketch-pen-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <g class="sketch-pen" id="sketchPen" transform="translate(-140, -140)">
-                  <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-6.8" y="-139" width="118" height="145" preserveAspectRatio="xMidYMid meet"/>
-                  <circle cx="0" cy="0" r="2.4" fill="var(--accent-ink)"/>
+                  <image class="pen-engraving" href="assets/images/fountain-pen.png" x="-6.1" y="-121.0" width="104" height="126" preserveAspectRatio="xMidYMid meet"/>
+                  <circle cx="0" cy="0" r="1.8" fill="var(--accent-ink)"/>
                 </g>
               </svg>
             </div>

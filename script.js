@@ -235,15 +235,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   runHeroCalligraphy();
 
-  // ---- 5. SMOOTH MARGIN-ROUTED SCROLL PEN SPLINE ----
+  // ---- 5. INTERACTIVE COLLISION-FREE SCROLL PEN CHOREOGRAPHY ----
   const pageStory = document.getElementById('pageStory');
   const inkLayer = document.getElementById('storyInkLayer');
   const inkPath = document.getElementById('storyInkPath');
+  const inkEndDot = document.getElementById('storyInkEndDot');
   const storyPen = document.getElementById('storyPen');
   let inkScrollTrigger = null;
 
-  // Catmull-Rom → Cubic Bezier converter for silky C1-continuous curves (zero kinks/elbows)
-  function catmullRomToPath(points, tension = 0.5) {
+  // Catmull-Rom → Cubic Bezier converter (taut tension = silky C1 curves, zero overshoots/kinks)
+  function catmullRomToPath(points, tension = 0.42) {
     if (!points || points.length < 2) return '';
     if (points.length === 2) {
       return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)} L ${points[1].x.toFixed(1)} ${points[1].y.toFixed(1)}`;
@@ -266,6 +267,23 @@ document.addEventListener('DOMContentLoaded', () => {
     return d;
   }
 
+  // Deduplicate knots that are too close vertically/horizontally to prevent pinched curves
+  function cleanKnots(raw, minDist = 28) {
+    const out = [];
+    raw.forEach((pt) => {
+      if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return;
+      if (!out.length) {
+        out.push(pt);
+        return;
+      }
+      const prev = out[out.length - 1];
+      if (Math.hypot(pt.x - prev.x, pt.y - prev.y) >= minDist) {
+        out.push(pt);
+      }
+    });
+    return out;
+  }
+
   function buildStoryInkPath() {
     if (!pageStory || !inkLayer || !inkPath || !storyPen) return;
     if (inkScrollTrigger) {
@@ -277,6 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion || !hasGSAP || w < 300) {
       inkPath.setAttribute('d', '');
       storyPen.classList.remove('is-visible');
+      if (inkEndDot) inkEndDot.classList.remove('is-visible');
       return;
     }
 
@@ -295,86 +314,271 @@ document.addEventListener('DOMContentLoaded', () => {
         bottom: r.bottom + window.scrollY - pageTop,
         left: r.left,
         right: r.right,
+        w: r.width,
+        h: r.height,
+        cx: r.left + r.width * 0.5,
         cy: r.top + window.scrollY - pageTop + r.height * 0.5
       };
     };
 
-    // Measure actual readable content right edge so the line NEVER collides with text
+    // Measure actual outer content bounds so margin rails never touch readable text
     const refContainer = document.querySelector('#about .container') || document.querySelector('.container');
     let contentRight = w - 24;
+    let contentLeft = 24;
     if (refContainer) {
       const r = refContainer.getBoundingClientRect();
-      const padRight = parseFloat(window.getComputedStyle(refContainer).paddingRight) || 20;
-      contentRight = r.right - padRight;
+      const cs = window.getComputedStyle(refContainer);
+      contentLeft = r.left + (parseFloat(cs.paddingLeft) || 20);
+      contentRight = r.right - (parseFloat(cs.paddingRight) || 20);
     }
     const rightGutter = Math.max(0, w - contentRight);
+    const hasWideMargin = rightGutter >= 58;
+    const railX = hasWideMargin
+      ? Math.min(w - 34, contentRight + rightGutter * 0.44)
+      : w - Math.max(8, Math.min(18, rightGutter * 0.5));
 
+    // Flip pen to angle up-left when hugging the right edge so 100% of the engraved barrel stays visible!
+    const useFlippedPen = rightGutter < 94;
+    const penScale = isNarrow ? 0.56 : (hasWideMargin ? 0.92 : 0.74);
+    const flipX = useFlippedPen ? -1 : 1;
+
+    // Live measured section & element rects
     const heroSec = rectInPage('#hero');
+    const heroWord = rectInPage('#heroCalligraphy');
+    const heroFoot = rectInPage('#hero .hero-foot');
+
+    const aboutSec = rectInPage('#about');
+    const aboutPortrait = rectInPage('#aboutSketchStage');
+    const aboutCopy = rectInPage('.about-copy-col');
+
+    const expSec = rectInPage('#experience');
+    const expTimeline = rectInPage('#storyTimeline');
+    const expContents = Array.from(document.querySelectorAll('#storyTimeline .st-content'));
+    const expRightEdge = expContents.reduce((maxR, el) => {
+      const r = el.getBoundingClientRect();
+      return Math.max(maxR, r.right);
+    }, expTimeline ? expTimeline.right : contentLeft + 520);
+
+    const skillsSec = rectInPage('#skills');
+    const skillsHero = rectInPage('#skillCannonStage');
+    const skillsLedger = rectInPage('.skills-ledger');
+    const ledgerCols = Array.from(document.querySelectorAll('.skills-ledger .ledger-group'));
+
+    const projSec = rectInPage('#projects');
+    const projHead = rectInPage('#projects .section-split-head');
+
+    const credSec = rectInPage('#certifications');
+    const credHead = rectInPage('#certifications .editorial-heading');
+    const credList = rectInPage('.cred-list');
+
+    const contactSec = rectInPage('#contact');
     const contactHead = rectInPage('#contact .contact-headline-wrap');
+    const meaningful = rectInPage('.contact-meaningful');
 
-    // Start gently below hero fold, glide continuously beside every section, end softly beside Contact heading
-    const startY = heroSec ? Math.max(240, heroSec.bottom - 140) : 520;
-    const endY = contactHead ? contactHead.bottom + 24 : Math.max(startY + 600, h - 380);
-    const spanY = Math.max(400, endY - startY);
-
-    // Strictly inside empty outer margin (desktop) or slim right-edge rail (laptop/tablet/mobile)
-    const hasWideMargin = rightGutter >= 54;
-    const safeMinX = hasWideMargin ? contentRight + 16 : w - Math.max(10, Math.min(22, rightGutter - 6));
-    const safeMaxX = w - (isNarrow ? 6 : 14);
-    const baseX = (safeMinX + safeMaxX) * 0.5;
-    const swayAmp = hasWideMargin
-      ? Math.min(18, (safeMaxX - safeMinX) * 0.42)
-      : Math.max(1.5, Math.min(4, (safeMaxX - safeMinX) * 0.42));
-
-    // Evenly-spaced sinusoidal spline knots for ultra-smooth, calm motion across every section
-    const stepTarget = isNarrow ? 260 : 300;
-    const count = Math.max(6, Math.round(spanY / stepTarget));
     const pts = [];
-    for (let i = 0; i <= count; i++) {
-      const t = i / count;
-      const y = startY + spanY * t;
-      // Soft taper at start & end so the pen enters and rests effortlessly
-      const env = Math.sin(t * Math.PI);
-      const wave = Math.sin(t * Math.PI * (hasWideMargin ? 5.0 : 4.0));
-      const x = Math.max(safeMinX, Math.min(safeMaxX, baseX + wave * swayAmp * (0.35 + 0.65 * env)));
-      pts.push({ x, y });
+
+    // 0. HERO → seam into About (starts cleanly below wordmark right side, never touches tagline/stats)
+    const yHeroStart = heroSec
+      ? Math.max(heroWord ? heroWord.bottom + 14 : 300, heroSec.bottom - (isNarrow ? 150 : 210))
+      : 480;
+    const xHeroStart = hasWideMargin
+      ? Math.max(railX - 10, Math.min(w - 92, heroWord ? heroWord.right + 28 : railX))
+      : railX;
+    pts.push({ x: xHeroStart, y: yHeroStart });
+
+    if (heroFoot && aboutSec && hasWideMargin) {
+      pts.push({ x: railX + 8, y: heroFoot.top - 18 });
     }
 
-    const d = catmullRomToPath(pts, 0.5);
+    // 1. ABOUT — sweeps along top seam, dips through the open gutter between Sketch & Copy (desktop only)
+    if (aboutSec) {
+      const aboutTopGap = aboutSec.top + 22;
+      const aboutBotGap = aboutSec.bottom - 20;
+      const canUseAboutGutter = !isNarrow && aboutPortrait && aboutCopy && (aboutCopy.left - aboutPortrait.right >= 56);
+
+      if (canUseAboutGutter) {
+        const gutterX = (aboutPortrait.right + aboutCopy.left) * 0.5;
+        pts.push({ x: railX, y: aboutTopGap });
+        pts.push({ x: gutterX + (railX - gutterX) * 0.45, y: aboutTopGap + 18 });
+        pts.push({ x: gutterX, y: aboutPortrait.top + aboutPortrait.h * 0.3 });
+        pts.push({ x: gutterX, y: aboutPortrait.bottom - 14 });
+        // Exit smoothly across the empty bottom horizontal seam of #about
+        pts.push({ x: gutterX + (railX - gutterX) * 0.5, y: aboutBotGap });
+        pts.push({ x: railX, y: aboutBotGap + 12 });
+      } else {
+        pts.push({ x: railX, y: aboutSec.cy });
+        pts.push({ x: railX, y: aboutBotGap });
+      }
+    }
+
+    // 2. JOURNEY — glides into the wide open right margin beside the timeline items
+    if (expSec && expTimeline) {
+      const expOpenLeft = expRightEdge + 38;
+      const expOpenRight = Math.min(w - (useFlippedPen ? 18 : 78), contentRight + Math.max(0, rightGutter - 24));
+      const canWeaveExp = !isNarrow && expOpenRight - expOpenLeft >= 80;
+
+      if (canWeaveExp) {
+        const expX = expOpenLeft + (expOpenRight - expOpenLeft) * 0.52;
+        const amp = Math.min(28, (expOpenRight - expOpenLeft) * 0.3);
+        pts.push({ x: expX + amp * 0.5, y: expTimeline.top + 48 });
+        pts.push({ x: expX - amp, y: expTimeline.top + expTimeline.h * 0.32 });
+        pts.push({ x: expX + amp, y: expTimeline.top + expTimeline.h * 0.65 });
+        pts.push({ x: expX - amp * 0.3, y: expTimeline.bottom - 10 });
+      } else {
+        pts.push({ x: railX, y: expTimeline.cy });
+      }
+      pts.push({ x: railX, y: expSec.bottom - 16 });
+    }
+
+    // 3. TOOLKIT / SKILLS — sweeps horizontally beneath the My Skills gun, then down center ledger gutter!
+    if (skillsSec && skillsHero && skillsLedger) {
+      const bandTop = skillsHero.bottom + 14;
+      const bandBot = skillsLedger.top - 14;
+      const bandY = (bandTop + bandBot) * 0.5;
+      const canSweepSkillsBand = !isNarrow && (bandBot - bandTop >= 26);
+
+      if (canSweepSkillsBand) {
+        let centerGutterX = null;
+        if (ledgerCols.length >= 2) {
+          const r0 = ledgerCols[0].getBoundingClientRect();
+          const r1 = ledgerCols[1].getBoundingClientRect();
+          if (r1.left - r0.right >= 44) {
+            centerGutterX = (r0.right + r1.left) * 0.5;
+          }
+        }
+
+        if (centerGutterX !== null) {
+          // Graceful wave underneath the cannon → down the center divider of the 2x2 skills ledger
+          pts.push({ x: Math.min(railX, contentRight - 10), y: bandY - 4 });
+          pts.push({ x: (railX + centerGutterX) * 0.5, y: bandY + 5 });
+          pts.push({ x: centerGutterX, y: bandY + 6 });
+          pts.push({ x: centerGutterX, y: skillsLedger.top + skillsLedger.h * 0.36 });
+          pts.push({ x: centerGutterX, y: skillsLedger.bottom - 14 });
+          pts.push({ x: (centerGutterX + railX) * 0.5, y: skillsSec.bottom - 26 });
+        } else {
+          pts.push({ x: railX, y: bandY });
+          pts.push({ x: railX, y: skillsSec.bottom - 22 });
+        }
+      } else {
+        pts.push({ x: railX, y: skillsSec.cy });
+      }
+      pts.push({ x: railX, y: skillsSec.bottom - 12 });
+    }
+
+    // 4. SELECTED WORK / PROJECTS — glides smoothly outside the pinned horizontal showcase (zero overlap)
+    if (projSec) {
+      const pTop = projHead ? projHead.top + 32 : projSec.top + 80;
+      const pBot = projSec.bottom - 28;
+      const sway = hasWideMargin ? Math.min(16, rightGutter * 0.14) : 2;
+      pts.push({ x: railX + sway, y: pTop });
+      pts.push({ x: railX - sway * 0.6, y: (pTop + pBot) * 0.5 });
+      pts.push({ x: railX, y: pBot });
+    }
+
+    // 5. CREDENTIALS — graceful ribbon sweep in open right space beside "Proof of work."
+    if (credSec) {
+      if (!isNarrow && credHead && credList && credHead.right + 140 < contentRight) {
+        const openLeft = credHead.right + 56;
+        const openRight = contentRight - 16;
+        const midX = (openLeft + openRight) * 0.52;
+        const headY = credHead.cy;
+        const gapY = (credHead.bottom + credList.top) * 0.5;
+        pts.push({ x: openRight, y: Math.max(credSec.top + 28, headY - 22) });
+        pts.push({ x: midX, y: headY + 4 });
+        pts.push({ x: Math.min(contentRight - 8, openRight + 10), y: gapY });
+      } else {
+        pts.push({ x: railX, y: credSec.top + 64 });
+      }
+      pts.push({ x: railX, y: credSec.bottom - 24 });
+    }
+
+    // 6. CONTACT FINALE — poised S-curve ending cleanly in open space beside "meaningful." (no overlap!)
+    let endPt = { x: railX, y: contactHead ? contactHead.bottom : h - 380 };
+    if (meaningful && contactHead && (w - meaningful.right >= 52)) {
+      const rightSpace = w - meaningful.right;
+      const finalX = Math.min(w - (useFlippedPen ? 18 : 78), meaningful.right + Math.min(54, rightSpace * 0.42));
+      const finalY = meaningful.cy + 10;
+      const approachY = Math.max(contactSec ? contactSec.top + 32 : finalY - 120, finalY - 86);
+      pts.push({ x: Math.min(w - 22, Math.max(finalX + 26, railX)), y: approachY });
+      endPt = { x: finalX, y: finalY };
+    }
+    pts.push(endPt);
+
+    const safeKnots = cleanKnots(pts, 26);
+    const d = catmullRomToPath(safeKnots, 0.42);
     inkPath.setAttribute('d', d);
+
+    if (inkEndDot) {
+      inkEndDot.setAttribute('cx', endPt.x.toFixed(1));
+      inkEndDot.setAttribute('cy', endPt.y.toFixed(1));
+      inkEndDot.classList.remove('is-visible');
+    }
 
     const totalLen = inkPath.getTotalLength();
     inkPath.style.strokeDasharray = `${totalLen}`;
     inkPath.style.strokeDashoffset = `${totalLen}`;
 
-    const penScale = isNarrow ? 0.62 : (hasWideMargin ? 0.96 : 0.78);
+    // Cache live section trigger bounds for lightweight micro-interactions
+    const sectionNodes = Array.from(document.querySelectorAll('main section[id]')).map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        id: el.id,
+        el,
+        top: r.top + window.scrollY - pageTop,
+        bottom: r.bottom + window.scrollY - pageTop
+      };
+    });
+    const aboutFrameEl = document.getElementById('aboutSketchStage');
+    const cannonDotEl = document.querySelector('.cannon-dot');
+    const cannonStageEl = document.getElementById('skillCannonStage');
+    let cannonWaked = false;
     let smoothedTilt = 0;
 
     inkScrollTrigger = ScrollTrigger.create({
       trigger: pageStory,
       start: 'top top',
-      end: () => `+=${Math.max(700, endY + 100 - window.innerHeight * 0.62)}`,
-      scrub: 0.5,
+      end: () => `+=${Math.max(700, endPt.y + 80 - window.innerHeight * 0.62)}`,
+      scrub: 0.48,
       onUpdate: (self) => {
         const prog = self.progress;
         const dist = totalLen * prog;
         inkPath.style.strokeDashoffset = `${(totalLen - dist).toFixed(1)}`;
 
         const pt = inkPath.getPointAtLength(dist);
-        const ptPrev = inkPath.getPointAtLength(Math.max(0, dist - 18));
-        const ptNext = inkPath.getPointAtLength(Math.min(totalLen, dist + 18));
+        const ptPrev = inkPath.getPointAtLength(Math.max(0, dist - 20));
+        const ptNext = inkPath.getPointAtLength(Math.min(totalLen, dist + 20));
         const dx = ptNext.x - ptPrev.x;
 
-        // Smoothly damped wrist tilt following gentle horizontal sway (zero jitter!)
-        const targetTilt = Math.max(-14, Math.min(14, dx * 0.55));
-        smoothedTilt += (targetTilt - smoothedTilt) * 0.25;
+        // Damped calligrapher's wrist tilt (gentle, fluid, zero whipping!)
+        const targetTilt = Math.max(-10, Math.min(10, dx * 0.42 * flipX));
+        smoothedTilt += (targetTilt - smoothedTilt) * 0.22;
 
         storyPen.setAttribute(
           'transform',
-          `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${smoothedTilt.toFixed(2)}) scale(${penScale})`
+          `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${smoothedTilt.toFixed(2)}) scale(${(penScale * flipX).toFixed(3)}, ${penScale.toFixed(3)})`
         );
 
         storyPen.classList.toggle('is-visible', prog > 0.012);
+
+        if (inkEndDot) {
+          inkEndDot.classList.toggle('is-visible', prog >= 0.985);
+        }
+
+        // Subtle live section interactions as the nib travels through each band
+        const py = pt.y;
+        sectionNodes.forEach((sec) => {
+          const active = prog > 0.02 && py >= sec.top - 10 && py <= sec.bottom + 10;
+          sec.el.classList.toggle('is-pen-here', active);
+
+          if (sec.id === 'about' && aboutFrameEl) {
+            aboutFrameEl.classList.toggle('is-pen-kissed', active);
+          }
+
+          if (sec.id === 'skills' && active && !cannonWaked && cannonDotEl && cannonStageEl && !cannonStageEl.classList.contains('has-fired')) {
+            cannonWaked = true;
+            cannonDotEl.classList.add('is-pen-waked');
+          }
+        });
       }
     });
   }
