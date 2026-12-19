@@ -291,4 +291,354 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 3000);
     });
   }
+
+  // ---- MY SKILLS CASH CANNON (OPTIMIZED POOL + IDLE-SAFE rAF) ----
+  const cannonStage = document.getElementById('skillCannonStage');
+  const cannonArena = document.getElementById('cannonArena');
+  const billsLayer = document.getElementById('cannonBillsLayer');
+  const gunWrap = document.getElementById('cannonGunWrap');
+  const gunTrigger = document.getElementById('gunTrigger');
+  const muzzleAnchor = document.getElementById('muzzleAnchor');
+  const muzzleFx = document.getElementById('cannonMuzzleFx');
+  const shotCountEl = document.getElementById('skillsShotCount');
+  const totalCountEl = document.getElementById('skillsTotalCount');
+  const trayList = document.getElementById('cannonTrayList');
+  const burstBtn = document.getElementById('cannonBurstBtn');
+  const soundBtn = document.getElementById('cannonSoundBtn');
+  const clearBtn = document.getElementById('cannonClearBtn');
+  const cannonDot = document.querySelector('.cannon-dot');
+
+  if (cannonStage && cannonArena && billsLayer && gunWrap && gunTrigger && muzzleAnchor) {
+    const SKILLS_AMMO = [
+      { name: 'Python', cat: 'Programming', pct: '85%', icon: 'ri-terminal-box-fill', color: '#39FF14' },
+      { name: 'Java', cat: 'Programming', pct: '80%', icon: 'ri-cup-fill', color: '#39FF14' },
+      { name: 'JavaScript', cat: 'Programming', pct: '78%', icon: 'ri-javascript-fill', color: '#39FF14' },
+      { name: 'HTML5', cat: 'Web Dev', pct: '92%', icon: 'ri-html5-fill', color: '#00f5a0' },
+      { name: 'CSS3', cat: 'Web Dev', pct: '88%', icon: 'ri-css3-fill', color: '#00f5a0' },
+      { name: 'Responsive Design', cat: 'Web Dev', pct: '85%', icon: 'ri-smartphone-line', color: '#00f5a0' },
+      { name: 'AWS Services', cat: 'Cloud', pct: '75%', icon: 'ri-amazon-fill', color: '#b4ff39' },
+      { name: 'Git & GitHub', cat: 'DevOps', pct: '82%', icon: 'ri-git-branch-fill', color: '#b4ff39' },
+      { name: 'Cloud Architecture', cat: 'Cloud', pct: '70%', icon: 'ri-cloud-fill', color: '#b4ff39' },
+      { name: 'Figma', cat: 'UI/UX', pct: '82%', icon: 'ri-pen-nib-fill', color: '#2de8b4' },
+      { name: 'Stitch (Google)', cat: 'UI/UX', pct: '75%', icon: 'ri-sparkling-fill', color: '#2de8b4' },
+      { name: 'Canva', cat: 'Design', pct: '88%', icon: 'ri-palette-fill', color: '#2de8b4' },
+      { name: 'VS Code', cat: 'Tools', pct: '90%', icon: 'ri-code-box-fill', color: '#2de8b4' }
+    ];
+
+    if (totalCountEl) totalCountEl.textContent = SKILLS_AMMO.length;
+
+    const MAX_ACTIVE_BILLS = 18;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const activeBills = [];
+    const billPool = [];
+    const collectedSkills = new Set();
+    let ammoIndex = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let holdTimer = null;
+    let burstTimers = [];
+    let sfxEnabled = false;
+    let audioCtx = null;
+
+    // Cache skill row elements once (avoids querySelector per shot)
+    const skillRowMap = new Map();
+    document.querySelectorAll('.skill-item[data-skill]').forEach(row => {
+      skillRowMap.set(row.dataset.skill, row);
+    });
+
+    // Optional lightweight Web Audio synth (click + flutter, zero external audio files)
+    function playShotSfx() {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // Crisp mechanical snap
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(68, now + 0.065);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+
+        // Short airy bill-flutter noise burst
+        const bufLen = Math.floor(audioCtx.sampleRate * 0.07);
+        const buffer = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        filter.Q.value = 1.1;
+        const nGain = audioCtx.createGain();
+        nGain.gain.setValueAtTime(0.08, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(audioCtx.destination);
+        noise.start(now);
+      } catch (_) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    // Object pool: recycle bill DOM nodes instead of thrashing create/remove
+    function acquireBillNode() {
+      if (billPool.length > 0) return billPool.pop();
+      const el = document.createElement('div');
+      el.className = 'skill-bill';
+      el.innerHTML =
+        '<span class="skill-bill-icon"><i class="ri-code-fill"></i></span>' +
+        '<div class="skill-bill-body">' +
+          '<span class="skill-bill-cat"></span>' +
+          '<span class="skill-bill-name"></span>' +
+        '</div>' +
+        '<span class="skill-bill-pct"></span>';
+      billsLayer.appendChild(el);
+      return el;
+    }
+
+    function releaseBill(index) {
+      const bill = activeBills[index];
+      bill.el.style.opacity = '0';
+      bill.el.style.transform = 'translate3d(-999px, -999px, 0)';
+      billPool.push(bill.el);
+      activeBills.splice(index, 1);
+    }
+
+    function updateBillContent(el, skill) {
+      el.style.setProperty('--bill-color', skill.color);
+      const iconEl = el.firstElementChild.firstElementChild;
+      iconEl.className = skill.icon;
+      const body = el.children[1];
+      body.firstElementChild.textContent = skill.cat;
+      body.lastElementChild.textContent = skill.name;
+      el.lastElementChild.textContent = skill.pct;
+    }
+
+    function markSkillCollected(skill) {
+      if (!collectedSkills.has(skill.name)) {
+        collectedSkills.add(skill.name);
+        if (collectedSkills.size === 1 && trayList) {
+          trayList.innerHTML = '';
+        }
+        if (trayList) {
+          const chip = document.createElement('span');
+          chip.className = 'cannon-chip';
+          chip.style.setProperty('--chip-color', skill.color);
+          chip.innerHTML = `<i class="${skill.icon}"></i>${skill.name}`;
+          trayList.appendChild(chip);
+        }
+        if (shotCountEl) shotCountEl.textContent = collectedSkills.size;
+        if (cannonDot && collectedSkills.size === SKILLS_AMMO.length) {
+          cannonDot.classList.add('complete');
+        }
+      }
+
+      // Gently pulse the matching skill bar row in the grid below
+      const row = skillRowMap.get(skill.name);
+      if (row) {
+        row.classList.add('skill-fired');
+        row.classList.remove('skill-pulse');
+        void row.offsetWidth;
+        row.classList.add('skill-pulse');
+      }
+    }
+
+    function triggerMuzzleFx(mx, my) {
+      if (!muzzleFx || prefersReducedMotion) return;
+      muzzleFx.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      muzzleFx.classList.remove('is-firing');
+      void muzzleFx.offsetWidth;
+      muzzleFx.classList.add('is-firing');
+    }
+
+    function playRecoil() {
+      gunTrigger.classList.add('is-pulled');
+      setTimeout(() => gunTrigger.classList.remove('is-pulled'), 95);
+      if (prefersReducedMotion) return;
+      gunWrap.classList.remove('is-recoiling');
+      void gunWrap.offsetWidth;
+      gunWrap.classList.add('is-recoiling');
+    }
+
+    // Shared rAF physics loop — stops automatically when idle (0% CPU)
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      for (let i = activeBills.length - 1; i >= 0; i--) {
+        const b = activeBills[i];
+        b.age += dt;
+        if (b.age >= b.life) {
+          releaseBill(i);
+          continue;
+        }
+
+        // Crisp cash-cannon physics: fast burst launch, air drag, gentle flutter
+        const drag = Math.exp(-b.drag * dt);
+        b.vx *= drag;
+        b.vy = b.vy * drag + b.gravity * dt;
+        b.x += b.vx * dt + Math.sin(b.age * b.swayFreq + b.phase) * b.swayAmp * dt;
+        b.y += b.vy * dt;
+        b.rotZ += b.spinZ * dt * Math.max(0.3, 1 - b.age / b.life);
+        const tiltX = prefersReducedMotion ? 0 : Math.sin(b.age * b.flutterFreq + b.phase) * 32;
+        const scale = Math.min(1, 0.45 + b.age * 3.8);
+        const fadeStart = b.life * 0.72;
+        const opacity = b.age > fadeStart ? Math.max(0, 1 - (b.age - fadeStart) / (b.life - fadeStart)) : 1;
+
+        b.el.style.opacity = opacity.toFixed(3);
+        b.el.style.transform =
+          `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) ` +
+          `rotate(${b.rotZ.toFixed(1)}deg) rotateX(${tiltX.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      }
+
+      if (activeBills.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function shootSkill() {
+      const skill = SKILLS_AMMO[ammoIndex % SKILLS_AMMO.length];
+      ammoIndex++;
+
+      cannonStage.classList.add('has-fired');
+      playRecoil();
+      playShotSfx();
+      markSkillCollected(skill);
+
+      // Compute exact muzzle position relative to arena once per shot
+      const arenaRect = cannonArena.getBoundingClientRect();
+      const muzzleRect = muzzleAnchor.getBoundingClientRect();
+      const startX = muzzleRect.left + muzzleRect.width * 0.5 - arenaRect.left;
+      const startY = muzzleRect.top + muzzleRect.height * 0.5 - arenaRect.top;
+      const isCompact = arenaRect.width < 680;
+
+      triggerMuzzleFx(startX, startY);
+
+      // Enforce hard cap on simultaneous bills
+      if (activeBills.length >= MAX_ACTIVE_BILLS) {
+        releaseBill(0);
+      }
+
+      const el = acquireBillNode();
+      updateBillContent(el, skill);
+
+      // Launch trajectory adapted for desktop (rightward arc) vs mobile (up-right fan)
+      const angleDeg = isCompact
+        ? -118 + Math.random() * 56
+        : -32 + Math.random() * 40;
+      const angle = (angleDeg * Math.PI) / 180;
+      const speed = isCompact
+        ? 250 + Math.random() * 140
+        : 430 + Math.random() * 250;
+
+      activeBills.push({
+        el,
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        gravity: prefersReducedMotion ? 22 : isCompact ? 190 + Math.random() * 70 : 210 + Math.random() * 85,
+        drag: 1.45 + Math.random() * 0.45,
+        swayFreq: 4 + Math.random() * 3,
+        swayAmp: prefersReducedMotion ? 0 : 28 + Math.random() * 32,
+        flutterFreq: 5.5 + Math.random() * 3.5,
+        phase: Math.random() * Math.PI * 2,
+        rotZ: (Math.random() - 0.5) * 28,
+        spinZ: prefersReducedMotion ? 0 : (Math.random() - 0.5) * 140,
+        age: 0,
+        life: 2.3 + Math.random() * 0.8
+      });
+
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function stopHoldFire() {
+      if (holdTimer) {
+        clearInterval(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    function fireBurst(count) {
+      burstTimers.forEach(t => clearTimeout(t));
+      burstTimers = [];
+      for (let i = 0; i < count; i++) {
+        burstTimers.push(setTimeout(shootSkill, i * 115));
+      }
+    }
+
+    // Trigger pointer interactions (click = single shot, hold = rapid-fire!)
+    gunTrigger.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      shootSkill();
+      stopHoldFire();
+      holdTimer = setInterval(shootSkill, 165);
+    });
+
+    window.addEventListener('pointerup', stopHoldFire);
+    window.addEventListener('pointercancel', stopHoldFire);
+
+    // Keyboard accessibility (Enter / Space on focused trigger)
+    gunTrigger.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        shootSkill();
+      }
+    });
+
+    // HUD Controls
+    if (burstBtn) {
+      burstBtn.addEventListener('click', () => fireBurst(5));
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        soundBtn.setAttribute('aria-pressed', String(sfxEnabled));
+        soundBtn.innerHTML = sfxEnabled
+          ? '<i class="ri-volume-up-fill"></i><span>SFX On</span>'
+          : '<i class="ri-volume-mute-fill"></i><span>SFX Off</span>';
+        if (sfxEnabled) playShotSfx();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        burstTimers.forEach(t => clearTimeout(t));
+        burstTimers = [];
+        stopHoldFire();
+        while (activeBills.length > 0) releaseBill(0);
+        collectedSkills.clear();
+        ammoIndex = 0;
+        if (shotCountEl) shotCountEl.textContent = '0';
+        if (cannonDot) cannonDot.classList.remove('complete');
+        cannonStage.classList.remove('has-fired');
+        if (trayList) {
+          trayList.innerHTML = '<span class="cannon-tray-empty">No skills fired yet — pull the trigger!</span>';
+        }
+        skillRowMap.forEach(row => row.classList.remove('skill-fired', 'skill-pulse'));
+      });
+    }
+  }
 });

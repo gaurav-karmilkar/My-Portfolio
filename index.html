@@ -308,7 +308,228 @@
         <div class="section-header">
           <span class="section-label reveal">What I Know</span>
           <h2 class="section-title reveal reveal-delay-1">Technical <span class="accent">Skills</span></h2>
-          <p class="section-subtitle reveal reveal-delay-2">Technologies and tools I work with to build impactful solutions.</p>
+          <p class="section-subtitle reveal reveal-delay-2">Pull the trigger on the <strong class="accent">My Skills</strong> cannon to fire my tech stack across the screen — or browse the full breakdown below.</p>
+        </div>
+
+        <!-- ==================== MY SKILLS INTERACTIVE CANNON ==================== -->
+        <div class="skill-cannon-stage reveal" id="skillCannonStage" aria-label="Interactive My Skills cannon">
+          <div class="cannon-bg-grid" aria-hidden="true"></div>
+          <div class="cannon-glow" aria-hidden="true"></div>
+
+          <!-- Top HUD Bar -->
+          <div class="cannon-hud">
+            <div class="cannon-counter" aria-live="polite">
+              <span class="cannon-dot" aria-hidden="true"></span>
+              <span>LOADED: <strong id="skillsShotCount">0</strong> / <span id="skillsTotalCount">13</span> SKILLS</span>
+            </div>
+            <div class="cannon-controls">
+              <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
+                <i class="ri-flashlight-fill"></i><span>Burst ×5</span>
+              </button>
+              <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
+                <i class="ri-volume-mute-fill"></i><span>SFX Off</span>
+              </button>
+              <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Clear fired bills & reset counter" aria-label="Reset cannon">
+                <i class="ri-refresh-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage Arena (bills fly inside this GPU-composited layer) -->
+          <div class="cannon-arena" id="cannonArena">
+            <!-- Flying skill-bills pool container -->
+            <div class="cannon-bills-layer" id="cannonBillsLayer" aria-hidden="true"></div>
+
+            <!-- Subtle muzzle flash anchored by JS -->
+            <div class="cannon-muzzle-fx" id="cannonMuzzleFx" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Interactive SVG Money Gun ("My Skills") -->
+            <div class="cannon-gun-wrap" id="cannonGunWrap">
+              <svg class="cannon-gun-svg" id="cannonGunSvg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red My Skills cash cannon">
+                <defs>
+                  <!-- Glossy Candy-Apple Red Side Face -->
+                  <linearGradient id="gunBodyGrad" x1="0" y1="0" x2="0.15" y2="1">
+                    <stop offset="0%" stop-color="#ff3442"/>
+                    <stop offset="18%" stop-color="#e31020"/>
+                    <stop offset="68%" stop-color="#ba0814"/>
+                    <stop offset="100%" stop-color="#7c040c"/>
+                  </linearGradient>
+
+                  <!-- Top Bevel Highlight -->
+                  <linearGradient id="gunTopGrad" x1="0" y1="0" x2="1" y2="0.4">
+                    <stop offset="0%" stop-color="#b80915"/>
+                    <stop offset="28%" stop-color="#f22938"/>
+                    <stop offset="62%" stop-color="#ff6672"/>
+                    <stop offset="100%" stop-color="#c40b18"/>
+                  </linearGradient>
+
+                  <!-- Rear Cap 3D Perspective -->
+                  <linearGradient id="gunRearGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#9e0711"/>
+                    <stop offset="50%" stop-color="#78030b"/>
+                    <stop offset="100%" stop-color="#4e0207"/>
+                  </linearGradient>
+
+                  <!-- Front Muzzle Perspective -->
+                  <linearGradient id="gunMuzzleGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#a80914"/>
+                    <stop offset="55%" stop-color="#6e030a"/>
+                    <stop offset="100%" stop-color="#470207"/>
+                  </linearGradient>
+
+                  <!-- Grip Gradient -->
+                  <linearGradient id="gunGripGrad" x1="0" y1="0" x2="1" y2="0.8">
+                    <stop offset="0%" stop-color="#e01422"/>
+                    <stop offset="45%" stop-color="#c20916"/>
+                    <stop offset="100%" stop-color="#87040d"/>
+                  </linearGradient>
+
+                  <!-- Trigger Gradient -->
+                  <linearGradient id="gunTriggerGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff4755"/>
+                    <stop offset="55%" stop-color="#e31020"/>
+                    <stop offset="100%" stop-color="#96050e"/>
+                  </linearGradient>
+
+                  <!-- Specular Plastic Sheen -->
+                  <linearGradient id="gunSheenGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+                    <stop offset="45%" stop-color="#ffffff" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+
+                  <!-- Chrome Screw -->
+                  <radialGradient id="screwGrad" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="50%" stop-color="#b8bcc4"/>
+                    <stop offset="100%" stop-color="#4f545c"/>
+                  </radialGradient>
+
+                  <!-- Ground shadow -->
+                  <radialGradient id="gunShadowGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
+                    <stop offset="65%" stop-color="#000000" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft contact shadow -->
+                <ellipse cx="188" cy="296" rx="128" ry="18" fill="url(#gunShadowGrad)"/>
+
+                <!-- Tilted Gun Group -->
+                <g transform="translate(198, 134) rotate(-17)">
+
+                  <!-- Trigger Guard (behind trigger) -->
+                  <path d="M 38 24 L 22 69 Q 18 80 6 80 L -28 80 Q -38 80 -36 68 L -30 42 L -20 42 L -25 65 Q -26 70 -20 70 L 3 70 Q 10 70 13 63 L 26 24 Z" fill="url(#gunGripGrad)" stroke="#5c0208" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M 27 25 L 14 63 Q 11 70 3 70 L -20 70" stroke="rgba(255,150,158,0.45)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+                  <!-- Interactive Trigger Element -->
+                  <g id="gunTrigger" class="gun-trigger" role="button" tabindex="0" aria-label="Pull trigger to shoot a skill">
+                    <!-- Generous invisible touch/click hitbox -->
+                    <rect x="-34" y="18" width="76" height="68" rx="14" fill="transparent" pointer-events="all"/>
+                    <!-- Trigger blade -->
+                    <path d="M -8 24 C -2 39 4 50 11 60 C 12 63 8 67 4 66 C -5 62 -15 52 -19 36 L -21 24 Z" fill="url(#gunTriggerGrad)" stroke="#5c0208" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Trigger specular edge -->
+                    <path d="M -5 29 C 0 41 4 50 9 58" stroke="rgba(255,210,214,0.65)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                    <!-- Subtle neon focus/hover ring on trigger -->
+                    <circle class="trigger-pulse-ring" cx="-4" cy="48" r="15" fill="none" stroke="#39FF14" stroke-width="1.8"/>
+                  </g>
+
+                  <!-- Lanyard Loop at bottom heel -->
+                  <path d="M -94 128 L -114 139 Q -120 142 -117 148 L -108 158 Q -104 162 -98 159 L -80 147 Z" fill="#8f050f" stroke="#4d0207" stroke-width="1.5"/>
+                  <path d="M -96 135 L -110 143 L -104 152 L -89 143 Z" fill="#0d0f0d" stroke="#4d0207" stroke-width="1"/>
+
+                  <!-- Handle / Grip -->
+                  <path d="M -86 24 L -16 24 L -24 44 C -27 52 -32 55 -30 66 L -34 140 Q -36 150 -48 150 L -94 146 Q -106 144 -105 132 L -94 40 Q -92 28 -86 24 Z" fill="url(#gunGripGrad)" stroke="#590208" stroke-width="1.6" stroke-linejoin="round"/>
+
+                  <!-- Grip Rear Dark 3D Edge -->
+                  <path d="M -94 26 L -106 38 L -116 128 Q -117 137 -105 142 L -105 132 L -94 40 Z" fill="url(#gunRearGrad)"/>
+
+                  <!-- Grip Recessed Molded Panel -->
+                  <path d="M -84 40 L -36 40 L -42 136 L -95 132 Z" fill="rgba(75,0,6,0.16)" stroke="rgba(255,150,158,0.28)" stroke-width="1.1"/>
+                  <!-- Grip front highlight edge -->
+                  <path d="M -20 27 L -27 44 C -30 52 -34 55 -33 66 L -37 136" stroke="rgba(255,140,150,0.42)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+                  <!-- Grip Chrome Screws -->
+                  <g>
+                    <circle cx="-42" cy="48" r="4.2" fill="url(#screwGrad)" stroke="#3e0206" stroke-width="0.8"/>
+                    <path d="M -44.2 48 H -39.8 M -42 45.8 V 50.2" stroke="#36393f" stroke-width="1"/>
+                    <circle cx="-44" cy="60" r="4.2" fill="url(#screwGrad)" stroke="#3e0206" stroke-width="0.8"/>
+                    <path d="M -46.2 60 H -41.8 M -44 57.8 V 62.2" stroke="#36393f" stroke-width="1"/>
+                    <circle cx="-90" cy="134" r="3.8" fill="url(#screwGrad)" stroke="#3e0206" stroke-width="0.8"/>
+                    <path d="M -92 134 H -88 M -90 132 V 136" stroke="#36393f" stroke-width="0.9"/>
+                  </g>
+
+                  <!-- Barrel Rear 3D Cap -->
+                  <path d="M -108 -54 L -126 -44 L -126 22 Q -126 30 -116 32 L -102 32 L -108 -54 Z" fill="url(#gunRearGrad)" stroke="#470207" stroke-width="1.4" stroke-linejoin="round"/>
+
+                  <!-- Barrel Top Bevel Face -->
+                  <path d="M -126 -44 L -104 -68 L 116 -68 L 128 -54 L -108 -54 Z" fill="url(#gunTopGrad)" stroke="#610309" stroke-width="1.2" stroke-linejoin="round"/>
+                  <!-- Top Cover Hinged Seam Line -->
+                  <path d="M -92 -68 L -80 -54 L 112 -54 L 100 -68" stroke="rgba(65,0,4,0.55)" stroke-width="1.5" fill="none"/>
+                  <!-- Top Highlight Strip -->
+                  <path d="M -86 -63 L 98 -63" stroke="rgba(255,215,218,0.6)" stroke-width="2" stroke-linecap="round"/>
+
+                  <!-- Barrel Front Muzzle Face (with bill ejector slot) -->
+                  <path d="M 128 -54 L 144 -40 L 144 20 Q 144 30 134 32 L 122 32 L 128 -54 Z" fill="url(#gunMuzzleGrad)" stroke="#3d0206" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Dark Bill Ejector Slot -->
+                  <rect x="131" y="-34" width="7.5" height="44" rx="2.5" fill="#090a09" stroke="#2d0205" stroke-width="1"/>
+                  <!-- Tiny peeking skill-bill edge inside slot -->
+                  <rect x="132" y="-29" width="4" height="34" rx="1" fill="#39FF14" opacity="0.65" class="muzzle-bill-peek"/>
+                  <!-- Exact muzzle spawn anchor -->
+                  <circle id="muzzleAnchor" cx="137" cy="-12" r="2" fill="transparent"/>
+
+                  <!-- Barrel Main Side Face -->
+                  <rect x="-108" y="-54" width="236" height="86" rx="10" fill="url(#gunBodyGrad)" stroke="#5c0208" stroke-width="1.6"/>
+                  <!-- Specular Glossy Plastic Reflection -->
+                  <path d="M -100 -52 L 118 -52 Q 126 -52 126 -44 L 126 -14 C 55 -28 -25 -12 -106 8 L -106 -44 Q -106 -52 -100 -52 Z" fill="url(#gunSheenGrad)"/>
+                  <!-- Lower molded crease -->
+                  <path d="M -98 22 L 118 22" stroke="rgba(255,130,140,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M -98 27 L 118 27" stroke="rgba(65,0,5,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+
+                  <!-- Barrel Recessed Screw Holes (matching reference) -->
+                  <circle cx="-90" cy="-38" r="3.6" fill="#3b0206" stroke="rgba(255,120,130,0.2)" stroke-width="0.9"/>
+                  <circle cx="-90" cy="-14" r="3.6" fill="#3b0206" stroke="rgba(255,120,130,0.2)" stroke-width="0.9"/>
+                  <circle cx="8" cy="21" r="3.2" fill="#360205" stroke="rgba(255,120,130,0.2)" stroke-width="0.8"/>
+                  <circle cx="112" cy="-38" r="3" fill="#470207" opacity="0.7"/>
+                  <circle cx="112" cy="14" r="3" fill="#470207" opacity="0.7"/>
+
+                  <!-- Iconic Branded Wordmark: "My Skills" (Supreme Futura Bold Italic vibe) -->
+                  <g transform="translate(18, -2)">
+                    <!-- Subtle embossed dark shadow -->
+                    <text x="2.2" y="12.2" text-anchor="middle" fill="#6b030a" font-family="'Outfit', 'Inter', sans-serif" font-size="44" font-weight="800" font-style="italic" letter-spacing="-1.4">My Skills</text>
+                    <!-- Crisp white wordmark -->
+                    <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="'Outfit', 'Inter', sans-serif" font-size="44" font-weight="800" font-style="italic" letter-spacing="-1.4">My Skills</text>
+                  </g>
+                </g>
+
+                <!-- Pointer callout pointing directly at the trigger -->
+                <g class="trigger-callout" id="triggerCallout">
+                  <path d="M 272 246 Q 248 242 222 204" stroke="#39FF14" stroke-width="1.6" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>
+                  <polygon points="219,199 229,204 221,210" fill="#39FF14"/>
+                  <rect x="268" y="232" width="128" height="28" rx="14" fill="rgba(12, 18, 13, 0.92)" stroke="rgba(57, 255, 20, 0.45)" stroke-width="1.2"/>
+                  <text x="332" y="250" text-anchor="middle" fill="#39FF14" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">PULL TRIGGER</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Empty state prompt on right side of arena -->
+            <div class="cannon-hint" id="cannonHint">
+              <i class="ri-cursor-fill"></i>
+              <span>Click or hold the <strong>trigger</strong><br>to shoot skills!</span>
+              <small>Press <kbd>Space</kbd> when focused</small>
+            </div>
+          </div>
+
+          <!-- Fired / Collected Skills Tray -->
+          <div class="cannon-tray" id="cannonTray">
+            <span class="cannon-tray-label"><i class="ri-stack-fill"></i> Fired Skills:</span>
+            <div class="cannon-tray-list" id="cannonTrayList">
+              <span class="cannon-tray-empty">No skills fired yet — pull the trigger!</span>
+            </div>
+          </div>
         </div>
 
         <div class="skills-grid">
@@ -319,15 +540,15 @@
             </div>
             <h3>Programming</h3>
             <div class="skill-list">
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Python">
                 <span class="skill-item-name">Python</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Java">
                 <span class="skill-item-name">Java</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="JavaScript">
                 <span class="skill-item-name">JavaScript</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
               </div>
@@ -341,15 +562,15 @@
             </div>
             <h3>Web Development</h3>
             <div class="skill-list">
-              <div class="skill-item">
+              <div class="skill-item" data-skill="HTML5">
                 <span class="skill-item-name">HTML5</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="CSS3">
                 <span class="skill-item-name">CSS3</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Responsive Design">
                 <span class="skill-item-name">Responsive Design</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
               </div>
@@ -363,15 +584,15 @@
             </div>
             <h3>Cloud & DevOps</h3>
             <div class="skill-list">
-              <div class="skill-item">
+              <div class="skill-item" data-skill="AWS Services">
                 <span class="skill-item-name">AWS Services</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Git & GitHub">
                 <span class="skill-item-name">Git & GitHub</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Cloud Architecture">
                 <span class="skill-item-name">Cloud Architecture</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div>
               </div>
@@ -385,19 +606,19 @@
             </div>
             <h3>Tools & UI/UX</h3>
             <div class="skill-list">
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Figma">
                 <span class="skill-item-name">Figma</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Stitch (Google)">
                 <span class="skill-item-name">Stitch (Google)</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="Canva">
                 <span class="skill-item-name">Canva</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" data-skill="VS Code">
                 <span class="skill-item-name">VS Code</span>
                 <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
               </div>
