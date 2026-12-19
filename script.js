@@ -225,57 +225,60 @@ document.addEventListener('DOMContentLoaded', () => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
 
+      // Send as FormData (avoids strict CORS preflight issues with adblockers)
+      const payload = new FormData();
+      payload.append('name', nameVal);
+      payload.append('email', emailVal);
+      payload.append('subject', subjectVal || 'General Inquiry');
+      payload.append('message', messageVal);
+      payload.append('_subject', fullSubject);
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+      payload.append('_replyto', emailVal);
+
       try {
         const res = await fetch(FORMSUBMIT_AJAX_URL, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           signal: controller.signal,
-          body: JSON.stringify({
-            name: nameVal,
-            email: emailVal,
-            subject: subjectVal || 'General Inquiry',
-            message: messageVal,
-            _subject: fullSubject,
-            _template: 'table',
-            _captcha: 'false',
-            _replyto: emailVal
-          })
+          body: payload
         });
 
         clearTimeout(timeoutId);
         const data = await res.json().catch(() => ({}));
         const msg = typeof data.message === 'string' ? data.message : '';
+        const needsActivation = msg.toLowerCase().includes('activate') || msg.toLowerCase().includes('confirm');
         const isOk = res.ok && (data.success === true || data.success === 'true');
 
-        if (isOk) {
+        if (isOk || needsActivation) {
           contactForm.reset();
-          formSubmitBtn.innerHTML = '<i class="ri-check-line"></i><span>Message Sent</span>';
-          showFormStatus(
-            'success',
-            'ri-checkbox-circle-fill',
-            `Thanks, <strong>${escapeText(nameVal)}</strong>! Your message has been sent straight to Gaurav's inbox.`
-          );
+          formSubmitBtn.classList.add('is-sent');
+          formSubmitBtn.innerHTML = needsActivation
+            ? '<i class="ri-check-line"></i><span>Sent — Activate Inbox</span>'
+            : '<i class="ri-check-line"></i><span>Sent!</span>';
+
+          if (needsActivation) {
+            showFormStatus(
+              'info',
+              'ri-mail-check-line',
+              `Sent! FormSubmit dispatched a one-time activation link to <strong>${RECIPIENT_EMAIL}</strong> — click it once (check Spam/Promotions) so every future message arrives straight in your inbox.`
+            );
+          } else {
+            showFormStatus(
+              'success',
+              'ri-checkbox-circle-fill',
+              `Thanks, <strong>${escapeText(nameVal)}</strong>! Your message has been sent straight to Gaurav's inbox.`
+            );
+          }
+
           setTimeout(() => {
+            formSubmitBtn.classList.remove('is-sent');
             formSubmitBtn.innerHTML = defaultBtnHtml;
             formSubmitBtn.disabled = false;
             isSubmitting = false;
-          }, 3200);
-          return;
-        }
-
-        // First-time FormSubmit activation flow
-        if (msg.toLowerCase().includes('activate') || msg.toLowerCase().includes('confirm')) {
-          showFormStatus(
-            'info',
-            'ri-mail-check-line',
-            `Almost ready! FormSubmit sent a one-time activation email to <strong>${RECIPIENT_EMAIL}</strong>. Click the link inside once and all messages will arrive automatically.`
-          );
-          formSubmitBtn.innerHTML = defaultBtnHtml;
-          formSubmitBtn.disabled = false;
-          isSubmitting = false;
+          }, 4000);
           return;
         }
 
