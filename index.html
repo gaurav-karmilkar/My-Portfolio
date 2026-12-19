@@ -216,30 +216,33 @@
         </div>
 
         <div class="about-grid">
-          <!-- Single Portrait: Pen draws the ink sketch FIRST, then real photo develops over it! -->
+          <!-- Single Portrait: Pen draws the ink sketch FIRST, then real photo overlays pixel-for-pixel! -->
           <figure class="about-portrait-col">
-            <div class="about-portrait-frame" id="aboutSketchStage">
-              <!-- Layer 1: Ink Crosshatch Sketch revealed stroke-by-stroke by the pen -->
-              <svg class="sketch-reveal-svg" id="sketchRevealSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn ink sketch of Gaurav Karmilkar">
-                <defs>
-                  <mask id="sketchMask" maskUnits="userSpaceOnUse">
-                    <rect x="0" y="0" width="400" height="400" fill="#000000"/>
-                    <path id="sketchMaskPath"
-                          d="M -16 24 L 416 16 L -16 78 L 416 70 L -16 136 L 416 128 L -16 196 L 416 188 L -16 254 L 416 246 L -16 312 L 416 306 L -16 368 L 416 366 L -16 404 L 416 404"
-                          fill="none"
-                          stroke="#ffffff"
-                          stroke-width="76"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-                  </mask>
-                </defs>
-                <image class="sketch-img" id="sketchImg" href="assets/images/gaurav-sketch.jpg" x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#sketchMask)"/>
-              </svg>
+            <div class="about-portrait-frame" id="aboutSketchStage" role="button" tabindex="0" title="Click portrait to replay sketch" aria-label="Portrait of Gaurav Karmilkar — click to replay sketch animation">
+              <!-- Clipped image stack (overflow: hidden) -->
+              <div class="about-portrait-clip">
+                <!-- Layer 1: Ink Crosshatch Sketch revealed stroke-by-stroke by the pen -->
+                <svg class="sketch-reveal-svg" id="sketchRevealSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand-drawn ink sketch of Gaurav Karmilkar">
+                  <defs>
+                    <mask id="sketchMask" maskUnits="userSpaceOnUse">
+                      <rect x="0" y="0" width="400" height="400" fill="#000000"/>
+                      <path id="sketchMaskPath"
+                            d="M -16 24 L 416 16 L -16 78 L 416 70 L -16 136 L 416 128 L -16 196 L 416 188 L -16 254 L 416 246 L -16 312 L 416 306 L -16 368 L 416 366 L -16 404 L 416 404"
+                            fill="none"
+                            stroke="#ffffff"
+                            stroke-width="76"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+                    </mask>
+                  </defs>
+                  <image class="sketch-img" id="sketchImg" href="assets/images/gaurav-sketch.jpg" x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid slice" mask="url(#sketchMask)"/>
+                </svg>
 
-              <!-- Layer 2: Real full-color photo develops smoothly over the finished sketch -->
-              <img class="about-real-photo" id="aboutRealPhoto" src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
+                <!-- Layer 2: Real full-color photo locked to exact sketch scale & framing -->
+                <img class="about-real-photo" id="aboutRealPhoto" src="assets/images/gaurav-profile.jpg" alt="Portrait of Gaurav Karmilkar" fetchpriority="high" decoding="async">
+              </div>
 
-              <!-- Layer 3: Fountain pen synced strictly to the sketching edge -->
+              <!-- Layer 3: Unclipped fountain pen moving right across the photo -->
               <svg class="sketch-pen-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <g class="sketch-pen" id="sketchPen" transform="translate(-120, -120)">
                   <g transform="rotate(34)">
@@ -256,13 +259,8 @@
               </svg>
             </div>
             <figcaption class="about-portrait-cap">
-              <div>
-                <span>Gaurav Karmilkar</span>
-                <span class="hand-note cap-note">sketched → real</span>
-              </div>
-              <button type="button" class="replay-sketch-btn" id="replaySketchBtn" title="Replay pen sketch reveal">
-                <i class="ri-restart-line" aria-hidden="true"></i> Replay
-              </button>
+              <span>Gaurav Karmilkar</span>
+              <span class="hand-note cap-note">Amravati, IN</span>
             </figcaption>
           </figure>
 

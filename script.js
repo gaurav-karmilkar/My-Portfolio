@@ -395,12 +395,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // About Portrait: Pen draws the ink crosshatch sketch FIRST, then the real photo develops smoothly!
+    // About Portrait: Pen moves smoothly RIGHT ON the photo (unclipped), draws the sketch, then real photo overlays cleanly at matching scale!
     const sketchStage = document.getElementById('aboutSketchStage');
+    const sketchSvg = document.getElementById('sketchRevealSvg');
     const sketchMaskPath = document.getElementById('sketchMaskPath');
     const sketchPen = document.getElementById('sketchPen');
     const realPhoto = document.getElementById('aboutRealPhoto');
-    const replayBtn = document.getElementById('replaySketchBtn');
     let sketchTl = null;
 
     function playSketchToPhoto() {
@@ -413,15 +413,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prefersReducedMotion || !hasGSAP) {
         sketchMaskPath.style.strokeDasharray = 'none';
         sketchMaskPath.style.strokeDashoffset = '0';
+        if (sketchSvg) sketchSvg.style.opacity = '0';
         realPhoto.style.opacity = '1';
-        realPhoto.style.transform = 'none';
+        realPhoto.style.transform = 'scale(1.25)';
         sketchStage.classList.add('is-photo-live');
         return;
       }
 
       const totalLen = sketchMaskPath.getTotalLength();
       sketchStage.classList.remove('is-photo-live');
-      gsap.set(realPhoto, { opacity: 0, scale: 1.02 });
+      if (sketchSvg) gsap.set(sketchSvg, { opacity: 1 });
+      gsap.set(realPhoto, { opacity: 0, scale: 1.25 });
       sketchMaskPath.style.strokeDasharray = `${totalLen}`;
       sketchMaskPath.style.strokeDashoffset = `${totalLen}`;
 
@@ -429,19 +431,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (sketchPen) {
         gsap.set(sketchPen, {
           opacity: 0,
-          attr: { transform: `translate(${Math.max(10, startPt.x).toFixed(1)}, ${startPt.y.toFixed(1)})` }
+          attr: { transform: `translate(${Math.max(12, startPt.x).toFixed(1)}, ${startPt.y.toFixed(1)})` }
         });
       }
 
       const proxy = { p: 0 };
       sketchTl = gsap.timeline();
 
-      // Step 1: Pen enters
+      // Hide the side-gutter scroll pen temporarily so only ONE pen draws at a time
+      sketchTl.call(() => {
+        if (storyPen) storyPen.style.visibility = 'hidden';
+      }, null, 0);
+
+      // Step 1: Pen lands on the portrait
       if (sketchPen) {
         sketchTl.to(sketchPen, { opacity: 1, duration: 0.18, ease: 'power2.out' }, 0);
       }
 
-      // Step 2: Pen sweeps back & forth, drawing the entire ink crosshatch sketch onto the paper
+      // Step 2: Pen sweeps across the portrait, drawing the entire ink crosshatch sketch
       sketchTl.to(proxy, {
         p: 1,
         duration: 1.85,
@@ -453,37 +460,46 @@ document.addEventListener('DOMContentLoaded', () => {
             const pt = sketchMaskPath.getPointAtLength(Math.min(totalLen, dist));
             const ptNext = sketchMaskPath.getPointAtLength(Math.min(totalLen, dist + 8));
             const dir = ptNext.x >= pt.x ? 1 : -1;
-            const px = Math.max(8, Math.min(392, pt.x));
-            const py = Math.max(12, Math.min(392, pt.y));
+            const px = Math.max(10, Math.min(390, pt.x));
+            const py = Math.max(14, Math.min(390, pt.y));
             sketchPen.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${dir * 6})`);
           }
         }
       }, 0.1);
 
-      // Step 3: Pen lifts cleanly off the paper
+      // Step 3: Pen lifts cleanly off the portrait & scroll pen resumes
       if (sketchPen) {
-        sketchTl.to(sketchPen, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 1.92);
+        sketchTl.to(sketchPen, { opacity: 0, duration: 0.28, ease: 'power2.out' }, 1.92);
       }
+      sketchTl.call(() => {
+        if (storyPen) storyPen.style.visibility = 'visible';
+      }, null, 2.2);
 
-      // Step 4: Brief pause to admire the finished ink sketch (~0.35s), then real photo develops seamlessly!
+      // Step 4: Real photo overlays pixel-for-pixel at matched scale(1.25), sketch fades cleanly underneath (zero double-exposure ghost!)
       sketchTl.to(realPhoto, {
         opacity: 1,
-        scale: 1,
-        duration: 0.9,
-        ease: 'power2.out',
-        onComplete: () => sketchStage.classList.add('is-photo-live')
+        duration: 0.75,
+        ease: 'power2.out'
       }, 2.25);
+
+      if (sketchSvg) {
+        sketchTl.to(sketchSvg, {
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+          onComplete: () => sketchStage.classList.add('is-photo-live')
+        }, 2.65);
+      }
     }
 
     if (sketchStage && sketchMaskPath && realPhoto) {
       if (prefersReducedMotion || !hasGSAP) {
         playSketchToPhoto();
       } else {
-        // Initialize blank canvas ready to be drawn
         const initLen = sketchMaskPath.getTotalLength();
         sketchMaskPath.style.strokeDasharray = `${initLen}`;
         sketchMaskPath.style.strokeDashoffset = `${initLen}`;
-        gsap.set(realPhoto, { opacity: 0, scale: 1.02 });
+        gsap.set(realPhoto, { opacity: 0, scale: 1.25 });
 
         ScrollTrigger.create({
           trigger: sketchStage,
@@ -493,9 +509,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      if (replayBtn) {
-        replayBtn.addEventListener('click', playSketchToPhoto);
-      }
+      // Click or press Enter/Space directly on the portrait itself to replay (no external button clutter!)
+      sketchStage.addEventListener('click', playSketchToPhoto);
+      sketchStage.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          playSketchToPhoto();
+        }
+      });
     }
 
     // Subtle varied fade/translate reveals

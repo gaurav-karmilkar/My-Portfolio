@@ -743,7 +743,15 @@ h1, h2, h3, h4 {
 
 .about-portrait-frame {
   position: relative;
-  aspect-ratio: 1 / 1; /* Exact 1:1 match so sketch & real portrait align pixel-for-pixel */
+  aspect-ratio: 1 / 1; /* Exact 1:1 match for sketch & real photo */
+  overflow: visible;   /* Keep the fountain pen barrel completely unclipped! */
+  cursor: pointer;
+}
+
+.about-portrait-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
   border-radius: 6px;
   overflow: hidden;
   background: var(--bg);
@@ -758,6 +766,7 @@ h1, h2, h3, h4 {
   display: block;
   z-index: 1;
   mix-blend-mode: multiply;
+  will-change: opacity;
 }
 
 /* On archival dark mode, crisp clean framed sketch background so ink lines read clearly */
@@ -766,6 +775,7 @@ h1, h2, h3, h4 {
   filter: invert(0.92) contrast(1.08);
 }
 
+/* Matched framing: locks head, shoulders & cuff buttons directly onto gaurav-sketch.jpg */
 .about-real-photo {
   position: absolute;
   inset: 0;
@@ -775,13 +785,14 @@ h1, h2, h3, h4 {
   object-position: center center;
   z-index: 2;
   opacity: 0;
-  transform: scale(1.02);
+  transform-origin: 50% 62%;
+  transform: scale(1.25);
   will-change: opacity, transform;
   transition: transform 0.8s var(--ease-out);
 }
 
 .about-portrait-frame.is-photo-live:hover .about-real-photo {
-  transform: scale(1.03);
+  transform: scale(1.28);
 }
 
 .sketch-pen-svg {
@@ -789,7 +800,7 @@ h1, h2, h3, h4 {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 4;
+  z-index: 6;
   pointer-events: none;
   overflow: visible;
 }
@@ -802,7 +813,7 @@ h1, h2, h3, h4 {
 .about-portrait-cap {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
   margin-top: 12px;
   padding-top: 10px;
@@ -812,47 +823,18 @@ h1, h2, h3, h4 {
   color: var(--ink-secondary);
 }
 
-.about-portrait-cap > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .about-portrait-cap .cap-note {
   font-size: 20px;
-}
-
-.replay-sketch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-secondary);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: border-color 0.2s var(--ease-std), color 0.2s var(--ease-std);
-  flex-shrink: 0;
-}
-
-.replay-sketch-btn:hover {
-  border-color: var(--accent-ink);
-  color: var(--accent-ink);
 }
 
 /* Reduced motion: show real portrait cleanly right away */
 @media (prefers-reduced-motion: reduce) {
   .about-real-photo {
     opacity: 1 !important;
-    transform: none !important;
+    transform: scale(1.25) !important;
   }
-  .sketch-pen-svg,
-  .replay-sketch-btn {
+  .sketch-reveal-svg,
+  .sketch-pen-svg {
     display: none !important;
   }
 }
