@@ -383,6 +383,16 @@ h1, h2, h3, h4 {
   filter: drop-shadow(2px 7px 8px rgba(0, 0, 0, 0.5));
 }
 
+/* Engraved woodcut fountain pen adapts seamlessly to Light & Dark paper */
+.pen-engraving {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .pen-engraving {
+  mix-blend-mode: normal;
+  filter: invert(0.92) sepia(0.06) brightness(1.06);
+}
+
 /* ============================================
    NAVIGATION
    ============================================ */
