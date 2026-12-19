@@ -155,20 +155,149 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ---- FORM HANDLING ----
+  // ---- CONTACT FORM (Real Email Delivery via FormSubmit AJAX) ----
   const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+  const formSubmitBtn = document.getElementById('formSubmitBtn');
+  const formStatus = document.getElementById('formStatus');
+  const RECIPIENT_EMAIL = 'gauravkarmilkar007@gmail.com';
+  const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
+  function showFormStatus(type, iconClass, htmlContent) {
+    if (!formStatus) return;
+    formStatus.hidden = false;
+    formStatus.className = `form-status is-${type}`;
+    formStatus.innerHTML = `<i class="${iconClass}" aria-hidden="true"></i><span>${htmlContent}</span>`;
+  }
+
+  function escapeText(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  if (contactForm && formSubmitBtn) {
+    const defaultBtnHtml = formSubmitBtn.innerHTML;
+    let isSubmitting = false;
+
+    contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      const btn = this.querySelector('.form-submit');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="ri-check-line"></i> Message Sent!';
-      btn.style.background = 'var(--accent-dim)';
-      setTimeout(() => {
-        btn.innerHTML = originalText;
-        btn.style.background = '';
-        contactForm.reset();
-      }, 3000);
+      if (isSubmitting) return;
+
+      // Honeypot check (bots fill hidden fields)
+      const honey = contactForm.querySelector('input[name="_honey"]');
+      if (honey && honey.value.trim() !== '') return;
+
+      const nameVal = contactForm.elements.name.value.trim();
+      const emailVal = contactForm.elements.email.value.trim();
+      const subjectVal = contactForm.elements.subject.value.trim();
+      const messageVal = contactForm.elements.message.value.trim();
+
+      // Client-side validation
+      if (nameVal.length < 2) {
+        showFormStatus('error', 'ri-error-warning-line', 'Please enter your name (at least 2 characters).');
+        contactForm.elements.name.focus();
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailPattern.test(emailVal)) {
+        showFormStatus('error', 'ri-error-warning-line', 'Please enter a valid email address so Gaurav can reply.');
+        contactForm.elements.email.focus();
+        return;
+      }
+
+      if (messageVal.length < 5) {
+        showFormStatus('error', 'ri-error-warning-line', 'Please write a short message (at least 5 characters).');
+        contactForm.elements.message.focus();
+        return;
+      }
+
+      const fullSubject = subjectVal
+        ? `Portfolio: ${subjectVal}`
+        : `New Portfolio Message from ${nameVal}`;
+
+      // Loading state
+      isSubmitting = true;
+      formSubmitBtn.disabled = true;
+      formSubmitBtn.innerHTML = '<span class="form-spinner" aria-hidden="true"></span><span>Sending…</span>';
+      if (formStatus) formStatus.hidden = true;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const res = await fetch(FORMSUBMIT_AJAX_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            subject: subjectVal || 'General Inquiry',
+            message: messageVal,
+            _subject: fullSubject,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: emailVal
+          })
+        });
+
+        clearTimeout(timeoutId);
+        const data = await res.json().catch(() => ({}));
+        const msg = typeof data.message === 'string' ? data.message : '';
+        const isOk = res.ok && (data.success === true || data.success === 'true');
+
+        if (isOk) {
+          contactForm.reset();
+          formSubmitBtn.innerHTML = '<i class="ri-check-line"></i><span>Message Sent</span>';
+          showFormStatus(
+            'success',
+            'ri-checkbox-circle-fill',
+            `Thanks, <strong>${escapeText(nameVal)}</strong>! Your message has been sent straight to Gaurav's inbox.`
+          );
+          setTimeout(() => {
+            formSubmitBtn.innerHTML = defaultBtnHtml;
+            formSubmitBtn.disabled = false;
+            isSubmitting = false;
+          }, 3200);
+          return;
+        }
+
+        // First-time FormSubmit activation flow
+        if (msg.toLowerCase().includes('activate') || msg.toLowerCase().includes('confirm')) {
+          showFormStatus(
+            'info',
+            'ri-mail-check-line',
+            `Almost ready! FormSubmit sent a one-time activation email to <strong>${RECIPIENT_EMAIL}</strong>. Click the link inside once and all messages will arrive automatically.`
+          );
+          formSubmitBtn.innerHTML = defaultBtnHtml;
+          formSubmitBtn.disabled = false;
+          isSubmitting = false;
+          return;
+        }
+
+        throw new Error(msg || `HTTP ${res.status}`);
+      } catch (err) {
+        clearTimeout(timeoutId);
+        const mailtoHref =
+          `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(fullSubject)}` +
+          `&body=${encodeURIComponent(`From: ${nameVal} (${emailVal})\n\n${messageVal}`)}`;
+        const reason = err && err.name === 'AbortError'
+          ? 'The request timed out.'
+          : 'Could not send right now.';
+
+        showFormStatus(
+          'error',
+          'ri-wifi-off-line',
+          `${reason} Please <a href="${mailtoHref}">click here to email directly</a> instead — your message is pre-filled.`
+        );
+        formSubmitBtn.innerHTML = defaultBtnHtml;
+        formSubmitBtn.disabled = false;
+        isSubmitting = false;
+      }
     });
   }
 

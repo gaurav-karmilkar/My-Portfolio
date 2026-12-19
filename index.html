@@ -882,33 +882,45 @@
           </div>
         </div>
 
-        <!-- Right - Form -->
+        <!-- Right - Form (Delivers directly to gauravkarmilkar007@gmail.com via FormSubmit) -->
         <div class="contact-form-wrapper reveal">
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/gauravkarmilkar007@gmail.com" method="POST" novalidate>
+            <!-- FormSubmit configuration -->
+            <input type="hidden" name="_subject" value="New message from Gaurav Karmilkar Portfolio">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Your Name</label>
-                <input type="text" id="name" placeholder="John Doe" required>
+                <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100" placeholder="Your full name" required>
               </div>
               <div class="form-group">
                 <label for="email">Your Email</label>
-                <input type="email" id="email" placeholder="john@example.com" required>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
               </div>
             </div>
 
             <div class="form-group">
               <label for="subject">Subject</label>
-              <input type="text" id="subject" placeholder="What's this about?">
+              <input type="text" id="subject" name="subject" maxlength="160" placeholder="Project inquiry, internship, collab...">
             </div>
 
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" placeholder="Tell me about your project or idea..." required></textarea>
+              <textarea id="message" name="message" minlength="5" maxlength="3000" placeholder="Tell me about your project or idea..." required></textarea>
             </div>
 
-            <button type="submit" class="form-submit">
-              <i class="ri-send-plane-fill"></i> Send Message
+            <button type="submit" class="form-submit" id="formSubmitBtn">
+              <i class="ri-send-plane-fill"></i><span>Send Message</span>
             </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+            <p class="form-note">
+              Delivers straight to <a href="mailto:gauravkarmilkar007@gmail.com">gauravkarmilkar007@gmail.com</a>
+            </p>
           </form>
         </div>
       </div>
