@@ -251,12 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const w = pageStory.clientWidth;
-    const refContainer = document.querySelector('#about .container');
-    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
-    const rightSpace = cRect ? (w - cRect.right) : 0;
-
-    // Only draw side-gutter pen when there is genuinely open space (>= 60px) so it NEVER crosses text
-    if (w < 1260 || rightSpace < 60 || prefersReducedMotion || !hasGSAP) {
+    if (prefersReducedMotion || !hasGSAP || w < 300) {
       inkPath.setAttribute('d', '');
       if (inkArrow) inkArrow.setAttribute('d', '');
       storyPen.classList.remove('is-visible');
@@ -267,6 +262,11 @@ document.addEventListener('DOMContentLoaded', () => {
     inkLayer.setAttribute('viewBox', `0 0 ${w} ${h}`);
     inkLayer.style.height = `${h}px`;
 
+    const refContainer = document.querySelector('#about .container');
+    const cRect = refContainer ? refContainer.getBoundingClientRect() : null;
+    const rightSpace = cRect ? (w - cRect.right) : 0;
+    const isNarrow = w < 768;
+
     const pageTop = pageStory.getBoundingClientRect().top + window.scrollY;
     const yOf = (sel, ratio = 0.5) => {
       const el = document.querySelector(sel);
@@ -275,35 +275,41 @@ document.addEventListener('DOMContentLoaded', () => {
       return r.top + window.scrollY - pageTop + r.height * ratio;
     };
 
-    const yHeroEnd = yOf('#hero', 0.94) || 700;
+    const yHeroEnd = yOf('#hero', 0.9) || 680;
     const yAbout = yOf('#about', 0.45) || 1200;
     const yExp = yOf('#experience', 0.4) || 2000;
     const ySkills = yOf('#skills', 0.35) || 2900;
+    const yProjects = yOf('#projects', 0.45) || 3700;
     const yCred = yOf('#certifications', 0.5) || 4400;
-    const yContactTop = yOf('#contact', 0.14) || 5000;
+    const yContact = yOf('#contact', 0.22) || (h - 420);
 
-    // Stay strictly inside the open RIGHT outer margin gutter — never sweeping across text!
-    const xGutter = cRect.right + rightSpace * 0.52;
-    const sway = Math.min(12, rightSpace * 0.18);
+    // Wide screens: graceful S-curve in the open right gutter.
+    // Laptops / tablets / phones: slim crisp right-edge rail so the pen travels EVERY section cleanly without crossing text!
+    const xGutter = rightSpace >= 52
+      ? cRect.right + rightSpace * 0.52
+      : w - (isNarrow ? 11 : 18);
+    const sway = rightSpace >= 52
+      ? Math.min(14, rightSpace * 0.2)
+      : (isNarrow ? 3 : 5);
 
     const d = [
-      `M ${(xGutter - sway * 0.6).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
+      `M ${(xGutter - sway * 0.5).toFixed(1)} ${yHeroEnd.toFixed(1)}`,
       `C ${(xGutter + sway).toFixed(1)} ${(yHeroEnd + 160).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yAbout - 120).toFixed(1)}, ${xGutter.toFixed(1)} ${yAbout.toFixed(1)}`,
       `C ${(xGutter + sway).toFixed(1)} ${(yAbout + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yExp - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${yExp.toFixed(1)}`,
       `C ${(xGutter + sway).toFixed(1)} ${(yExp + 240).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(ySkills - 180).toFixed(1)}, ${xGutter.toFixed(1)} ${ySkills.toFixed(1)}`,
-      `C ${(xGutter + sway).toFixed(1)} ${(ySkills + 320).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yCred - 220).toFixed(1)}, ${xGutter.toFixed(1)} ${yCred.toFixed(1)}`,
-      `C ${(xGutter + sway * 0.6).toFixed(1)} ${(yCred + 160).toFixed(1)}, ${(xGutter - sway * 0.5).toFixed(1)} ${(yContactTop - 60).toFixed(1)}, ${(xGutter - sway * 0.8).toFixed(1)} ${(yContactTop + 26).toFixed(1)}`
+      `C ${(xGutter + sway).toFixed(1)} ${(ySkills + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yProjects - 160).toFixed(1)}, ${xGutter.toFixed(1)} ${yProjects.toFixed(1)}`,
+      `C ${(xGutter + sway).toFixed(1)} ${(yProjects + 260).toFixed(1)}, ${(xGutter - sway).toFixed(1)} ${(yCred - 160).toFixed(1)}, ${xGutter.toFixed(1)} ${yCred.toFixed(1)}`,
+      `C ${(xGutter + sway * 0.6).toFixed(1)} ${(yCred + 160).toFixed(1)}, ${(xGutter - sway * 0.5).toFixed(1)} ${(yContact - 80).toFixed(1)}, ${xGutter.toFixed(1)} ${yContact.toFixed(1)}`
     ].join(' ');
 
     inkPath.setAttribute('d', d);
 
-    // Subtle ending arrowhead pointing downward into Contact
     if (inkArrow) {
-      const ex = xGutter - sway * 0.8;
-      const ey = yContactTop + 26;
+      const ex = xGutter;
+      const ey = yContact;
       inkArrow.setAttribute(
         'd',
-        `M ${(ex - 7).toFixed(1)} ${(ey - 9).toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${(ex + 7).toFixed(1)} ${(ey - 9).toFixed(1)}`
+        `M ${(ex - 6).toFixed(1)} ${(ey - 9).toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${(ex + 6).toFixed(1)} ${(ey - 9).toFixed(1)}`
       );
     }
 
@@ -317,13 +323,13 @@ document.addEventListener('DOMContentLoaded', () => {
       inkArrow.style.strokeDashoffset = `${arrowLen}`;
     }
 
-    const projectsEl = document.getElementById('projects');
+    const penScale = isNarrow ? 0.66 : 0.96;
 
     inkScrollTrigger = ScrollTrigger.create({
       trigger: pageStory,
       start: 'top top',
-      end: () => `+=${Math.max(600, yContactTop + 220 - window.innerHeight * 0.45)}`,
-      scrub: 0.6,
+      end: () => `+=${Math.max(600, yContact + 180 - window.innerHeight * 0.45)}`,
+      scrub: 0.45,
       onUpdate: (self) => {
         const prog = self.progress;
         const dist = totalLen * prog;
@@ -337,17 +343,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const pt = inkPath.getPointAtLength(dist);
         const pt2 = inkPath.getPointAtLength(Math.min(totalLen, dist + 6));
         const angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * (180 / Math.PI);
-        const tilt = Math.max(-18, Math.min(18, (angle - 90) * 0.2));
+        const tilt = Math.max(-16, Math.min(16, (angle - 90) * 0.18));
 
-        storyPen.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+        storyPen.setAttribute(
+          'transform',
+          `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${penScale})`
+        );
 
-        // Hide pen politely inside Hero & while horizontally scrolling inside Projects
-        let hideInProjects = false;
-        if (projectsEl) {
-          const pr = projectsEl.getBoundingClientRect();
-          hideInProjects = pr.top < window.innerHeight * 0.35 && pr.bottom > window.innerHeight * 0.55;
-        }
-        storyPen.classList.toggle('is-visible', prog > 0.025 && prog < 0.985 && !hideInProjects);
+        // Always visible through EVERY section (About, Journey, Skills, Projects, Credentials, Contact)
+        storyPen.classList.toggle('is-visible', prog > 0.01 && prog < 0.995);
       }
     });
   }
@@ -415,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sketchMaskPath.style.strokeDashoffset = '0';
         if (sketchSvg) sketchSvg.style.opacity = '0';
         realPhoto.style.opacity = '1';
-        realPhoto.style.transform = 'scale(1.25)';
+        realPhoto.style.transform = 'scale(1)';
         sketchStage.classList.add('is-photo-live');
         return;
       }
@@ -423,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const totalLen = sketchMaskPath.getTotalLength();
       sketchStage.classList.remove('is-photo-live');
       if (sketchSvg) gsap.set(sketchSvg, { opacity: 1 });
-      gsap.set(realPhoto, { opacity: 0, scale: 1.25 });
+      gsap.set(realPhoto, { opacity: 0, scale: 1 });
       sketchMaskPath.style.strokeDasharray = `${totalLen}`;
       sketchMaskPath.style.strokeDashoffset = `${totalLen}`;
 
@@ -437,11 +441,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const proxy = { p: 0 };
       sketchTl = gsap.timeline();
-
-      // Hide the side-gutter scroll pen temporarily so only ONE pen draws at a time
-      sketchTl.call(() => {
-        if (storyPen) storyPen.style.visibility = 'hidden';
-      }, null, 0);
 
       // Step 1: Pen lands on the portrait
       if (sketchPen) {
@@ -467,29 +466,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, 0.1);
 
-      // Step 3: Pen lifts cleanly off the portrait & scroll pen resumes
+      // Step 3: Pen lifts cleanly off the portrait
       if (sketchPen) {
         sketchTl.to(sketchPen, { opacity: 0, duration: 0.28, ease: 'power2.out' }, 1.92);
       }
-      sketchTl.call(() => {
-        if (storyPen) storyPen.style.visibility = 'visible';
-      }, null, 2.2);
 
-      // Step 4: Real photo overlays pixel-for-pixel at matched scale(1.25), sketch fades cleanly underneath (zero double-exposure ghost!)
-      sketchTl.to(realPhoto, {
-        opacity: 1,
-        duration: 0.75,
-        ease: 'power2.out'
-      }, 2.25);
-
+      // Step 4: Clean simultaneous dissolve — sketch fades OUT while FULL UNCROPPED real photo fades IN (zero cropped head, zero ghost!)
       if (sketchSvg) {
         sketchTl.to(sketchSvg, {
           opacity: 0,
-          duration: 0.45,
-          ease: 'power2.out',
-          onComplete: () => sketchStage.classList.add('is-photo-live')
-        }, 2.65);
+          duration: 0.65,
+          ease: 'power2.inOut'
+        }, 2.2);
       }
+
+      sketchTl.to(realPhoto, {
+        opacity: 1,
+        duration: 0.7,
+        ease: 'power2.out',
+        onComplete: () => sketchStage.classList.add('is-photo-live')
+      }, 2.22);
     }
 
     if (sketchStage && sketchMaskPath && realPhoto) {
@@ -499,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const initLen = sketchMaskPath.getTotalLength();
         sketchMaskPath.style.strokeDasharray = `${initLen}`;
         sketchMaskPath.style.strokeDashoffset = `${initLen}`;
-        gsap.set(realPhoto, { opacity: 0, scale: 1.25 });
+        gsap.set(realPhoto, { opacity: 0, scale: 1 });
 
         ScrollTrigger.create({
           trigger: sketchStage,
