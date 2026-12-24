@@ -398,15 +398,24 @@ h1, h2, h3, h4 {
 }
 
 [data-theme="dark"] .story-pen,
-[data-theme="dark"] .hero-pen,
-[data-theme="dark"] .sketch-pen {
+[data-theme="dark"] .hero-pen {
   mix-blend-mode: screen;
   filter: none;
 }
 
 /* Engraved woodcut fountain pen adapts cleanly to both Light & Dark paper with zero box */
-[data-theme="dark"] .pen-engraving {
+[data-theme="dark"] .story-pen .pen-engraving,
+[data-theme="dark"] .hero-pen .pen-engraving {
   filter: invert(0.95) sepia(0.08) brightness(1.02);
+}
+
+/* Keep the sketch pen as crisp dark ink over the warm parchment sketch mat in Dark Mode */
+[data-theme="dark"] .sketch-pen {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .sketch-pen .pen-engraving {
+  filter: none;
 }
 
 /* Subtle section micro-interactions synced to the traveling pen */
@@ -825,10 +834,16 @@ section.is-pen-here .eyebrow-num {
   transform: scale(1.03);
 }
 
-/* On archival dark mode, crisp clean framed sketch background so ink lines read clearly */
+/* Dark mode: present the sketch as a warm gallery print — no inverted X-ray negative! */
+[data-theme="dark"] .about-portrait-clip {
+  background: #E8E2D6;
+  border-color: rgba(242, 239, 233, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+}
+
 [data-theme="dark"] .sketch-reveal-svg {
-  mix-blend-mode: normal;
-  filter: invert(0.92) contrast(1.08);
+  mix-blend-mode: multiply;
+  filter: brightness(0.93) contrast(1.09) sepia(0.08);
 }
 
 .sketch-pen-svg {
