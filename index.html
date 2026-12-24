@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" id="themeColorMeta" content="#F7F5EF">
   <title>Gaurav Karmilkar — Full Stack Developer, UI/UX Designer &amp; Cloud Enthusiast</title>
   <meta name="description" content="Portfolio of Gaurav Karmilkar — Computer Science Engineering student, Full Stack Developer, UI/UX Designer, and AWS Cloud &amp; DevOps Enthusiast. AWS Certified | Google Student Ambassador '26.">
   <meta name="keywords" content="Gaurav Karmilkar, Full Stack Developer, Web Developer, UI/UX Designer, Cloud Computing, AWS, Portfolio, Amravati">
@@ -24,7 +25,7 @@
 
   <!-- Prevent theme flash (Warm Paper Light default / Archival Dark) -->
   <script>
-    (function(){try{var m=localStorage.getItem('gk-mode');if(m!=='light'&&m!=='dark'){m='light';}document.documentElement.setAttribute('data-theme',m);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+    (function(){try{var m=localStorage.getItem('gk-mode');if(m!=='light'&&m!=='dark'){m='light';}document.documentElement.setAttribute('data-theme',m);var tc=document.getElementById('themeColorMeta');if(tc)tc.setAttribute('content',m==='dark'?'#131210':'#F7F5EF');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
   </script>
 </head>
 <body>
@@ -59,6 +60,9 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile drawer backdrop scrim -->
+  <div class="nav-backdrop" id="navBackdrop" hidden aria-hidden="true"></div>
 
   <!-- Subtle paper texture overlay -->
   <div class="paper-grain" aria-hidden="true"></div>
@@ -358,10 +362,10 @@
                 <span><strong id="skillsShotCount">0</strong> / <span id="skillsTotalCount">13</span></span>
               </span>
               <div class="cannon-controls">
-                <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst">
+                <button type="button" class="cannon-ctrl-btn" id="cannonBurstBtn" title="Fire a 5-skill burst" aria-label="Fire a 5-skill burst">
                   <i class="ri-flashlight-fill" aria-hidden="true"></i><span class="burst-word">Burst </span><span class="burst-count">×5</span>
                 </button>
-                <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects">
+                <button type="button" class="cannon-ctrl-btn" id="cannonSoundBtn" aria-pressed="false" title="Toggle sound effects" aria-label="Toggle sound effects">
                   <i class="ri-volume-mute-fill" aria-hidden="true"></i><span>SFX</span>
                 </button>
                 <button type="button" class="cannon-ctrl-btn cannon-ctrl-icon" id="cannonClearBtn" title="Reset cannon" aria-label="Reset cannon">

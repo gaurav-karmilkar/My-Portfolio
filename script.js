@@ -14,11 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- 1. LIGHT / DARK MODE TOGGLE ----
   const themeToggle = document.getElementById('themeToggle');
+  const themeColorMeta = document.getElementById('themeColorMeta');
   const modeLabel = themeToggle ? themeToggle.querySelector('.mode-label') : null;
 
   function applyMode(mode) {
     const next = mode === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', next === 'dark' ? '#131210' : '#F7F5EF');
+    }
     try {
       localStorage.setItem('gk-mode', next);
     } catch (_) {
@@ -46,7 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      syncTouch: false,
+      touchMultiplier: 1.0,
       infinite: false
     });
 
@@ -81,8 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const target = document.querySelector(href);
       if (!target) return;
+      const navOffset = navbar ? navbar.offsetHeight + 8 : 64;
       if (lenis) {
-        lenis.scrollTo(target, { offset: -64, duration: 0.95 });
+        lenis.scrollTo(target, { offset: -navOffset, duration: 0.95 });
       } else {
         target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
@@ -93,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navLinks');
+  const navBackdrop = document.getElementById('navBackdrop');
   const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
   const sections = document.querySelectorAll('main section[id]');
 
@@ -100,18 +107,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!navToggle || !navMenu) return;
     navToggle.classList.remove('active');
     navMenu.classList.remove('active');
+    if (navBackdrop) navBackdrop.hidden = true;
     navToggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (lenis) lenis.start();
   }
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
       const isOpen = navMenu.classList.toggle('active');
       navToggle.classList.toggle('active', isOpen);
+      if (navBackdrop) navBackdrop.hidden = !isOpen;
       navToggle.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (lenis) {
+        if (isOpen) lenis.stop();
+        else lenis.start();
+      }
     });
 
+    if (navBackdrop) navBackdrop.addEventListener('click', closeMenu);
     navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navMenu.classList.contains('active')) closeMenu();
@@ -759,9 +774,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Desktop Horizontal Projects Showcase (Pinned cleanly via ScrollTrigger + matchMedia)
+    // Desktop Horizontal Projects Showcase (only when width & height comfortably fit pinned cards)
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 580px)', () => {
       const pinEl = document.getElementById('projectsPin');
       const track = document.getElementById('projectsTrack');
       const barFill = document.getElementById('projectsBarFill');
@@ -831,12 +846,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let resizeTimer = null;
+  let lastViewportW = window.innerWidth;
+  function refreshResponsiveLayout(force) {
+    const curW = window.innerWidth;
+    if (curW > 768 && navMenu && navMenu.classList.contains('active')) {
+      closeMenu();
+    }
+    // Ignore mobile URL-bar vertical-only resize events to prevent scroll flicker
+    if (!force && Math.abs(curW - lastViewportW) <= 2) return;
+    lastViewportW = curW;
+    if (hasGSAP) ScrollTrigger.refresh();
+    buildStoryInkPath();
+  }
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (hasGSAP) ScrollTrigger.refresh();
-      buildStoryInkPath();
-    }, 200);
+    resizeTimer = setTimeout(() => refreshResponsiveLayout(false), 220);
+  });
+  window.addEventListener('orientationchange', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => refreshResponsiveLayout(true), 280);
   });
 
   // ---- 8. CONTACT FORM (Real Email Delivery via FormSubmit AJAX) ----
@@ -1016,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (totalCountEl) totalCountEl.textContent = SKILLS_AMMO.length;
 
-    const MAX_ACTIVE_BILLS = 18;
+    const getMaxBills = () => (window.innerWidth < 768 ? 10 : 18);
     const activeBills = [];
     const billPool = [];
     const collectedSkills = new Set();
@@ -1179,7 +1207,8 @@ document.addEventListener('DOMContentLoaded', () => {
         muzzleFx.classList.add('is-firing');
       }
 
-      if (activeBills.length >= MAX_ACTIVE_BILLS) releaseBill(0);
+      const maxBills = getMaxBills();
+      while (activeBills.length >= maxBills) releaseBill(0);
 
       const el = acquireBillNode();
       el.style.setProperty('--bill-color', skill.color);
@@ -1189,13 +1218,13 @@ document.addEventListener('DOMContentLoaded', () => {
       body.lastElementChild.textContent = skill.name;
       el.lastElementChild.textContent = skill.idx;
 
-      // Aim LEFT/UP-LEFT out of the right-side gun, then gravity drops bills gracefully DOWN BELOW over the sheet!
+      // Aim LEFT/UP-LEFT out of the right-side gun, keeping tighter horizontal spread on narrow phones
       const angleDeg = isCompact
-        ? -132 + Math.random() * 44
+        ? -118 + Math.random() * 44
         : -168 + Math.random() * 34;
       const angle = (angleDeg * Math.PI) / 180;
       const speed = isCompact
-        ? 230 + Math.random() * 140
+        ? 185 + Math.random() * 110
         : 380 + Math.random() * 280;
 
       activeBills.push({
